@@ -11680,4 +11680,8 @@
     <string name="FpnvConsentSimSlotValue">SIM %1$d</string>
     <string name="FpnvConsentPhoneNumber">Phone Number</string>
     <string name="UltraTelAccountId">Account ID</string>
+    <string name="UltraTelBotId">Bot ID</string>
+    <string name="UltraTelGroupId">Group ID</string>
+    <string name="UltraTelChannelId">Channel ID</string>
+    <string name="UltraTelHidePhoneLocal">Hide phone numbers in profiles</string>
 </resources>

@@ -1317,4 +1317,8 @@
     <string name="BotsMenuTitle">Menu</string>
     <string name="Understood">👍 Entendido</string>
     <string name="UltraTelAccountId">ID de la cuenta</string>
+    <string name="UltraTelBotId">ID del bot</string>
+    <string name="UltraTelGroupId">ID del grupo</string>
+    <string name="UltraTelChannelId">ID del canal</string>
+    <string name="UltraTelHidePhoneLocal">Ocultar teléfonos en los perfiles</string>
 </resources>

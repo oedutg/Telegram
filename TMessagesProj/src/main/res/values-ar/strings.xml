@@ -1244,4 +1244,8 @@
     <string name="RemindDayAt">\'ذكّرني بتاريخ\' d MMM \'عند\' HH:mm</string>
     <string name="RemindDayYearAt">\'ذكّرني بتاريخ\' d MMM yyyy \'عند\' HH:mm</string>
     <string name="UltraTelAccountId">معرّف الحساب</string>
+    <string name="UltraTelBotId">معرّف البوت</string>
+    <string name="UltraTelGroupId">معرّف المجموعة</string>
+    <string name="UltraTelChannelId">معرّف القناة</string>
+    <string name="UltraTelHidePhoneLocal">إخفاء أرقام الهاتف في الملفات الشخصية</string>
 </resources>

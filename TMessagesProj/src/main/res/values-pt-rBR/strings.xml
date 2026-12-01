@@ -1250,4 +1250,8 @@
     <string name="RemindDayYearAt">\'Lembrar em\' d \'de\' MMM \'de\' yyyy \'às\' HH:mm</string>
     <string name="BotsMenuTitle">Menu</string>
     <string name="UltraTelAccountId">ID da conta</string>
+    <string name="UltraTelBotId">ID do bot</string>
+    <string name="UltraTelGroupId">ID do grupo</string>
+    <string name="UltraTelChannelId">ID do canal</string>
+    <string name="UltraTelHidePhoneLocal">Ocultar telefones nos perfis</string>
 </resources>

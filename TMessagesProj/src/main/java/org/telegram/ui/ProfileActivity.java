@@ -7435,9 +7435,21 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         presentFragment(fragment);
     }
 
+    private long getUltraTelProfileId() {
+        if (userId > 0) return userId;
+        if (chatId <= 0 || isTopic) return 0;
+        return ChatObject.isChannel(currentChat) ? -1000000000000L - chatId : -chatId;
+    }
+
+    private int getUltraTelProfileIdLabel() {
+        if (userId > 0) return isBot ? R.string.UltraTelBotId : R.string.UltraTelAccountId;
+        return ChatObject.isChannel(currentChat) && !currentChat.megagroup ? R.string.UltraTelChannelId : R.string.UltraTelGroupId;
+    }
+
     private boolean copyAccountId() {
-        if (userId <= 0) return false;
-        if (AndroidUtilities.addToClipboard(Long.toString(userId))) {
+        final long id = getUltraTelProfileId();
+        if (id == 0) return false;
+        if (AndroidUtilities.addToClipboard(Long.toString(id))) {
             BulletinFactory.of(this).createCopyBulletin(getString(R.string.TextCopied)).show();
             return true;
         }
@@ -7562,6 +7574,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         } else if (position == noteRow) {
 
         } else if (position == phoneRow || position == numberRow) {
+            if (SharedConfig.isUltraTelPhoneHidden()) return false;
             if (editRow(view, position)) return true;
 
             final TLRPC.User user = getMessagesController().getUser(userId);
@@ -11230,7 +11243,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 sharedMediaRow = rowCount++;
             }
         } else if (chatId != 0) {
-            if (chatInfo != null && (!TextUtils.isEmpty(chatInfo.about) || chatInfo.location instanceof TLRPC.TL_channelLocation) || ChatObject.isPublic(currentChat)) {
+            {
                 if (emptyRow < 0 && emptyRow2 < 0) {
                     if (hasMusic || hasBalance || peerColor != null || actionsView == null) {
                         emptyRow2 = rowCount++;
@@ -11252,6 +11265,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 if (ChatObject.isPublic(currentChat)) {
                     usernameRow = rowCount++;
+                }
+                if (chatId > 0) {
+                    accountIdRow = rowCount++;
                 }
             }
             if (emptyRow < 0 && emptyRow2 < 0) {
@@ -13671,13 +13687,16 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             containsGift = !myProfile && today && !getMessagesController().premiumPurchaseBlocked();
                         }
                     } else if (position == accountIdRow) {
-                        detailCell.setTextAndValue(Long.toString(userId), getString(R.string.UltraTelAccountId), numberRow >= 0);
+                        detailCell.setTextAndValue(Long.toString(getUltraTelProfileId()), getString(getUltraTelProfileIdLabel()), numberRow >= 0);
                         detailCell.setContentDescriptionValueFirst(true);
                     } else if (position == phoneRow) {
                         String text;
                         TLRPC.User user = getMessagesController().getUser(userId);
                         String phoneNumber;
-                        if (user != null && !TextUtils.isEmpty(vcardPhone)) {
+                        if (SharedConfig.isUltraTelPhoneHidden()) {
+                            text = "••••••••";
+                            phoneNumber = null;
+                        } else if (user != null && !TextUtils.isEmpty(vcardPhone)) {
                             text = PhoneFormat.getInstance().format("+" + vcardPhone);
                             phoneNumber = vcardPhone;
                         } else if (user != null && !TextUtils.isEmpty(user.phone)) {
@@ -13774,7 +13793,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     } else if (position == numberRow) {
                         TLRPC.User user = UserConfig.getInstance(currentAccount).getCurrentUser();
                         String value;
-                        if (user != null && user.phone != null && user.phone.length() != 0) {
+                        if (SharedConfig.isUltraTelPhoneHidden()) {
+                            value = "••••••••";
+                        } else if (user != null && user.phone != null && user.phone.length() != 0) {
                             value = PhoneFormat.getInstance().format("+" + user.phone);
                         } else {
                             value = LocaleController.getString(R.string.NumberUnknown);
@@ -16410,7 +16431,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     private boolean editRow(View view, int position) {
-        if (position == accountIdRow) return false;
+        if (position == accountIdRow || (SharedConfig.isUltraTelPhoneHidden() && (position == phoneRow || position == numberRow))) return false;
         if (!myProfile) return false;
 
         final View cell = view;

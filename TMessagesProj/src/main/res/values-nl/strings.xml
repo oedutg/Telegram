@@ -1085,4 +1085,8 @@
     <string name="RemindDayYearAt">\'Herinner op\' d MMM yyyy \'om\' HH:mm</string>
     <string name="BotsMenuTitle">Menu</string>
     <string name="UltraTelAccountId">Account-ID</string>
+    <string name="UltraTelBotId">Bot-ID</string>
+    <string name="UltraTelGroupId">Groeps-ID</string>
+    <string name="UltraTelChannelId">Kanaal-ID</string>
+    <string name="UltraTelHidePhoneLocal">Telefoonnummers in profielen verbergen</string>
 </resources>

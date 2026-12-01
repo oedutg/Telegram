@@ -1376,4 +1376,8 @@
     <string name="RemindDayAt">\'Am\' d MMM \'um\' HH:mm \'erinnern\'</string>
     <string name="RemindDayYearAt">\'Am\' d\'.\' MMM yyyy \'um\' HH:mm \'erinnern\'</string>
     <string name="UltraTelAccountId">Konto-ID</string>
+    <string name="UltraTelBotId">Bot-ID</string>
+    <string name="UltraTelGroupId">Gruppen-ID</string>
+    <string name="UltraTelChannelId">Kanal-ID</string>
+    <string name="UltraTelHidePhoneLocal">Telefonnummern in Profilen ausblenden</string>
 </resources>

@@ -264,4 +264,8 @@
     <string name="RemindDayAt">\'Отправить\' d MMM \'в\' HH:mm</string>
     <string name="RemindDayYearAt">\'Напомнить\' d MMM yyyy \'в\' HH:mm</string>
     <string name="UltraTelAccountId">ID аккаунта</string>
+    <string name="UltraTelBotId">ID бота</string>
+    <string name="UltraTelGroupId">ID группы</string>
+    <string name="UltraTelChannelId">ID канала</string>
+    <string name="UltraTelHidePhoneLocal">Скрывать номера телефонов в профилях</string>
 </resources>

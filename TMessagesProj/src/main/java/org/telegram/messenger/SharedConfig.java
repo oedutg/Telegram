@@ -140,6 +140,16 @@ public class SharedConfig {
         return allowPreparingHevcPlayers;
     }
 
+    public static boolean isUltraTelPhoneHidden() {
+        return ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Context.MODE_PRIVATE)
+                .getBoolean("ultratelHidePhone", false);
+    }
+
+    public static void setUltraTelPhoneHidden(boolean hidden) {
+        ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Context.MODE_PRIVATE)
+                .edit().putBoolean("ultratelHidePhone", hidden).apply();
+    }
+
     public static void togglePaymentByInvoice() {
         payByInvoice = !payByInvoice;
         ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE)

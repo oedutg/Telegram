@@ -99,6 +99,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
     private int blockedRow;
     @Keep
     private int phoneNumberRow;
+    private int ultraTelHidePhoneRow;
     @Keep
     private int lastSeenRow;
     @Keep
@@ -422,6 +423,12 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                 showDialog(builder.create());
             } else if (position == lastSeenRow) {
                 presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_LASTSEEN));
+            } else if (position == ultraTelHidePhoneRow) {
+                final boolean hidden = !SharedConfig.isUltraTelPhoneHidden();
+                SharedConfig.setUltraTelPhoneHidden(hidden);
+                if (view instanceof TextCheckCell) {
+                    ((TextCheckCell) view).setChecked(hidden);
+                }
             } else if (position == phoneNumberRow) {
                 presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_PHONE));
             } else if (position == groupsRow) {
@@ -750,6 +757,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
 
         privacySectionRow = rowCount++;
         phoneNumberRow = rowCount++;
+        ultraTelHidePhoneRow = rowCount++;
         lastSeenRow = rowCount++;
         profilePhotoRow = rowCount++;
         forwardsRow = rowCount++;
@@ -1053,7 +1061,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                     position == newChatsRow && !getContactsController().getLoadingGlobalSettings() ||
                     position == emailLoginRow || position == paymentsClearRow || position == secretMapRow ||
                     position == contactsSyncRow || position == passportRow || position == contactsDeleteRow ||
-                    position == contactsSuggestRow || position == autoDeleteMesages || position == botsBiometryRow;
+                    position == contactsSuggestRow || position == autoDeleteMesages || position == botsBiometryRow || position == ultraTelHidePhoneRow;
         }
 
         @Override
@@ -1292,7 +1300,9 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                     break;
                 case 3:
                     TextCheckCell textCheckCell = (TextCheckCell) holder.itemView;
-                    if (position == secretWebpageRow) {
+                    if (position == ultraTelHidePhoneRow) {
+                        textCheckCell.setTextAndCheck(getString(R.string.UltraTelHidePhoneLocal), SharedConfig.isUltraTelPhoneHidden(), true);
+                    } else if (position == secretWebpageRow) {
                         textCheckCell.setTextAndCheck(getString("SecretWebPage", R.string.SecretWebPage), getMessagesController().secretWebpagePreview == 1, false);
                     } else if (position == contactsSyncRow) {
                         textCheckCell.setTextAndCheck(getString("SyncContacts", R.string.SyncContacts), newSync, true);
@@ -1413,7 +1423,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                 return 1;
             } else if (position == securitySectionRow || position == advancedSectionRow || position == privacySectionRow || position == secretSectionRow || position == botsSectionRow || position == contactsSectionRow || position == newChatsHeaderRow) {
                 return 2;
-            } else if (position == secretWebpageRow || position == contactsSyncRow || position == contactsSuggestRow || position == newChatsRow) {
+            } else if (position == secretWebpageRow || position == contactsSyncRow || position == contactsSuggestRow || position == newChatsRow || position == ultraTelHidePhoneRow) {
                 return 3;
             } else if (position == botsAndWebsitesShadowRow) {
                 return 4;

@@ -277,4 +277,8 @@
     <string name="RemindDayAt">\'Нагадати\' d MMM\',\' HH:mm</string>
     <string name="RemindDayYearAt">\'Нагадати\' d MMM yyyy\',\' HH:mm</string>
     <string name="UltraTelAccountId">ID облікового запису</string>
+    <string name="UltraTelBotId">ID бота</string>
+    <string name="UltraTelGroupId">ID групи</string>
+    <string name="UltraTelChannelId">ID каналу</string>
+    <string name="UltraTelHidePhoneLocal">Приховувати номери телефонів у профілях</string>
 </resources>

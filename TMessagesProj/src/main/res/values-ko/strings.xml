@@ -1137,4 +1137,8 @@
     <string name="RemindDayYearAt">yyyy\'년\' M\'월\' d\'일\' HH:mm\'에 알림\'</string>
     <string name="BotsMenuTitle">메뉴</string>
     <string name="UltraTelAccountId">계정 ID</string>
+    <string name="UltraTelBotId">봇 ID</string>
+    <string name="UltraTelGroupId">그룹 ID</string>
+    <string name="UltraTelChannelId">채널 ID</string>
+    <string name="UltraTelHidePhoneLocal">프로필에서 전화번호 숨기기</string>
 </resources>
