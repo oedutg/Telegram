@@ -11684,4 +11684,7 @@
     <string name="UltraTelGroupId">Group ID</string>
     <string name="UltraTelChannelId">Channel ID</string>
     <string name="UltraTelHidePhoneLocal">Hide phone numbers in profiles</string>
+    <string name="UltraTelContextMenu">Message menu style</string>
+    <string name="UltraTelContextMenuIOS">iOS-inspired</string>
+    <string name="UltraTelContextMenuOriginal">Original</string>
 </resources>

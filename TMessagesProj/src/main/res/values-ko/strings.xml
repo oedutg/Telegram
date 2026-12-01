@@ -1141,4 +1141,7 @@
     <string name="UltraTelGroupId">그룹 ID</string>
     <string name="UltraTelChannelId">채널 ID</string>
     <string name="UltraTelHidePhoneLocal">프로필에서 전화번호 숨기기</string>
+    <string name="UltraTelContextMenu">메시지 메뉴 스타일</string>
+    <string name="UltraTelContextMenuIOS">iOS 스타일</string>
+    <string name="UltraTelContextMenuOriginal">기본</string>
 </resources>

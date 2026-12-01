@@ -1089,4 +1089,7 @@
     <string name="UltraTelGroupId">Groeps-ID</string>
     <string name="UltraTelChannelId">Kanaal-ID</string>
     <string name="UltraTelHidePhoneLocal">Telefoonnummers in profielen verbergen</string>
+    <string name="UltraTelContextMenu">Stijl van berichtmenu</string>
+    <string name="UltraTelContextMenuIOS">Geïnspireerd op iOS</string>
+    <string name="UltraTelContextMenuOriginal">Origineel</string>
 </resources>

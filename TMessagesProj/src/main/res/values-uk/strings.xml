@@ -281,4 +281,7 @@
     <string name="UltraTelGroupId">ID групи</string>
     <string name="UltraTelChannelId">ID каналу</string>
     <string name="UltraTelHidePhoneLocal">Приховувати номери телефонів у профілях</string>
+    <string name="UltraTelContextMenu">Стиль меню повідомлень</string>
+    <string name="UltraTelContextMenuIOS">У стилі iOS</string>
+    <string name="UltraTelContextMenuOriginal">Оригінальний</string>
 </resources>

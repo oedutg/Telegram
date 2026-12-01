@@ -1248,4 +1248,7 @@
     <string name="UltraTelGroupId">معرّف المجموعة</string>
     <string name="UltraTelChannelId">معرّف القناة</string>
     <string name="UltraTelHidePhoneLocal">إخفاء أرقام الهاتف في الملفات الشخصية</string>
+    <string name="UltraTelContextMenu">نمط قائمة الرسائل</string>
+    <string name="UltraTelContextMenuIOS">مستوحى من iOS</string>
+    <string name="UltraTelContextMenuOriginal">الأصلي</string>
 </resources>

@@ -140,6 +140,16 @@ public class SharedConfig {
         return allowPreparingHevcPlayers;
     }
 
+    public static boolean isUltraTelContextMenuEnabled() {
+        return ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Context.MODE_PRIVATE)
+                .getBoolean("ultratelContextMenu", true);
+    }
+
+    public static void setUltraTelContextMenuEnabled(boolean enabled) {
+        ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Context.MODE_PRIVATE)
+                .edit().putBoolean("ultratelContextMenu", enabled).apply();
+    }
+
     public static boolean isUltraTelPhoneHidden() {
         return ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Context.MODE_PRIVATE)
                 .getBoolean("ultratelHidePhone", false);

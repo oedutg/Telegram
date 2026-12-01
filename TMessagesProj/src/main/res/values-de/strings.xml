@@ -1380,4 +1380,7 @@
     <string name="UltraTelGroupId">Gruppen-ID</string>
     <string name="UltraTelChannelId">Kanal-ID</string>
     <string name="UltraTelHidePhoneLocal">Telefonnummern in Profilen ausblenden</string>
+    <string name="UltraTelContextMenu">Stil des Nachrichtenmenüs</string>
+    <string name="UltraTelContextMenuIOS">iOS-inspiriert</string>
+    <string name="UltraTelContextMenuOriginal">Original</string>
 </resources>

@@ -268,4 +268,7 @@
     <string name="UltraTelGroupId">ID группы</string>
     <string name="UltraTelChannelId">ID канала</string>
     <string name="UltraTelHidePhoneLocal">Скрывать номера телефонов в профилях</string>
+    <string name="UltraTelContextMenu">Стиль меню сообщений</string>
+    <string name="UltraTelContextMenuIOS">В стиле iOS</string>
+    <string name="UltraTelContextMenuOriginal">Оригинальный</string>
 </resources>

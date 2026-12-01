@@ -32058,7 +32058,8 @@ public class ChatActivity extends BaseFragment implements
             }
 
             ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout = new ActionBarPopupWindow.ActionBarPopupWindowLayout(getParentActivity(), R.drawable.popup_fixed_alert4, themeDelegate, flags);
-            popupLayout.setMinimumWidth(AndroidUtilities.dp(200));
+            final boolean ultraTelMenu = SharedConfig.isUltraTelContextMenuEnabled();
+            popupLayout.setMinimumWidth(AndroidUtilities.dp(ultraTelMenu ? 220 : 200));
             Rect backgroundPaddings = new Rect();
             Drawable shadowDrawable = getParentActivity().getResources().getDrawable(R.drawable.popup_fixed_alert4).mutate();
             shadowDrawable.getPadding(backgroundPaddings);
@@ -32069,7 +32070,7 @@ public class ChatActivity extends BaseFragment implements
 
             popupLayout.setBackground(scrimBlur3Factory.create(popupLayout, true)
                 .setColorProvider(BlurredBackgroundProviderImpl.messageMenuBackground(resourceProvider))
-                .setRadius(dp(12))
+                .setRadius(dp(ultraTelMenu ? 18 : 12))
                 .setPadding(dp(8)));
 
             boolean addGap = false;
@@ -32815,6 +32816,8 @@ public class ChatActivity extends BaseFragment implements
                 }
                 scrimPopupWindowItems = new ActionBarMenuSubItem[items.size()];
                 scrimPopupRedItem = null;
+                LinearLayout ultraTelActionRow = null;
+                int ultraTelGroupEnd = -1;
                 for (int a = 0, N = items.size(); a < N; a++) {
                     final Integer option = options.get(a);
                     if (option == OPTION_DELETE && showWelcomeMessageRevertOption(selectedObject)) {
@@ -32824,7 +32827,23 @@ public class ChatActivity extends BaseFragment implements
                     ActionBarMenuSubItem cell = new ActionBarMenuSubItem(getParentActivity(), a == 0, a == N - 1, themeDelegate);
                     cell.setMinimumWidth(AndroidUtilities.dp(200));
                     cell.setTextAndIcon(items.get(a), icons.get(a));
-
+                    if (ultraTelMenu && option != OPTION_WELCOME_REVERT && option != OPTION_DELETE) {
+                        UltraTelContextMenu.styleItem(cell);
+                    }
+                    if (ultraTelMenu && a > ultraTelGroupEnd) {
+                        ultraTelActionRow = null;
+                        final int kind = ultraTelContextActionKind(option);
+                        int end = a;
+                        while (kind != 0 && end + 1 < N && end - a < 2
+                                && ultraTelContextActionKind(options.get(end + 1)) == kind) {
+                            end++;
+                        }
+                        if (end > a) {
+                            ultraTelGroupEnd = end;
+                            ultraTelActionRow = UltraTelContextMenu.createActionRow(getParentActivity());
+                            popupLayout.addView(ultraTelActionRow, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+                        }
+                    }
 
                     if (option == OPTION_WELCOME_REVERT) {
                         cell.setSubtext(getString(R.string.WelcomeMessageRevertInfo));
@@ -32868,7 +32887,11 @@ public class ChatActivity extends BaseFragment implements
                     if (option == OPTION_REMOVE_ADS) {
                         popupLayout.addView(new ActionBarPopupWindow.GapView(contentView.getContext(), themeDelegate), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8));
                     }
-                    popupLayout.addView(cell);
+                    if (ultraTelActionRow != null && a <= ultraTelGroupEnd) {
+                        UltraTelContextMenu.addAction(ultraTelActionRow, cell, items.get(a), themeDelegate);
+                    } else {
+                        popupLayout.addView(cell);
+                    }
                     final int i = a;
                     cell.setOnClickListener(v1 -> {
                         if (selectedObject == null || i >= options.size()) {
@@ -46654,6 +46677,21 @@ public class ChatActivity extends BaseFragment implements
             }
         }
         return -1;
+    }
+
+    private static int ultraTelContextActionKind(int option) {
+        switch (option) {
+            case OPTION_COPY:
+            case OPTION_COPY_LINK:
+                return 1;
+            case OPTION_FORWARD:
+            case OPTION_ULTRATEL_DIRECT_FORWARD:
+            case OPTION_ULTRATEL_EDIT_AND_SEND:
+            case OPTION_ULTRATEL_BULK:
+                return 2;
+            default:
+                return 0;
+        }
     }
 
     public void fillMessageMenu(

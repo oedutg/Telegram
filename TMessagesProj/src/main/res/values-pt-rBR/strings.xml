@@ -1254,4 +1254,7 @@
     <string name="UltraTelGroupId">ID do grupo</string>
     <string name="UltraTelChannelId">ID do canal</string>
     <string name="UltraTelHidePhoneLocal">Ocultar telefones nos perfis</string>
+    <string name="UltraTelContextMenu">Estilo do menu de mensagens</string>
+    <string name="UltraTelContextMenuIOS">Inspirado no iOS</string>
+    <string name="UltraTelContextMenuOriginal">Original</string>
 </resources>
