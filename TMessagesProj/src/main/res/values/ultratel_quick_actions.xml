@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelQuickEditSend">Edit &amp; send</string>
+    <string name="UltraTelQuickDirectForward">Direct forward</string>
+    <string name="UltraTelQuickBulkSend">Bulk send</string>
+</resources>

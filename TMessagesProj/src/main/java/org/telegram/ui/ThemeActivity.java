@@ -159,6 +159,8 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
     private int settingsRow;
     private int directShareRow;
     @Keep
+    private int ultraTelContextMenuRow;
+    @Keep
     private int sensitiveContentRow;
     private int raiseToSpeakRow;
     @Keep
@@ -690,6 +692,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
         changeUserColor = -1;
         settingsRow = -1;
         directShareRow = -1;
+        ultraTelContextMenuRow = -1;
         sensitiveContentRow = -1;
         enableAnimationsRow = -1;
         raiseToSpeakRow = -1;
@@ -804,6 +807,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
             mediaSoundSectionRow = rowCount++;
 
             otherHeaderRow = rowCount++;
+            ultraTelContextMenuRow = rowCount++;
             directShareRow = rowCount++;
             TL_account.contentSettings contentSettings = getMessagesController().getContentSettings();
             if (contentSettings != null && contentSettings.sensitive_can_change) {
@@ -1228,6 +1232,9 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                 presentFragment(new WallpapersListActivity(WallpapersListActivity.TYPE_ALL));
             } else if (position == changeUserColor) {
                 presentFragment(new PeerColorActivity(0).setOnApplied(this));
+            } else if (position == ultraTelContextMenuRow) {
+                SharedConfig.setUltraTelContextMenuEnabled(!SharedConfig.isUltraTelContextMenuEnabled());
+                listAdapter.notifyItemChanged(position);
             } else if (position == sendByEnterRow) {
                 SharedPreferences preferences = MessagesController.getGlobalMainSettings();
                 boolean send = preferences.getBoolean("send_by_enter", false);
@@ -2711,6 +2718,9 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                     } else if (position == enableAnimationsRow) {
                         SharedPreferences preferences = MessagesController.getGlobalMainSettings();
                         textCheckCell.setTextAndCheck(getString("EnableAnimations", R.string.EnableAnimations), preferences.getBoolean("view_animations", true), true);
+                    } else if (position == ultraTelContextMenuRow) {
+                        boolean enabled = SharedConfig.isUltraTelContextMenuEnabled();
+                        textCheckCell.setTextAndValueAndCheck(getString(R.string.UltraTelContextMenu), getString(enabled ? R.string.UltraTelContextMenuIOS : R.string.UltraTelContextMenuOriginal), enabled, true, true);
                     } else if (position == sendByEnterRow) {
                         SharedPreferences preferences = MessagesController.getGlobalMainSettings();
                         textCheckCell.setTextAndCheck(getString("SendByEnter", R.string.SendByEnter), preferences.getBoolean("send_by_enter", false), true);
@@ -2861,7 +2871,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
                 return TYPE_HEADER;
             } else if (position == automaticBrightnessRow) {
                 return TYPE_BRIGHTNESS;
-            } else if (position == scheduleLocationRow || position == sendByEnterRow ||
+            } else if (position == ultraTelContextMenuRow || position == scheduleLocationRow || position == sendByEnterRow ||
                     position == raiseToSpeakRow || position == raiseToListenRow || position == pauseOnRecordRow ||
                     position == directShareRow || position == chatBlurRow || position == pauseOnMediaRow || position == nextMediaTapRow || position == sensitiveContentRow) {
                 return TYPE_TEXT_CHECK;
