@@ -1144,4 +1144,7 @@
     <string name="UltraTelContextMenu">메시지 메뉴 스타일</string>
     <string name="UltraTelContextMenuIOS">iOS 스타일</string>
     <string name="UltraTelContextMenuOriginal">기본</string>
+    <string name="UltraTelQuickEditSend">편집 후 전송</string>
+    <string name="UltraTelQuickDirectForward">바로 전달</string>
+    <string name="UltraTelQuickBulkSend">다중 전송</string>
 </resources>

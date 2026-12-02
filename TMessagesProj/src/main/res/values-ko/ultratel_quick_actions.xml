@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="UltraTelQuickEditSend">편집 후 전송</string>
-    <string name="UltraTelQuickDirectForward">바로 전달</string>
-    <string name="UltraTelQuickBulkSend">다중 전송</string>
-</resources>

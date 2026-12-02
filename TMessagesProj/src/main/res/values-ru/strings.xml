@@ -271,4 +271,7 @@
     <string name="UltraTelContextMenu">Стиль меню сообщений</string>
     <string name="UltraTelContextMenuIOS">В стиле iOS</string>
     <string name="UltraTelContextMenuOriginal">Оригинальный</string>
+    <string name="UltraTelQuickEditSend">Изменить и отправить</string>
+    <string name="UltraTelQuickDirectForward">Переслать напрямую</string>
+    <string name="UltraTelQuickBulkSend">Массовая отправка</string>
 </resources>

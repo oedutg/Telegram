@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="UltraTelQuickEditSend">تعديل وإرسال</string>
-    <string name="UltraTelQuickDirectForward">إعادة توجيه مباشر</string>
-    <string name="UltraTelQuickBulkSend">إرسال متعدد</string>
-</resources>

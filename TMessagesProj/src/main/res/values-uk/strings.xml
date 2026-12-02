@@ -284,4 +284,7 @@
     <string name="UltraTelContextMenu">Стиль меню повідомлень</string>
     <string name="UltraTelContextMenuIOS">У стилі iOS</string>
     <string name="UltraTelContextMenuOriginal">Оригінальний</string>
+    <string name="UltraTelQuickEditSend">Змінити й надіслати</string>
+    <string name="UltraTelQuickDirectForward">Переслати напряму</string>
+    <string name="UltraTelQuickBulkSend">Масове надсилання</string>
 </resources>

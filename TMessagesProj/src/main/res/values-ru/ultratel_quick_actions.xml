@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="UltraTelQuickEditSend">Изменить и отправить</string>
-    <string name="UltraTelQuickDirectForward">Переслать напрямую</string>
-    <string name="UltraTelQuickBulkSend">Массовая отправка</string>
-</resources>

@@ -1092,4 +1092,7 @@
     <string name="UltraTelContextMenu">Stijl van berichtmenu</string>
     <string name="UltraTelContextMenuIOS">Geïnspireerd op iOS</string>
     <string name="UltraTelContextMenuOriginal">Origineel</string>
+    <string name="UltraTelQuickEditSend">Bewerk en stuur</string>
+    <string name="UltraTelQuickDirectForward">Direct doorsturen</string>
+    <string name="UltraTelQuickBulkSend">Meervoudig sturen</string>
 </resources>

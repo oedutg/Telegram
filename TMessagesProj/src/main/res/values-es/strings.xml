@@ -1324,4 +1324,7 @@
     <string name="UltraTelContextMenu">Estilo del menú de mensajes</string>
     <string name="UltraTelContextMenuIOS">Inspirado en iOS</string>
     <string name="UltraTelContextMenuOriginal">Original</string>
+    <string name="UltraTelQuickEditSend">Editar y enviar</string>
+    <string name="UltraTelQuickDirectForward">Reenvío directo</string>
+    <string name="UltraTelQuickBulkSend">Envío múltiple</string>
 </resources>

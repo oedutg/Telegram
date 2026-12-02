@@ -1383,4 +1383,7 @@
     <string name="UltraTelContextMenu">Stil des Nachrichtenmenüs</string>
     <string name="UltraTelContextMenuIOS">iOS-inspiriert</string>
     <string name="UltraTelContextMenuOriginal">Original</string>
+    <string name="UltraTelQuickEditSend">Bearbeiten &amp; senden</string>
+    <string name="UltraTelQuickDirectForward">Direkt weiterleiten</string>
+    <string name="UltraTelQuickBulkSend">Mehrfach senden</string>
 </resources>
