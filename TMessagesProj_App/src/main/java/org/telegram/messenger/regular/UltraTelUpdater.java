@@ -74,11 +74,11 @@ public final class UltraTelUpdater {
                 int newCode = info.getInt("version_code");
                 String apkUrl = info.getString("apk_url");
                 String sha = info.getString("sha256").toLowerCase(Locale.US);
-                if (!isTrustedApkUrl(apkUrl) || !sha.matches("[0-9a-f]{64}")) {
+                if (newCode <= 0 || !isTrustedApkUrl(apkUrl) || !sha.matches("[0-9a-f]{64}")) {
                     throw new SecurityException("Dados de atualização inválidos");
                 }
                 PackageInfo installed = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0);
-                long installedCode = Build.VERSION.SDK_INT >= 28 ? installed.getLongVersionCode() : installed.versionCode;
+                long installedCode = getVersionCode(installed);
                 MAIN.post(() -> {
                     checking = false;
                     if (activity.isFinishing() || (Build.VERSION.SDK_INT >= 17 && activity.isDestroyed())) return;
@@ -96,7 +96,7 @@ public final class UltraTelUpdater {
                         .setTitle(LocaleController.getString(R.string.UltraTelUpdateTitle))
                         .setMessage(message)
                         .setNegativeButton(LocaleController.getString(R.string.AppUpdateRemindMeLater), null)
-                        .setPositiveButton(LocaleController.getString(R.string.AppUpdateDownloadNow), (d, which) -> download(activity, apkUrl, sha))
+                        .setPositiveButton(LocaleController.getString(R.string.AppUpdateDownloadNow), (d, which) -> download(activity, apkUrl, sha, newCode))
                         .show();
                 });
             } catch (Exception e) {
@@ -146,7 +146,7 @@ public final class UltraTelUpdater {
         } finally { conn.disconnect(); }
     }
 
-    private static void download(Activity activity, String apkUrl, String expectedSha) {
+    private static void download(Activity activity, String apkUrl, String expectedSha, int expectedVersionCode) {
         if (downloadId != -1) {
             Toast.makeText(activity, LocaleController.getString(R.string.UltraTelUpdateDownloadAlreadyStarted), Toast.LENGTH_SHORT).show();
             return;
@@ -167,7 +167,7 @@ public final class UltraTelUpdater {
                     try { context.unregisterReceiver(this); } catch (Exception ignored) {}
                     receiver = null;
                     downloadId = -1;
-                    IO.execute(() -> verifyAndInstall(activity, dm, id, expectedSha));
+                    IO.execute(() -> verifyAndInstall(activity, dm, id, expectedSha, expectedVersionCode));
                 }
             };
             IntentFilter filter = new IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE);
@@ -183,7 +183,7 @@ public final class UltraTelUpdater {
         }
     }
 
-    private static void verifyAndInstall(Activity activity, DownloadManager dm, long id, String sha) {
+    private static void verifyAndInstall(Activity activity, DownloadManager dm, long id, String sha, int expectedVersionCode) {
         try (android.database.Cursor cursor = dm.query(new DownloadManager.Query().setFilterById(id))) {
             if (cursor == null || !cursor.moveToFirst() ||
                 cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)) != DownloadManager.STATUS_SUCCESSFUL) {
@@ -195,6 +195,14 @@ public final class UltraTelUpdater {
             if (!apk.isFile() || !sha.equals(hashFile(apk))) {
                 if (apk.isFile()) apk.delete();
                 throw new SecurityException("SHA-256 da atualização não confere");
+            }
+            PackageInfo archive = activity.getPackageManager().getPackageArchiveInfo(apk.getAbsolutePath(), 0);
+            PackageInfo installed = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0);
+            if (archive == null || !activity.getPackageName().equals(archive.packageName)
+                    || getVersionCode(archive) != expectedVersionCode
+                    || getVersionCode(archive) <= getVersionCode(installed)) {
+                apk.delete();
+                throw new SecurityException("Unexpected update package or version");
             }
             MAIN.post(() -> {
                 try {
@@ -211,6 +219,10 @@ public final class UltraTelUpdater {
         } catch (Exception e) {
             MAIN.post(() -> Toast.makeText(activity, LocaleController.getString(R.string.UltraTelUpdateRejected), Toast.LENGTH_LONG).show());
         }
+    }
+
+    private static long getVersionCode(PackageInfo info) {
+        return Build.VERSION.SDK_INT >= 28 ? info.getLongVersionCode() : info.versionCode;
     }
 
     private static String hashFile(File file) throws Exception {
