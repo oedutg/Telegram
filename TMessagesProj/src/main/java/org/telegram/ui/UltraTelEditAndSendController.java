@@ -246,7 +246,7 @@ public final class UltraTelEditAndSendController {
                             originals.add(source);
                             host.getAccountInstance().getSendMessagesHelper().sendMessage(
                                     originals, did, false, !includeText, withSound,
-                                    0, replyTop, -1, payStars);
+                                    0, 0, replyTop, -1, payStars, monoPeer, null);
                         } else {
                             CharSequence[] entityText = {outgoingText};
                             ArrayList<TLRPC.MessageEntity> entities =
@@ -337,7 +337,7 @@ public final class UltraTelEditAndSendController {
                             // Native forwarding preserves attribution and native album grouping.
                             host.getAccountInstance().getSendMessagesHelper().sendMessage(
                                     new ArrayList<>(sources), did, false, !includeText,
-                                    withSound, 0, replyTop, -1, payStars);
+                                    withSound, 0, 0, replyTop, -1, payStars, monoPeer, null);
                             continue;
                         }
 
@@ -403,14 +403,14 @@ public final class UltraTelEditAndSendController {
         picker.setUltraTelEditedMediaRecipientCallback(
                 (dialogIds, topics, withSound, unusedCaption, includeText, includeQuote) ->
                         isCurrentPickerSession(host, pickerSession) &&
-                        sendAnimatedSticker(host, source, dialogIds, withSound, includeQuote, pickerSession),
+                        sendAnimatedSticker(host, source, dialogIds, topics, withSound, includeQuote, pickerSession),
                 true);
         host.showDialog(picker);
     }
 
     private static boolean sendAnimatedSticker(ChatActivity host, MessageObject source,
-            ArrayList<Long> dialogIds, boolean withSound, boolean includeQuote,
-            long pickerSession) {
+            ArrayList<Long> dialogIds, Map<Long, TLRPC.TL_forumTopic> topics,
+            boolean withSound, boolean includeQuote, long pickerSession) {
         if (!isCurrentPickerSession(host, pickerSession)) return false;
         if (host.getParentActivity() == null || source == null
                 || source.messageOwner == null || source.messageOwner.noforwards
@@ -443,15 +443,22 @@ public final class UltraTelEditAndSendController {
                     for (Long did : dialogIds) {
                         Long stars = prices == null ? null : prices.get(did);
                         long payStars = stars == null ? 0L : stars;
+                        TLRPC.TL_forumTopic topic = topics == null ? null : topics.get(did);
+                        boolean mono = topic != null && host.getMessagesController().isMonoForum(did);
+                        MessageObject replyTop = topic == null || mono ? null
+                                : new MessageObject(host.getCurrentAccount(),
+                                        topic.topicStartMessage, false, false);
+                        long monoPeer = mono ? DialogObject.getPeerDialogId(topic.from_id) : 0;
                         if (includeQuote) {
                             ArrayList<MessageObject> messages = new ArrayList<>();
                             messages.add(source);
                             host.getAccountInstance().getSendMessagesHelper().sendMessage(
-                                    messages, did, false, false, withSound, 0, payStars);
+                                    messages, did, false, false, withSound, 0, 0, replyTop, -1,
+                                    payStars, monoPeer, null);
                         } else {
                             host.getAccountInstance().getSendMessagesHelper().sendSticker(
-                                    stickerDocument, null, did, null, null, null, null, null,
-                                    withSound, 0, 0, false, source, null, payStars, 0, null);
+                                    stickerDocument, null, did, null, replyTop, null, null, null,
+                                    withSound, 0, 0, false, source, null, payStars, monoPeer, null);
                         }
                     }
                 });
