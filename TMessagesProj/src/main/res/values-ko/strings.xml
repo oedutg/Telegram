@@ -1147,4 +1147,10 @@
     <string name="UltraTelQuickEditSend">편집 후 전송</string>
     <string name="UltraTelQuickDirectForward">바로 전달</string>
     <string name="UltraTelQuickBulkSend">다중 전송</string>
+    <string name="UltraTelMediaUnavailable">이 미디어는 새 메시지로 보낼 수 없습니다.</string>
+    <string name="UltraTelSelectTextOrQuote">이 메시지를 보내려면 텍스트 또는 인용을 켜세요.</string>
+    <string name="UltraTelUncheckQuoteForEdit">편집한 텍스트를 보내려면 인용을 끄세요.</string>
+    <string name="UltraTelDestinationForbidden">텔레그램에서는 이 대상에게 메시지를 보낼 수 없습니다.</string>
+    <string name="UltraTelKeepCaptionForQuote">인용을 유지하려면 원래 캡션을 유지하거나 인용을 끄세요.</string>
+    <string name="UltraTelSelectMediaDestination">미디어를 보낼 수 있는 대화를 선택하세요.</string>
 </resources>

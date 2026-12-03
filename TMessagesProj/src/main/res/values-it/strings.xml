@@ -1548,4 +1548,10 @@
     <string name="UltraTelQuickEditSend">Modifica e invia</string>
     <string name="UltraTelQuickDirectForward">Inoltro diretto</string>
     <string name="UltraTelQuickBulkSend">Invio multiplo</string>
+    <string name="UltraTelMediaUnavailable">Questo contenuto multimediale non può essere inviato come nuovo messaggio.</string>
+    <string name="UltraTelSelectTextOrQuote">Attiva Testo o Citazione per inviare questo messaggio.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Per inviare il testo modificato, disattiva Citazione.</string>
+    <string name="UltraTelDestinationForbidden">Telegram non consente l’invio a questa destinazione.</string>
+    <string name="UltraTelKeepCaptionForQuote">Per mantenere la citazione, conserva la didascalia originale o disattiva Citazione.</string>
+    <string name="UltraTelSelectMediaDestination">Seleziona una chat in cui puoi inviare contenuti multimediali.</string>
 </resources>

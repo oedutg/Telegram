@@ -274,4 +274,10 @@
     <string name="UltraTelQuickEditSend">Изменить и отправить</string>
     <string name="UltraTelQuickDirectForward">Переслать напрямую</string>
     <string name="UltraTelQuickBulkSend">Массовая отправка</string>
+    <string name="UltraTelMediaUnavailable">Этот медиафайл нельзя отправить как новое сообщение.</string>
+    <string name="UltraTelSelectTextOrQuote">Включите «Текст» или «Цитировать», чтобы отправить сообщение.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Чтобы отправить изменённый текст, отключите цитирование.</string>
+    <string name="UltraTelDestinationForbidden">Telegram не разрешает отправлять сообщения в этот чат.</string>
+    <string name="UltraTelKeepCaptionForQuote">Чтобы сохранить цитату, оставьте исходную подпись или отключите цитирование.</string>
+    <string name="UltraTelSelectMediaDestination">Выберите чат, в который можно отправлять медиафайлы.</string>
 </resources>

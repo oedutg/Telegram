@@ -11,4 +11,10 @@
     <string name="UltraTelQuickEditSend">編輯並傳送</string>
     <string name="UltraTelQuickDirectForward">直接轉傳</string>
     <string name="UltraTelQuickBulkSend">批次傳送</string>
+    <string name="UltraTelMediaUnavailable">此媒體無法作為新訊息傳送。</string>
+    <string name="UltraTelSelectTextOrQuote">請啟用文字或引用以傳送此訊息。</string>
+    <string name="UltraTelUncheckQuoteForEdit">若要傳送編輯後的文字，請關閉引用。</string>
+    <string name="UltraTelDestinationForbidden">Telegram 不允許向此目標傳送訊息。</string>
+    <string name="UltraTelKeepCaptionForQuote">若要保留引用，請保留原始說明文字或關閉引用。</string>
+    <string name="UltraTelSelectMediaDestination">請選擇可以傳送媒體的聊天室。</string>
 </resources>

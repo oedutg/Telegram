@@ -1254,4 +1254,10 @@
     <string name="UltraTelQuickEditSend">تعديل وإرسال</string>
     <string name="UltraTelQuickDirectForward">إعادة توجيه مباشر</string>
     <string name="UltraTelQuickBulkSend">إرسال متعدد</string>
+    <string name="UltraTelMediaUnavailable">هذه الوسائط غير متاحة للإرسال كرسالة جديدة.</string>
+    <string name="UltraTelSelectTextOrQuote">فعّل النص أو الاقتباس لإرسال هذه الرسالة.</string>
+    <string name="UltraTelUncheckQuoteForEdit">لإرسال النص المعدّل، أوقف الاقتباس.</string>
+    <string name="UltraTelDestinationForbidden">لا يسمح تيليجرام بالإرسال إلى هذه الوجهة.</string>
+    <string name="UltraTelKeepCaptionForQuote">للاحتفاظ بالاقتباس، أبقِ التسمية التوضيحية الأصلية أو أوقف الاقتباس.</string>
+    <string name="UltraTelSelectMediaDestination">اختر محادثة يمكنك إرسال الوسائط فيها.</string>
 </resources>

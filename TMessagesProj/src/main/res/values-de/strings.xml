@@ -1386,4 +1386,10 @@
     <string name="UltraTelQuickEditSend">Bearbeiten &amp; senden</string>
     <string name="UltraTelQuickDirectForward">Direkt weiterleiten</string>
     <string name="UltraTelQuickBulkSend">Mehrfach senden</string>
+    <string name="UltraTelMediaUnavailable">Dieses Medium kann nicht als neue Nachricht gesendet werden.</string>
+    <string name="UltraTelSelectTextOrQuote">Aktiviere Text oder Zitat, um diese Nachricht zu senden.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Deaktiviere Zitat, um den bearbeiteten Text zu senden.</string>
+    <string name="UltraTelDestinationForbidden">Telegram erlaubt das Senden an dieses Ziel nicht.</string>
+    <string name="UltraTelKeepCaptionForQuote">Behalte die ursprüngliche Bildunterschrift bei oder deaktiviere Zitat.</string>
+    <string name="UltraTelSelectMediaDestination">Wähle einen Chat, in dem du Medien senden kannst.</string>
 </resources>

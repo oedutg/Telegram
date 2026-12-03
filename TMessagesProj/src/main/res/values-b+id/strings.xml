@@ -11,4 +11,10 @@
     <string name="UltraTelQuickEditSend">Edit dan kirim</string>
     <string name="UltraTelQuickDirectForward">Teruskan langsung</string>
     <string name="UltraTelQuickBulkSend">Kirim massal</string>
+    <string name="UltraTelMediaUnavailable">Media ini tidak dapat dikirim sebagai pesan baru.</string>
+    <string name="UltraTelSelectTextOrQuote">Aktifkan Teks atau Kutip untuk mengirim pesan ini.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Untuk mengirim teks yang telah diedit, nonaktifkan Kutip.</string>
+    <string name="UltraTelDestinationForbidden">Telegram tidak mengizinkan pengiriman ke tujuan ini.</string>
+    <string name="UltraTelKeepCaptionForQuote">Untuk mempertahankan kutipan, pertahankan keterangan asli atau nonaktifkan Kutip.</string>
+    <string name="UltraTelSelectMediaDestination">Pilih obrolan yang mengizinkan Anda mengirim media.</string>
 </resources>

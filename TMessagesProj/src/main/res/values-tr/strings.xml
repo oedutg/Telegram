@@ -11,4 +11,10 @@
     <string name="UltraTelQuickEditSend">Düzenle ve gönder</string>
     <string name="UltraTelQuickDirectForward">Doğrudan ilet</string>
     <string name="UltraTelQuickBulkSend">Toplu gönder</string>
+    <string name="UltraTelMediaUnavailable">Bu medya yeni bir mesaj olarak gönderilemiyor.</string>
+    <string name="UltraTelSelectTextOrQuote">Bu mesajı göndermek için Metin veya Alıntı seçeneğini etkinleştirin.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Düzenlenen metni göndermek için Alıntı seçeneğini kapatın.</string>
+    <string name="UltraTelDestinationForbidden">Telegram bu hedefe mesaj gönderilmesine izin vermiyor.</string>
+    <string name="UltraTelKeepCaptionForQuote">Alıntıyı korumak için orijinal açıklamayı koruyun veya Alıntı seçeneğini kapatın.</string>
+    <string name="UltraTelSelectMediaDestination">Medya gönderebileceğiniz bir sohbet seçin.</string>
 </resources>

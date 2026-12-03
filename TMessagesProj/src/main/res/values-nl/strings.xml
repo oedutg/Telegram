@@ -1095,4 +1095,10 @@
     <string name="UltraTelQuickEditSend">Bewerk en stuur</string>
     <string name="UltraTelQuickDirectForward">Direct doorsturen</string>
     <string name="UltraTelQuickBulkSend">Meervoudig sturen</string>
+    <string name="UltraTelMediaUnavailable">Deze media kunnen niet als nieuw bericht worden verzonden.</string>
+    <string name="UltraTelSelectTextOrQuote">Schakel Tekst of Citeren in om dit bericht te verzenden.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Schakel Citeren uit om de bewerkte tekst te verzenden.</string>
+    <string name="UltraTelDestinationForbidden">Telegram staat verzending naar deze bestemming niet toe.</string>
+    <string name="UltraTelKeepCaptionForQuote">Behoud het oorspronkelijke bijschrift of schakel Citeren uit.</string>
+    <string name="UltraTelSelectMediaDestination">Selecteer een chat waarin je media kunt verzenden.</string>
 </resources>

@@ -287,4 +287,10 @@
     <string name="UltraTelQuickEditSend">Змінити й надіслати</string>
     <string name="UltraTelQuickDirectForward">Переслати напряму</string>
     <string name="UltraTelQuickBulkSend">Масове надсилання</string>
+    <string name="UltraTelMediaUnavailable">Цей медіафайл не можна надіслати як нове повідомлення.</string>
+    <string name="UltraTelSelectTextOrQuote">Увімкніть «Текст» або «Цитувати», щоб надіслати повідомлення.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Щоб надіслати змінений текст, вимкніть цитування.</string>
+    <string name="UltraTelDestinationForbidden">Telegram не дозволяє надсилати повідомлення до цього чату.</string>
+    <string name="UltraTelKeepCaptionForQuote">Щоб зберегти цитату, залиште початковий підпис або вимкніть цитування.</string>
+    <string name="UltraTelSelectMediaDestination">Виберіть чат, у який можна надсилати медіафайли.</string>
 </resources>

@@ -1327,4 +1327,10 @@
     <string name="UltraTelQuickEditSend">Editar y enviar</string>
     <string name="UltraTelQuickDirectForward">Reenvío directo</string>
     <string name="UltraTelQuickBulkSend">Envío múltiple</string>
+    <string name="UltraTelMediaUnavailable">Este contenido multimedia no está disponible para enviarlo como un mensaje nuevo.</string>
+    <string name="UltraTelSelectTextOrQuote">Activa Texto o Citar para enviar este mensaje.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Para enviar el texto editado, desactiva Citar.</string>
+    <string name="UltraTelDestinationForbidden">Telegram no permite enviar mensajes a este destino.</string>
+    <string name="UltraTelKeepCaptionForQuote">Para conservar la cita, mantén el texto original del contenido multimedia o desactiva Citar.</string>
+    <string name="UltraTelSelectMediaDestination">Selecciona un chat en el que puedas enviar contenido multimedia.</string>
 </resources>

@@ -11,4 +11,10 @@
     <string name="UltraTelQuickEditSend">Modifier et envoyer</string>
     <string name="UltraTelQuickDirectForward">Transfert direct</string>
     <string name="UltraTelQuickBulkSend">Envoi multiple</string>
+    <string name="UltraTelMediaUnavailable">Ce média ne peut pas être envoyé comme nouveau message.</string>
+    <string name="UltraTelSelectTextOrQuote">Activez Texte ou Citer pour envoyer ce message.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Pour envoyer le texte modifié, désactivez Citer.</string>
+    <string name="UltraTelDestinationForbidden">Telegram ne permet pas l’envoi vers cette destination.</string>
+    <string name="UltraTelKeepCaptionForQuote">Pour conserver la citation, gardez la légende originale ou désactivez Citer.</string>
+    <string name="UltraTelSelectMediaDestination">Sélectionnez une discussion dans laquelle vous pouvez envoyer des médias.</string>
 </resources>

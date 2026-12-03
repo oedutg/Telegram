@@ -11,4 +11,10 @@
     <string name="UltraTelQuickEditSend">編集して送信</string>
     <string name="UltraTelQuickDirectForward">直接転送</string>
     <string name="UltraTelQuickBulkSend">一括送信</string>
+    <string name="UltraTelMediaUnavailable">このメディアは新しいメッセージとして送信できません。</string>
+    <string name="UltraTelSelectTextOrQuote">このメッセージを送信するには、テキストまたは引用を有効にしてください。</string>
+    <string name="UltraTelUncheckQuoteForEdit">編集したテキストを送信するには、引用を無効にしてください。</string>
+    <string name="UltraTelDestinationForbidden">Telegramではこの宛先に送信できません。</string>
+    <string name="UltraTelKeepCaptionForQuote">引用を維持するには、元のキャプションを残すか引用を無効にしてください。</string>
+    <string name="UltraTelSelectMediaDestination">メディアを送信できるチャットを選択してください。</string>
 </resources>
