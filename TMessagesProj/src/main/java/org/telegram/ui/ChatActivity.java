@@ -46856,17 +46856,17 @@ public class ChatActivity extends BaseFragment implements
                 if (BuildVars.isBetaApp() && !noforwards && !isPeerNoForwards() && selectedObject != null
                         && selectedObject.messageOwner != null && !isPeerNoForwards()
                         && UltraTelEditAndSendController.canOffer(selectedObject, selectedObjectGroup)) {
-                    items.add("Editar e Enviar");
+                    items.add(LocaleController.getString(R.string.UltraTelQuickEditSend));
                     options.add(OPTION_ULTRATEL_EDIT_AND_SEND);
-                    icons.add(R.drawable.msg_edit);
+                    icons.add(R.drawable.ultratel_action_edit_send);
                 }
                 if (BuildVars.isBetaApp() && !noforwards && !isPeerNoForwards() && selectedObject != null && selectedObject.canForwardMessage()) {
-                    items.add("Encaminhamento Direto");
+                    items.add(LocaleController.getString(R.string.UltraTelQuickDirectForward));
                     options.add(OPTION_ULTRATEL_DIRECT_FORWARD);
-                    icons.add(R.drawable.msg_forward);
-                    items.add("Envio múltiplo");
+                    icons.add(R.drawable.ultratel_action_direct);
+                    items.add(LocaleController.getString(R.string.UltraTelQuickBulkSend));
                     options.add(OPTION_ULTRATEL_BULK);
-                    icons.add(R.drawable.msg_forward);
+                    icons.add(R.drawable.ultratel_action_bulk);
                 }
                 if (ChatObject.isMonoForum(currentChat) && selectedObject.getGroupId() == 0 && selectedObjectGroup == null && message != null && message.messageOwner != null && message.messageOwner.suggested_post == null && message.messageOwner.action == null) {
                     items.add(LocaleController.getString(R.string.EditOfferAdd));
@@ -47228,18 +47228,18 @@ public class ChatActivity extends BaseFragment implements
                 if (BuildVars.isBetaApp() && canForward && selectedObject != null
                         && selectedObject.messageOwner != null && !isPeerNoForwards()
                         && UltraTelEditAndSendController.canOffer(selectedObject, selectedObjectGroup)) {
-                    items.add("Editar e Enviar");
+                    items.add(LocaleController.getString(R.string.UltraTelQuickEditSend));
                     options.add(OPTION_ULTRATEL_EDIT_AND_SEND);
-                    icons.add(R.drawable.msg_edit);
+                    icons.add(R.drawable.ultratel_action_edit_send);
                 }
                 if (BuildVars.isBetaApp() && canForward && selectedObject != null
                         && selectedObject.canForwardMessage() && !isPeerNoForwards()) {
-                    items.add("Encaminhamento Direto");
+                    items.add(LocaleController.getString(R.string.UltraTelQuickDirectForward));
                     options.add(OPTION_ULTRATEL_DIRECT_FORWARD);
-                    icons.add(R.drawable.msg_forward);
-                    items.add("Envio múltiplo");
+                    icons.add(R.drawable.ultratel_action_direct);
+                    items.add(LocaleController.getString(R.string.UltraTelQuickBulkSend));
                     options.add(OPTION_ULTRATEL_BULK);
-                    icons.add(R.drawable.msg_forward);
+                    icons.add(R.drawable.ultratel_action_bulk);
                 }
                 if (ChatObject.isMonoForum(currentChat) && selectedObject.getGroupId() == 0 && selectedObjectGroup == null && message != null && message.messageOwner != null && message.messageOwner.suggested_post == null && message.messageOwner.action == null) {
                     items.add(LocaleController.getString(R.string.EditOfferAdd));

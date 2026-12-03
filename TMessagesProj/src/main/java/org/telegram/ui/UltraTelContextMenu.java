@@ -11,7 +11,6 @@ import android.widget.LinearLayout;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
-import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.ActionBar.Theme;
 
@@ -48,26 +47,10 @@ public final class UltraTelContextMenu {
         }
         cell.setMinimumWidth(0);
         cell.setPadding(0, 0, 0, 0);
-        CharSequence visibleLabel = label;
-        int customIcon = 0;
-        // These three source labels are the existing UltraTel action identifiers.
-        // The ordinary Telegram actions keep their own labels and icons.
-        if ("Editar e Enviar".contentEquals(label)) {
-            visibleLabel = LocaleController.getString(R.string.UltraTelQuickEditSend);
-            customIcon = R.drawable.ultratel_action_edit_send;
-        } else if ("Encaminhamento Direto".contentEquals(label)) {
-            visibleLabel = LocaleController.getString(R.string.UltraTelQuickDirectForward);
-            customIcon = R.drawable.ultratel_action_direct;
-        } else if ("Envio múltiplo".contentEquals(label)) {
-            visibleLabel = LocaleController.getString(R.string.UltraTelQuickBulkSend);
-            customIcon = R.drawable.ultratel_action_bulk;
-        }
-        if (customIcon != 0) {
-            cell.imageView.setImageResource(customIcon);
-        }
+        // The action's localized label and icon are assigned by ChatActivity.
         cell.setItemHeight(72);
         cell.textView.setVisibility(View.VISIBLE);
-        cell.textView.setText(visibleLabel);
+        cell.textView.setText(label);
         cell.textView.setSingleLine(false);
         cell.textView.setMaxLines(2);
         cell.textView.setEllipsize(TextUtils.TruncateAt.END);
@@ -84,10 +67,10 @@ public final class UltraTelContextMenu {
         icon.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
         icon.topMargin = AndroidUtilities.dp(7);
         cell.imageView.setLayoutParams(icon);
-        cell.setContentDescription(visibleLabel);
+        cell.setContentDescription(label);
         cell.setFocusable(true);
         if (Build.VERSION.SDK_INT >= 26) {
-            cell.setTooltipText(visibleLabel);
+            cell.setTooltipText(label);
         }
         row.addView(cell, new LinearLayout.LayoutParams(0, AndroidUtilities.dp(72), 1f));
     }
