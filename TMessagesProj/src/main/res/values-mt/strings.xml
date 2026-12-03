@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID tal-kont</string>
+    <string name="UltraTelBotId">ID tal-bot</string>
+    <string name="UltraTelGroupId">ID tal-grupp</string>
+    <string name="UltraTelChannelId">ID tal-kanal</string>
+    <string name="UltraTelHidePhoneLocal">Aħbi n-numri tat-telefown fil-profili</string>
+    <string name="UltraTelContextMenu">Stil tal-menu tal-messaġġ</string>
+    <string name="UltraTelContextMenuIOS">Ispirat minn iOS</string>
+    <string name="UltraTelContextMenuOriginal">Oriġinali</string>
+    <string name="UltraTelQuickEditSend">Editja u ibgħat</string>
+    <string name="UltraTelQuickDirectForward">Għaddi direttament</string>
+    <string name="UltraTelQuickBulkSend">Ibgħat bil-massa</string>
+    <string name="UltraTelMediaUnavailable">Din il-midja ma tistax tintbagħat bħala messaġġ ġdid.</string>
+    <string name="UltraTelSelectTextOrQuote">Attiva t-Test jew il-Kwotazzjoni biex tibgħat dan il-messaġġ.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Itfi l-Kwotazzjoni biex tibgħat it-test editjat.</string>
+    <string name="UltraTelDestinationForbidden">Telegram ma jippermettix li tibgħat lejn din id-destinazzjoni.</string>
+    <string name="UltraTelKeepCaptionForQuote">Biex iżżomm il-kwotazzjoni, żomm il-caption oriġinali jew itfi l-Kwotazzjoni.</string>
+    <string name="UltraTelSelectMediaDestination">Agħżel chat fejn tista’ tibgħat il-midja.</string>
+</resources>

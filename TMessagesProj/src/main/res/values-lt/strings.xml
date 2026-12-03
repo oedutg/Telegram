@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Paskyros ID</string>
+    <string name="UltraTelBotId">Boto ID</string>
+    <string name="UltraTelGroupId">Grupės ID</string>
+    <string name="UltraTelChannelId">Kanalo ID</string>
+    <string name="UltraTelHidePhoneLocal">Slėpti telefono numerius profiliuose</string>
+    <string name="UltraTelContextMenu">Žinutės meniu stilius</string>
+    <string name="UltraTelContextMenuIOS">Įkvėptas iOS</string>
+    <string name="UltraTelContextMenuOriginal">Originalus</string>
+    <string name="UltraTelQuickEditSend">Redaguoti ir siųsti</string>
+    <string name="UltraTelQuickDirectForward">Persiųsti tiesiogiai</string>
+    <string name="UltraTelQuickBulkSend">Masinis siuntimas</string>
+    <string name="UltraTelMediaUnavailable">Šios medijos negalima siųsti kaip naujos žinutės.</string>
+    <string name="UltraTelSelectTextOrQuote">Norėdami siųsti žinutę, įjunkite Tekstą arba Citatą.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Norėdami siųsti redaguotą tekstą, išjunkite Citatą.</string>
+    <string name="UltraTelDestinationForbidden">Telegram neleidžia siųsti į šią paskirties vietą.</string>
+    <string name="UltraTelKeepCaptionForQuote">Norėdami išsaugoti citatą, palikite originalų aprašą arba išjunkite Citatą.</string>
+    <string name="UltraTelSelectMediaDestination">Pasirinkite pokalbį, kuriame galite siųsti mediją.</string>
+</resources>

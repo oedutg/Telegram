@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Konta ID</string>
+    <string name="UltraTelBotId">Bota ID</string>
+    <string name="UltraTelGroupId">Grupas ID</string>
+    <string name="UltraTelChannelId">Kanāla ID</string>
+    <string name="UltraTelHidePhoneLocal">Paslēpt tālruņa numurus profilos</string>
+    <string name="UltraTelContextMenu">Ziņojuma izvēlnes stils</string>
+    <string name="UltraTelContextMenuIOS">iOS stilā</string>
+    <string name="UltraTelContextMenuOriginal">Sākotnējais</string>
+    <string name="UltraTelQuickEditSend">Rediģēt un sūtīt</string>
+    <string name="UltraTelQuickDirectForward">Pārsūtīt tieši</string>
+    <string name="UltraTelQuickBulkSend">Masveida sūtīšana</string>
+    <string name="UltraTelMediaUnavailable">Šo multividi nevar nosūtīt kā jaunu ziņojumu.</string>
+    <string name="UltraTelSelectTextOrQuote">Lai nosūtītu ziņojumu, ieslēdziet Tekstu vai Citātu.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Lai nosūtītu rediģēto tekstu, izslēdziet Citātu.</string>
+    <string name="UltraTelDestinationForbidden">Telegram neļauj sūtīt uz šo galamērķi.</string>
+    <string name="UltraTelKeepCaptionForQuote">Lai saglabātu citātu, paturiet sākotnējo parakstu vai izslēdziet Citātu.</string>
+    <string name="UltraTelSelectMediaDestination">Izvēlieties sarunu, kurā varat sūtīt multividi.</string>
+</resources>

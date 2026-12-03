@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">اکاؤنٹ آئی ڈی</string>
+    <string name="UltraTelBotId">بوٹ آئی ڈی</string>
+    <string name="UltraTelGroupId">گروپ آئی ڈی</string>
+    <string name="UltraTelChannelId">چینل آئی ڈی</string>
+    <string name="UltraTelHidePhoneLocal">پروفائلز میں فون نمبر چھپائیں</string>
+    <string name="UltraTelContextMenu">پیغام کے مینو کا انداز</string>
+    <string name="UltraTelContextMenuIOS">iOS سے متاثر</string>
+    <string name="UltraTelContextMenuOriginal">اصل</string>
+    <string name="UltraTelQuickEditSend">ترمیم کریں اور بھیجیں</string>
+    <string name="UltraTelQuickDirectForward">براہِ راست فارورڈ کریں</string>
+    <string name="UltraTelQuickBulkSend">بڑی تعداد میں بھیجیں</string>
+    <string name="UltraTelMediaUnavailable">یہ میڈیا نئے پیغام کے طور پر نہیں بھیجا جا سکتا۔</string>
+    <string name="UltraTelSelectTextOrQuote">یہ پیغام بھیجنے کے لیے متن یا اقتباس فعال کریں۔</string>
+    <string name="UltraTelUncheckQuoteForEdit">ترمیم شدہ متن بھیجنے کے لیے اقتباس بند کریں۔</string>
+    <string name="UltraTelDestinationForbidden">Telegram اس منزل پر بھیجنے کی اجازت نہیں دیتا۔</string>
+    <string name="UltraTelKeepCaptionForQuote">اقتباس برقرار رکھنے کے لیے اصل کیپشن رکھیں یا اقتباس بند کریں۔</string>
+    <string name="UltraTelSelectMediaDestination">ایسی چیٹ منتخب کریں جس میں آپ میڈیا بھیج سکیں۔</string>
+</resources>

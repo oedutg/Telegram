@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ఖాతా ID</string>
+    <string name="UltraTelBotId">బాట్ ID</string>
+    <string name="UltraTelGroupId">గ్రూప్ ID</string>
+    <string name="UltraTelChannelId">ఛానల్ ID</string>
+    <string name="UltraTelHidePhoneLocal">ప్రొఫైల్‌లలో ఫోన్ నంబర్‌లను దాచండి</string>
+    <string name="UltraTelContextMenu">సందేశ మెనూ శైలి</string>
+    <string name="UltraTelContextMenuIOS">iOS ప్రేరణతో</string>
+    <string name="UltraTelContextMenuOriginal">అసలు</string>
+    <string name="UltraTelQuickEditSend">సవరించి పంపండి</string>
+    <string name="UltraTelQuickDirectForward">నేరుగా ఫార్వర్డ్ చేయండి</string>
+    <string name="UltraTelQuickBulkSend">ఒకేసారి పంపండి</string>
+    <string name="UltraTelMediaUnavailable">ఈ మీడియాను కొత్త సందేశంగా పంపలేరు.</string>
+    <string name="UltraTelSelectTextOrQuote">ఈ సందేశాన్ని పంపడానికి టెక్స్ట్ లేదా కోట్‌ను ఆన్ చేయండి.</string>
+    <string name="UltraTelUncheckQuoteForEdit">సవరించిన టెక్స్ట్ పంపడానికి కోట్‌ను ఆఫ్ చేయండి.</string>
+    <string name="UltraTelDestinationForbidden">Telegram ఈ గమ్యానికి పంపడానికి అనుమతించదు.</string>
+    <string name="UltraTelKeepCaptionForQuote">కోట్‌ను ఉంచడానికి అసలు క్యాప్షన్‌ను ఉంచండి లేదా కోట్‌ను ఆఫ్ చేయండి.</string>
+    <string name="UltraTelSelectMediaDestination">మీడియాను పంపగల చాట్‌ను ఎంచుకోండి.</string>
+</resources>

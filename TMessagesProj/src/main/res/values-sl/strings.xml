@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID računa</string>
+    <string name="UltraTelBotId">ID bota</string>
+    <string name="UltraTelGroupId">ID skupine</string>
+    <string name="UltraTelChannelId">ID kanala</string>
+    <string name="UltraTelHidePhoneLocal">Skrij telefonske številke v profilih</string>
+    <string name="UltraTelContextMenu">Slog menija sporočila</string>
+    <string name="UltraTelContextMenuIOS">Po vzoru iOS</string>
+    <string name="UltraTelContextMenuOriginal">Izvirni</string>
+    <string name="UltraTelQuickEditSend">Uredi in pošlji</string>
+    <string name="UltraTelQuickDirectForward">Posreduj neposredno</string>
+    <string name="UltraTelQuickBulkSend">Množično pošiljanje</string>
+    <string name="UltraTelMediaUnavailable">Te predstavnosti ni mogoče poslati kot novo sporočilo.</string>
+    <string name="UltraTelSelectTextOrQuote">Za pošiljanje sporočila omogočite Besedilo ali Citat.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Za pošiljanje urejenega besedila izklopite Citat.</string>
+    <string name="UltraTelDestinationForbidden">Telegram ne dovoljuje pošiljanja na ta cilj.</string>
+    <string name="UltraTelKeepCaptionForQuote">Če želite ohraniti citat, obdržite izvirni opis ali izklopite Citat.</string>
+    <string name="UltraTelSelectMediaDestination">Izberite klepet, v katerega lahko pošiljate predstavnost.</string>
+</resources>

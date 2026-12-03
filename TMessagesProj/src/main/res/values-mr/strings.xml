@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">खाते ID</string>
+    <string name="UltraTelBotId">बॉट ID</string>
+    <string name="UltraTelGroupId">गट ID</string>
+    <string name="UltraTelChannelId">चॅनेल ID</string>
+    <string name="UltraTelHidePhoneLocal">प्रोफाइलमधील फोन क्रमांक लपवा</string>
+    <string name="UltraTelContextMenu">संदेश मेनूची शैली</string>
+    <string name="UltraTelContextMenuIOS">iOS प्रेरित</string>
+    <string name="UltraTelContextMenuOriginal">मूळ</string>
+    <string name="UltraTelQuickEditSend">संपादित करा आणि पाठवा</string>
+    <string name="UltraTelQuickDirectForward">थेट फॉरवर्ड करा</string>
+    <string name="UltraTelQuickBulkSend">एकत्रितपणे पाठवा</string>
+    <string name="UltraTelMediaUnavailable">हा मीडिया नवीन संदेश म्हणून पाठवता येत नाही.</string>
+    <string name="UltraTelSelectTextOrQuote">हा संदेश पाठवण्यासाठी मजकूर किंवा उद्धरण सुरू करा.</string>
+    <string name="UltraTelUncheckQuoteForEdit">संपादित मजकूर पाठवण्यासाठी उद्धरण बंद करा.</string>
+    <string name="UltraTelDestinationForbidden">Telegram या गंतव्यावर पाठवण्याची परवानगी देत नाही.</string>
+    <string name="UltraTelKeepCaptionForQuote">उद्धरण ठेवण्यासाठी मूळ कॅप्शन ठेवा किंवा उद्धरण बंद करा.</string>
+    <string name="UltraTelSelectMediaDestination">मीडिया पाठवता येईल अशी चॅट निवडा.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID-и ҳисоб</string>
+    <string name="UltraTelBotId">ID-и бот</string>
+    <string name="UltraTelGroupId">ID-и гурӯҳ</string>
+    <string name="UltraTelChannelId">ID-и канал</string>
+    <string name="UltraTelHidePhoneLocal">Пинҳон кардани рақамҳои телефон дар профилҳо</string>
+    <string name="UltraTelContextMenu">Услуби менюи паём</string>
+    <string name="UltraTelContextMenuIOS">Бо услуби iOS</string>
+    <string name="UltraTelContextMenuOriginal">Аслӣ</string>
+    <string name="UltraTelQuickEditSend">Таҳрир ва ирсол</string>
+    <string name="UltraTelQuickDirectForward">Интиқоли мустақим</string>
+    <string name="UltraTelQuickBulkSend">Ирсоли оммавӣ</string>
+    <string name="UltraTelMediaUnavailable">Ин расонаро ҳамчун паёми нав фиристодан мумкин нест.</string>
+    <string name="UltraTelSelectTextOrQuote">Барои ирсоли паём Матн ё Иқтибосро фаъол кунед.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Барои ирсоли матни таҳриршуда Иқтибосро хомӯш кунед.</string>
+    <string name="UltraTelDestinationForbidden">Telegram ирсол ба ин маконро иҷозат намедиҳад.</string>
+    <string name="UltraTelKeepCaptionForQuote">Барои нигоҳ доштани иқтибос, тавсифи аслиро нигоҳ доред ё Иқтибосро хомӯш кунед.</string>
+    <string name="UltraTelSelectMediaDestination">Суҳбатеро интихоб кунед, ки дар он расона фиристода метавонед.</string>
+</resources>

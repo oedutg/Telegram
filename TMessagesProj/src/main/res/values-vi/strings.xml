@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID tài khoản</string>
+    <string name="UltraTelBotId">ID bot</string>
+    <string name="UltraTelGroupId">ID nhóm</string>
+    <string name="UltraTelChannelId">ID kênh</string>
+    <string name="UltraTelHidePhoneLocal">Ẩn số điện thoại trong hồ sơ</string>
+    <string name="UltraTelContextMenu">Kiểu menu tin nhắn</string>
+    <string name="UltraTelContextMenuIOS">Lấy cảm hứng từ iOS</string>
+    <string name="UltraTelContextMenuOriginal">Nguyên bản</string>
+    <string name="UltraTelQuickEditSend">Chỉnh sửa và gửi</string>
+    <string name="UltraTelQuickDirectForward">Chuyển tiếp trực tiếp</string>
+    <string name="UltraTelQuickBulkSend">Gửi hàng loạt</string>
+    <string name="UltraTelMediaUnavailable">Không thể gửi nội dung đa phương tiện này dưới dạng tin nhắn mới.</string>
+    <string name="UltraTelSelectTextOrQuote">Bật Văn bản hoặc Trích dẫn để gửi tin nhắn này.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Tắt Trích dẫn để gửi văn bản đã chỉnh sửa.</string>
+    <string name="UltraTelDestinationForbidden">Telegram không cho phép gửi đến đích này.</string>
+    <string name="UltraTelKeepCaptionForQuote">Để giữ trích dẫn, hãy giữ chú thích gốc hoặc tắt Trích dẫn.</string>
+    <string name="UltraTelSelectMediaDestination">Chọn cuộc trò chuyện mà bạn có thể gửi nội dung đa phương tiện.</string>
+</resources>

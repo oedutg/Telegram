@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Hasap ID-si</string>
+    <string name="UltraTelBotId">Bot ID-si</string>
+    <string name="UltraTelGroupId">Topar ID-si</string>
+    <string name="UltraTelChannelId">Kanal ID-si</string>
+    <string name="UltraTelHidePhoneLocal">Profillerde telefon belgilerini gizle</string>
+    <string name="UltraTelContextMenu">Habar menýusynyň stili</string>
+    <string name="UltraTelContextMenuIOS">iOS stilinde</string>
+    <string name="UltraTelContextMenuOriginal">Asyl</string>
+    <string name="UltraTelQuickEditSend">Redaktirlä we iber</string>
+    <string name="UltraTelQuickDirectForward">Göni ugrukdyr</string>
+    <string name="UltraTelQuickBulkSend">Köpçülikleýin iber</string>
+    <string name="UltraTelMediaUnavailable">Bu mediýany täze habar hökmünde iberip bolmaýar.</string>
+    <string name="UltraTelSelectTextOrQuote">Bu habary ibermek üçin Teksti ýa-da Sitatany işjeňleşdiriň.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Redaktirlenen teksti ibermek üçin Sitatany öçüriň.</string>
+    <string name="UltraTelDestinationForbidden">Telegram bu ýere ibermäge rugsat bermeýär.</string>
+    <string name="UltraTelKeepCaptionForQuote">Sitatany saklamak üçin asyl düşündirişi saklaň ýa-da Sitatany öçüriň.</string>
+    <string name="UltraTelSelectMediaDestination">Mediýa iberip biljek söhbetdeşligiňizi saýlaň.</string>
+</resources>

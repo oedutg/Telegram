@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">അക്കൗണ്ട് ID</string>
+    <string name="UltraTelBotId">ബോട്ട് ID</string>
+    <string name="UltraTelGroupId">ഗ്രൂപ്പ് ID</string>
+    <string name="UltraTelChannelId">ചാനൽ ID</string>
+    <string name="UltraTelHidePhoneLocal">പ്രൊഫൈലുകളിൽ ഫോൺ നമ്പറുകൾ മറയ്ക്കുക</string>
+    <string name="UltraTelContextMenu">സന്ദേശ മെനു ശൈലി</string>
+    <string name="UltraTelContextMenuIOS">iOS ശൈലി</string>
+    <string name="UltraTelContextMenuOriginal">യഥാർത്ഥം</string>
+    <string name="UltraTelQuickEditSend">തിരുത്തി അയയ്ക്കുക</string>
+    <string name="UltraTelQuickDirectForward">നേരിട്ട് ഫോർവേഡ് ചെയ്യുക</string>
+    <string name="UltraTelQuickBulkSend">ഒരുമിച്ച് അയയ്ക്കുക</string>
+    <string name="UltraTelMediaUnavailable">ഈ മീഡിയ പുതിയ സന്ദേശമായി അയയ്ക്കാൻ കഴിയില്ല.</string>
+    <string name="UltraTelSelectTextOrQuote">ഈ സന്ദേശം അയയ്ക്കാൻ ടെക്സ്റ്റ് അല്ലെങ്കിൽ ഉദ്ധരണി പ്രവർത്തനക്ഷമമാക്കുക.</string>
+    <string name="UltraTelUncheckQuoteForEdit">തിരുത്തിയ ടെക്സ്റ്റ് അയയ്ക്കാൻ ഉദ്ധരണി ഓഫാക്കുക.</string>
+    <string name="UltraTelDestinationForbidden">ഈ ലക്ഷ്യത്തിലേക്ക് അയയ്ക്കാൻ Telegram അനുവദിക്കുന്നില്ല.</string>
+    <string name="UltraTelKeepCaptionForQuote">ഉദ്ധരണി നിലനിർത്താൻ യഥാർത്ഥ അടിക്കുറിപ്പ് നിലനിർത്തുക അല്ലെങ്കിൽ ഉദ്ധരണി ഓഫാക്കുക.</string>
+    <string name="UltraTelSelectMediaDestination">മീഡിയ അയയ്ക്കാൻ കഴിയുന്ന ചാറ്റ് തിരഞ്ഞെടുക്കുക.</string>
+</resources>

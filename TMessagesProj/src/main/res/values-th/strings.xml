@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID บัญชี</string>
+    <string name="UltraTelBotId">ID บอต</string>
+    <string name="UltraTelGroupId">ID กลุ่ม</string>
+    <string name="UltraTelChannelId">ID ช่อง</string>
+    <string name="UltraTelHidePhoneLocal">ซ่อนหมายเลขโทรศัพท์ในโปรไฟล์</string>
+    <string name="UltraTelContextMenu">รูปแบบเมนูข้อความ</string>
+    <string name="UltraTelContextMenuIOS">สไตล์ iOS</string>
+    <string name="UltraTelContextMenuOriginal">แบบเดิม</string>
+    <string name="UltraTelQuickEditSend">แก้ไขและส่ง</string>
+    <string name="UltraTelQuickDirectForward">ส่งต่อโดยตรง</string>
+    <string name="UltraTelQuickBulkSend">ส่งหลายรายการพร้อมกัน</string>
+    <string name="UltraTelMediaUnavailable">ไม่สามารถส่งสื่อนี้เป็นข้อความใหม่ได้</string>
+    <string name="UltraTelSelectTextOrQuote">เปิดข้อความหรือการอ้างอิงเพื่อส่งข้อความนี้</string>
+    <string name="UltraTelUncheckQuoteForEdit">ปิดการอ้างอิงเพื่อส่งข้อความที่แก้ไข</string>
+    <string name="UltraTelDestinationForbidden">Telegram ไม่อนุญาตให้ส่งไปยังปลายทางนี้</string>
+    <string name="UltraTelKeepCaptionForQuote">หากต้องการเก็บการอ้างอิง ให้คงคำบรรยายเดิมหรือปิดการอ้างอิง</string>
+    <string name="UltraTelSelectMediaDestination">เลือกแชทที่คุณสามารถส่งสื่อได้</string>
+</resources>

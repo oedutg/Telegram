@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID cont</string>
+    <string name="UltraTelBotId">ID bot</string>
+    <string name="UltraTelGroupId">ID grup</string>
+    <string name="UltraTelChannelId">ID canal</string>
+    <string name="UltraTelHidePhoneLocal">Ascunde numerele de telefon din profiluri</string>
+    <string name="UltraTelContextMenu">Stilul meniului de mesaje</string>
+    <string name="UltraTelContextMenuIOS">Inspirat de iOS</string>
+    <string name="UltraTelContextMenuOriginal">Original</string>
+    <string name="UltraTelQuickEditSend">Editează și trimite</string>
+    <string name="UltraTelQuickDirectForward">Redirecționează direct</string>
+    <string name="UltraTelQuickBulkSend">Trimitere în masă</string>
+    <string name="UltraTelMediaUnavailable">Acest conținut media nu poate fi trimis ca mesaj nou.</string>
+    <string name="UltraTelSelectTextOrQuote">Activează Text sau Citat pentru a trimite mesajul.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Pentru a trimite textul editat, dezactivează Citat.</string>
+    <string name="UltraTelDestinationForbidden">Telegram nu permite trimiterea către această destinație.</string>
+    <string name="UltraTelKeepCaptionForQuote">Pentru a păstra citatul, păstrează descrierea originală sau dezactivează Citat.</string>
+    <string name="UltraTelSelectMediaDestination">Alege o conversație în care poți trimite conținut media.</string>
+</resources>

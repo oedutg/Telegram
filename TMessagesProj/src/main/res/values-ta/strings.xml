@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">கணக்கு ID</string>
+    <string name="UltraTelBotId">பாட் ID</string>
+    <string name="UltraTelGroupId">குழு ID</string>
+    <string name="UltraTelChannelId">சேனல் ID</string>
+    <string name="UltraTelHidePhoneLocal">சுயவிவரங்களில் தொலைபேசி எண்களை மறை</string>
+    <string name="UltraTelContextMenu">செய்தி மெனு பாணி</string>
+    <string name="UltraTelContextMenuIOS">iOS பாணி</string>
+    <string name="UltraTelContextMenuOriginal">அசல்</string>
+    <string name="UltraTelQuickEditSend">திருத்தி அனுப்பு</string>
+    <string name="UltraTelQuickDirectForward">நேரடியாகப் பகிர்</string>
+    <string name="UltraTelQuickBulkSend">மொத்தமாக அனுப்பு</string>
+    <string name="UltraTelMediaUnavailable">இந்த ஊடகத்தைப் புதிய செய்தியாக அனுப்ப முடியாது.</string>
+    <string name="UltraTelSelectTextOrQuote">இந்தச் செய்தியை அனுப்ப உரை அல்லது மேற்கோளை இயக்கவும்.</string>
+    <string name="UltraTelUncheckQuoteForEdit">திருத்திய உரையை அனுப்ப மேற்கோளை முடக்கவும்.</string>
+    <string name="UltraTelDestinationForbidden">இந்த இலக்குக்கு அனுப்ப Telegram அனுமதிக்கவில்லை.</string>
+    <string name="UltraTelKeepCaptionForQuote">மேற்கோளை வைத்திருக்க அசல் விளக்கத்தை வைத்திருங்கள் அல்லது மேற்கோளை முடக்கவும்.</string>
+    <string name="UltraTelSelectMediaDestination">ஊடகத்தை அனுப்பக்கூடிய அரட்டையைத் தேர்ந்தெடுக்கவும்.</string>
+</resources>

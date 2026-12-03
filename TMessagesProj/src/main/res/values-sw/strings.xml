@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Kitambulisho cha akaunti</string>
+    <string name="UltraTelBotId">Kitambulisho cha roboti</string>
+    <string name="UltraTelGroupId">Kitambulisho cha kikundi</string>
+    <string name="UltraTelChannelId">Kitambulisho cha chaneli</string>
+    <string name="UltraTelHidePhoneLocal">Ficha nambari za simu kwenye wasifu</string>
+    <string name="UltraTelContextMenu">Mtindo wa menyu ya ujumbe</string>
+    <string name="UltraTelContextMenuIOS">Mtindo wa iOS</string>
+    <string name="UltraTelContextMenuOriginal">Asili</string>
+    <string name="UltraTelQuickEditSend">Hariri na utume</string>
+    <string name="UltraTelQuickDirectForward">Sambaza moja kwa moja</string>
+    <string name="UltraTelQuickBulkSend">Tuma kwa wingi</string>
+    <string name="UltraTelMediaUnavailable">Maudhui haya hayawezi kutumwa kama ujumbe mpya.</string>
+    <string name="UltraTelSelectTextOrQuote">Washa Maandishi au Nukuu ili kutuma ujumbe huu.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Zima Nukuu ili kutuma maandishi yaliyohaririwa.</string>
+    <string name="UltraTelDestinationForbidden">Telegram hairuhusu kutuma kwenye lengwa hili.</string>
+    <string name="UltraTelKeepCaptionForQuote">Ili kuhifadhi nukuu, acha maelezo ya awali au zima Nukuu.</string>
+    <string name="UltraTelSelectMediaDestination">Chagua gumzo ambako unaweza kutuma maudhui.</string>
+</resources>

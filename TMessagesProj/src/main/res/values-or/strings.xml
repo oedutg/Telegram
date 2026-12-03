@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ଆକାଉଣ୍ଟ ID</string>
+    <string name="UltraTelBotId">ବଟ୍ ID</string>
+    <string name="UltraTelGroupId">ଗ୍ରୁପ୍ ID</string>
+    <string name="UltraTelChannelId">ଚ୍ୟାନେଲ୍ ID</string>
+    <string name="UltraTelHidePhoneLocal">ପ୍ରୋଫାଇଲରେ ଫୋନ୍ ନମ୍ବର ଲୁଚାନ୍ତୁ</string>
+    <string name="UltraTelContextMenu">ବାର୍ତ୍ତା ମେନୁର ଶୈଳୀ</string>
+    <string name="UltraTelContextMenuIOS">iOS ଦ୍ୱାରା ପ୍ରେରିତ</string>
+    <string name="UltraTelContextMenuOriginal">ମୂଳ</string>
+    <string name="UltraTelQuickEditSend">ସମ୍ପାଦନା କରି ପଠାନ୍ତୁ</string>
+    <string name="UltraTelQuickDirectForward">ସିଧାସଳଖ ଫରୱାର୍ଡ କରନ୍ତୁ</string>
+    <string name="UltraTelQuickBulkSend">ଏକାସାଙ୍ଗରେ ପଠାନ୍ତୁ</string>
+    <string name="UltraTelMediaUnavailable">ଏହି ମିଡିଆକୁ ନୂଆ ବାର୍ତ୍ତା ଭାବେ ପଠାଇ ହେବ ନାହିଁ।</string>
+    <string name="UltraTelSelectTextOrQuote">ଏହି ବାର୍ତ୍ତା ପଠାଇବାକୁ ଟେକ୍ସଟ୍ କିମ୍ବା ଉଦ୍ଧୃତି ସକ୍ରିୟ କରନ୍ତୁ।</string>
+    <string name="UltraTelUncheckQuoteForEdit">ସମ୍ପାଦିତ ଟେକ୍ସଟ୍ ପଠାଇବାକୁ ଉଦ୍ଧୃତି ବନ୍ଦ କରନ୍ତୁ।</string>
+    <string name="UltraTelDestinationForbidden">Telegram ଏହି ଗନ୍ତବ୍ୟକୁ ପଠାଇବାକୁ ଅନୁମତି ଦିଏ ନାହିଁ।</string>
+    <string name="UltraTelKeepCaptionForQuote">ଉଦ୍ଧୃତି ରଖିବାକୁ ମୂଳ କ୍ୟାପସନ୍ ରଖନ୍ତୁ କିମ୍ବା ଉଦ୍ଧୃତି ବନ୍ଦ କରନ୍ତୁ।</string>
+    <string name="UltraTelSelectMediaDestination">ମିଡିଆ ପଠାଇପାରିବେ ଏପରି ଏକ ଚ୍ୟାଟ୍ ବାଛନ୍ତୁ।</string>
+</resources>
