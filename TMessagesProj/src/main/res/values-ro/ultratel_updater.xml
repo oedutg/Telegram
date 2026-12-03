@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Actualizare UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Versiunea %1$s este disponibilă.</string>
+    <string name="UltraTelUpdateCheckFailed">Nu s-au putut verifica actualizările.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Descărcarea a început deja.</string>
+    <string name="UltraTelUpdateDownloading">Se descarcă actualizarea UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Nu s-a putut porni descărcarea.</string>
+    <string name="UltraTelUpdateInstallerFailed">Nu s-a putut deschide programul de instalare.</string>
+    <string name="UltraTelUpdateRejected">Actualizare respinsă: descărcarea sau verificarea integrității a eșuat.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Обновление UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Доступна версия %1$s.</string>
+    <string name="UltraTelUpdateCheckFailed">Не удалось проверить наличие обновлений.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Загрузка уже началась.</string>
+    <string name="UltraTelUpdateDownloading">Загрузка обновления UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Не удалось начать загрузку.</string>
+    <string name="UltraTelUpdateInstallerFailed">Не удалось открыть установщик.</string>
+    <string name="UltraTelUpdateRejected">Обновление отклонено: сбой загрузки или проверки целостности.</string>
+</resources>

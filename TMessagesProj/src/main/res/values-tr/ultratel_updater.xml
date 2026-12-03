@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel güncellemesi</string>
+    <string name="UltraTelUpdateAvailable">%1$s sürümü kullanılabilir.</string>
+    <string name="UltraTelUpdateCheckFailed">Güncellemeler kontrol edilemedi.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">İndirme zaten başladı.</string>
+    <string name="UltraTelUpdateDownloading">UltraTel güncellemesi indiriliyor</string>
+    <string name="UltraTelUpdateDownloadFailed">İndirme başlatılamadı.</string>
+    <string name="UltraTelUpdateInstallerFailed">Yükleyici açılamadı.</string>
+    <string name="UltraTelUpdateRejected">Güncelleme reddedildi: indirme veya bütünlük denetimi başarısız.</string>
+</resources>

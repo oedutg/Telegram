@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Aggiornamento di UltraTel</string>
+    <string name="UltraTelUpdateAvailable">La versione %1$s è disponibile.</string>
+    <string name="UltraTelUpdateCheckFailed">Impossibile verificare la disponibilità di aggiornamenti.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Il download è già iniziato.</string>
+    <string name="UltraTelUpdateDownloading">Download dell’aggiornamento di UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Impossibile avviare il download.</string>
+    <string name="UltraTelUpdateInstallerFailed">Impossibile aprire il programma di installazione.</string>
+    <string name="UltraTelUpdateRejected">Aggiornamento rifiutato: download o verifica di integrità non riusciti.</string>
+</resources>

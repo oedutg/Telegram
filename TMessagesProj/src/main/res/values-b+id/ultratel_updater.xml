@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Pembaruan UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Versi %1$s tersedia.</string>
+    <string name="UltraTelUpdateCheckFailed">Tidak dapat memeriksa pembaruan.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Unduhan sudah dimulai.</string>
+    <string name="UltraTelUpdateDownloading">Mengunduh pembaruan UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Tidak dapat memulai unduhan.</string>
+    <string name="UltraTelUpdateInstallerFailed">Tidak dapat membuka penginstal.</string>
+    <string name="UltraTelUpdateRejected">Pembaruan ditolak: unduhan atau pemeriksaan integritas gagal.</string>
+</resources>

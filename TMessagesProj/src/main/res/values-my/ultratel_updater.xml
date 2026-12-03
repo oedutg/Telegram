@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel အပ်ဒိတ်</string>
+    <string name="UltraTelUpdateAvailable">ဗားရှင်း %1$s ရရှိနိုင်ပါသည်။</string>
+    <string name="UltraTelUpdateCheckFailed">အပ်ဒိတ်များကို စစ်ဆေး၍မရပါ။</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">ဒေါင်းလုဒ် စတင်ပြီးဖြစ်သည်။</string>
+    <string name="UltraTelUpdateDownloading">UltraTel အပ်ဒိတ်ကို ဒေါင်းလုဒ်လုပ်နေသည်</string>
+    <string name="UltraTelUpdateDownloadFailed">ဒေါင်းလုဒ် စတင်၍မရပါ။</string>
+    <string name="UltraTelUpdateInstallerFailed">ထည့်သွင်းရေးပရိုဂရမ်ကို ဖွင့်၍မရပါ။</string>
+    <string name="UltraTelUpdateRejected">အပ်ဒိတ်ကို ပယ်ချလိုက်သည်။ ဒေါင်းလုဒ် သို့မဟုတ် ဖိုင်မှန်ကန်မှု စစ်ဆေးခြင်း မအောင်မြင်ပါ။</string>
+</resources>

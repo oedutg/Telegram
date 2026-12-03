@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel-en eguneratzea</string>
+    <string name="UltraTelUpdateAvailable">%1$s bertsioa eskuragarri dago.</string>
+    <string name="UltraTelUpdateCheckFailed">Ezin izan dira eguneratzeak egiaztatu.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Deskarga dagoeneko hasi da.</string>
+    <string name="UltraTelUpdateDownloading">UltraTel-en eguneratzea deskargatzen</string>
+    <string name="UltraTelUpdateDownloadFailed">Ezin izan da deskarga hasi.</string>
+    <string name="UltraTelUpdateInstallerFailed">Ezin izan da instalatzailea ireki.</string>
+    <string name="UltraTelUpdateRejected">Eguneratzea baztertu da: deskargak edo osotasun-egiaztapenak huts egin du.</string>
+</resources>

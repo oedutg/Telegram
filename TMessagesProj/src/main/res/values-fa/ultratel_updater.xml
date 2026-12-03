@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">به‌روزرسانی UltraTel</string>
+    <string name="UltraTelUpdateAvailable">نسخه %1$s در دسترس است.</string>
+    <string name="UltraTelUpdateCheckFailed">بررسی به‌روزرسانی‌ها ممکن نبود.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">دانلود قبلاً آغاز شده است.</string>
+    <string name="UltraTelUpdateDownloading">در حال دانلود به‌روزرسانی UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">شروع دانلود ممکن نبود.</string>
+    <string name="UltraTelUpdateInstallerFailed">باز کردن نصب‌کننده ممکن نبود.</string>
+    <string name="UltraTelUpdateRejected">به‌روزرسانی رد شد: دانلود یا بررسی یکپارچگی ناموفق بود.</string>
+</resources>

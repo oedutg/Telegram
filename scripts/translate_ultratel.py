@@ -69,6 +69,9 @@ def load_codes():
     authoritative = LIVE.exists()
     if authoritative:
         raw = json.loads(LIVE.read_text(encoding="utf-8"))
+        if isinstance(raw, dict):
+            authoritative = raw.get("source") == "langpack.getLanguages:android"
+            raw = raw["languages"]
         codes.update(x["lang_code"] if isinstance(x, dict) else x for x in raw if not isinstance(x, dict) or x.get("official", True))
     return sorted({normalize(x) for x in codes}), authoritative
 def main():
@@ -78,6 +81,7 @@ def main():
     args = parser.parse_args()
     codes, authoritative = load_codes()
     default = read_strings(RES / "values/strings.xml")
+    default.update(read_strings(RES / "values/ultratel_updater.xml"))
     keys = {k:v for k,v in default.items() if k.startswith("UltraTel")}
     report = {"live_catalog_present": authoritative, "source_keys": len(keys), "locales": {}}
     if not args.dry_run:
@@ -88,7 +92,9 @@ def main():
         try:
             folder, target = destination(code)
             path = RES / folder / "strings.xml"
+            updater_path = RES / folder / "ultratel_updater.xml"
             existing = read_strings(path)
+            existing.update(read_strings(updater_path))
             missing = {k:v for k,v in keys.items() if k not in existing}
             row["missing"] = sorted(missing)
             if args.dry_run or not missing:
@@ -126,7 +132,8 @@ def main():
                     pending[key] = translated
                 except Exception as exc:
                     row["errors"][key] = str(exc)[:200]
-            insert(path, pending)
+            insert(path, {k:v for k,v in pending.items() if not k.startswith("UltraTelUpdate")})
+            insert(updater_path, {k:v for k,v in pending.items() if k.startswith("UltraTelUpdate")})
             row["missing"] = sorted(set(missing) - set(pending))
         except Exception as exc:
             row["errors"]["locale"] = str(exc)[:200]

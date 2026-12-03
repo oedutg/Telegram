@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Sasisho la UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Toleo %1$s linapatikana.</string>
+    <string name="UltraTelUpdateCheckFailed">Imeshindikana kuangalia masasisho.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Upakuaji tayari umeanza.</string>
+    <string name="UltraTelUpdateDownloading">Inapakua sasisho la UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Imeshindikana kuanzisha upakuaji.</string>
+    <string name="UltraTelUpdateInstallerFailed">Imeshindikana kufungua kisakinishi.</string>
+    <string name="UltraTelUpdateRejected">Sasisho limekataliwa: upakuaji au ukaguzi wa uadilifu umeshindwa.</string>
+</resources>

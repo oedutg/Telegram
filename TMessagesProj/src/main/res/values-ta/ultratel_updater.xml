@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel புதுப்பிப்பு</string>
+    <string name="UltraTelUpdateAvailable">பதிப்பு %1$s கிடைக்கிறது.</string>
+    <string name="UltraTelUpdateCheckFailed">புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">பதிவிறக்கம் ஏற்கனவே தொடங்கிவிட்டது.</string>
+    <string name="UltraTelUpdateDownloading">UltraTel புதுப்பிப்பு பதிவிறக்கப்படுகிறது</string>
+    <string name="UltraTelUpdateDownloadFailed">பதிவிறக்கத்தைத் தொடங்க முடியவில்லை.</string>
+    <string name="UltraTelUpdateInstallerFailed">நிறுவியைத் திறக்க முடியவில்லை.</string>
+    <string name="UltraTelUpdateRejected">புதுப்பிப்பு நிராகரிக்கப்பட்டது: பதிவிறக்கம் அல்லது ஒருமைப்பாட்டுச் சரிபார்ப்பு தோல்வியடைந்தது.</string>
+</resources>

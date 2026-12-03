@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel અપડેટ</string>
+    <string name="UltraTelUpdateAvailable">સંસ્કરણ %1$s ઉપલબ્ધ છે.</string>
+    <string name="UltraTelUpdateCheckFailed">અપડેટ માટે તપાસ કરી શકાઈ નથી.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">ડાઉનલોડ પહેલેથી શરૂ થઈ ગયું છે.</string>
+    <string name="UltraTelUpdateDownloading">UltraTel અપડેટ ડાઉનલોડ થઈ રહ્યું છે</string>
+    <string name="UltraTelUpdateDownloadFailed">ડાઉનલોડ શરૂ કરી શકાઈ નથી.</string>
+    <string name="UltraTelUpdateInstallerFailed">ઇન્સ્ટોલર ખોલી શકાયો નથી.</string>
+    <string name="UltraTelUpdateRejected">અપડેટ નકારવામાં આવ્યું: ડાઉનલોડ અથવા અખંડિતતા તપાસ નિષ્ફળ થઈ.</string>
+</resources>

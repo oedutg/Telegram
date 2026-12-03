@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">የUltraTel ዝማኔ</string>
+    <string name="UltraTelUpdateAvailable">ስሪት %1$s ይገኛል።</string>
+    <string name="UltraTelUpdateCheckFailed">ዝማኔዎችን መፈተሽ አልተቻለም።</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">ማውረድ አስቀድሞ ተጀምሯል።</string>
+    <string name="UltraTelUpdateDownloading">የUltraTel ዝማኔ በማውረድ ላይ</string>
+    <string name="UltraTelUpdateDownloadFailed">ማውረድ መጀመር አልተቻለም።</string>
+    <string name="UltraTelUpdateInstallerFailed">መጫኛውን መክፈት አልተቻለም።</string>
+    <string name="UltraTelUpdateRejected">ዝማኔው ውድቅ ሆኗል፦ ማውረድ ወይም የታማኝነት ማረጋገጫ አልተሳካም።</string>
+</resources>

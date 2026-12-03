@@ -19,6 +19,8 @@ import android.widget.Toast;
 import androidx.core.content.FileProvider;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -81,22 +83,27 @@ public final class UltraTelUpdater {
                     checking = false;
                     if (activity.isFinishing() || (Build.VERSION.SDK_INT >= 17 && activity.isDestroyed())) return;
                     if (newCode <= installedCode) {
-                        if (manual) Toast.makeText(activity, "UltraTel já está atualizado", Toast.LENGTH_SHORT).show();
+                        if (manual) Toast.makeText(activity, LocaleController.getString(R.string.YourVersionIsLatest), Toast.LENGTH_SHORT).show();
                         return;
                     }
+                    String message = LocaleController.formatString(R.string.UltraTelUpdateAvailable,
+                            info.optString("version", String.valueOf(newCode)));
+                    String notes = info.optString("notes", "");
+                    if (!notes.trim().isEmpty()) {
+                        message += "\n\n" + notes;
+                    }
                     new AlertDialog.Builder(activity)
-                        .setTitle("Atualização do UltraTel")
-                        .setMessage("Versão " + info.optString("version", String.valueOf(newCode)) +
-                            " disponível.\\n\\n" + info.optString("notes", "Melhorias e correções."))
-                        .setNegativeButton("Depois", null)
-                        .setPositiveButton("Baixar", (d, which) -> download(activity, apkUrl, sha))
+                        .setTitle(LocaleController.getString(R.string.UltraTelUpdateTitle))
+                        .setMessage(message)
+                        .setNegativeButton(LocaleController.getString(R.string.AppUpdateRemindMeLater), null)
+                        .setPositiveButton(LocaleController.getString(R.string.AppUpdateDownloadNow), (d, which) -> download(activity, apkUrl, sha))
                         .show();
                 });
             } catch (Exception e) {
                 MAIN.post(() -> {
                     checking = false;
                     if (manual && !activity.isFinishing()) {
-                        Toast.makeText(activity, "Não foi possível verificar atualizações", Toast.LENGTH_LONG).show();
+                        Toast.makeText(activity, LocaleController.getString(R.string.UltraTelUpdateCheckFailed), Toast.LENGTH_LONG).show();
                     }
                 });
             }
@@ -141,15 +148,15 @@ public final class UltraTelUpdater {
 
     private static void download(Activity activity, String apkUrl, String expectedSha) {
         if (downloadId != -1) {
-            Toast.makeText(activity, "Download já iniciado", Toast.LENGTH_SHORT).show();
+            Toast.makeText(activity, LocaleController.getString(R.string.UltraTelUpdateDownloadAlreadyStarted), Toast.LENGTH_SHORT).show();
             return;
         }
         try {
             DownloadManager dm = (DownloadManager) activity.getSystemService(Context.DOWNLOAD_SERVICE);
             String name = "ultratel-" + System.currentTimeMillis() + ".apk";
             DownloadManager.Request request = new DownloadManager.Request(Uri.parse(apkUrl));
-            request.setTitle("Atualização do UltraTel");
-            request.setDescription("Baixando atualização assinada");
+            request.setTitle(LocaleController.getString(R.string.UltraTelUpdateTitle));
+            request.setDescription(LocaleController.getString(R.string.UltraTelUpdateDownloading));
             request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
             request.setDestinationInExternalFilesDir(activity, Environment.DIRECTORY_DOWNLOADS, name);
             long id = dm.enqueue(request);
@@ -169,10 +176,10 @@ public final class UltraTelUpdater {
             } else {
                 activity.registerReceiver(receiver, filter);
             }
-            Toast.makeText(activity, "Baixando atualização do UltraTel", Toast.LENGTH_SHORT).show();
+            Toast.makeText(activity, LocaleController.getString(R.string.UltraTelUpdateDownloading), Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             downloadId = -1;
-            Toast.makeText(activity, "Falha ao iniciar download", Toast.LENGTH_LONG).show();
+            Toast.makeText(activity, LocaleController.getString(R.string.UltraTelUpdateDownloadFailed), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -198,11 +205,11 @@ public final class UltraTelUpdater {
                     install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
                     activity.startActivity(install);
                 } catch (ActivityNotFoundException | IllegalArgumentException e) {
-                    Toast.makeText(activity, "Não foi possível abrir o instalador", Toast.LENGTH_LONG).show();
+                    Toast.makeText(activity, LocaleController.getString(R.string.UltraTelUpdateInstallerFailed), Toast.LENGTH_LONG).show();
                 }
             });
         } catch (Exception e) {
-            MAIN.post(() -> Toast.makeText(activity, "Atualização rejeitada: download ou integridade inválidos", Toast.LENGTH_LONG).show());
+            MAIN.post(() -> Toast.makeText(activity, LocaleController.getString(R.string.UltraTelUpdateRejected), Toast.LENGTH_LONG).show());
         }
     }
 

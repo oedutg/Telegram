@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Aktualizace UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Je dostupná verze %1$s.</string>
+    <string name="UltraTelUpdateCheckFailed">Nepodařilo se zkontrolovat aktualizace.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Stahování již začalo.</string>
+    <string name="UltraTelUpdateDownloading">Stahování aktualizace UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Nepodařilo se zahájit stahování.</string>
+    <string name="UltraTelUpdateInstallerFailed">Nepodařilo se otevřít instalační program.</string>
+    <string name="UltraTelUpdateRejected">Aktualizace odmítnuta: stahování nebo kontrola integrity selhaly.</string>
+</resources>

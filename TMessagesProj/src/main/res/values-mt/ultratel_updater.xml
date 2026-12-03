@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Aġġornament ta’ UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Il-verżjoni %1$s hija disponibbli.</string>
+    <string name="UltraTelUpdateCheckFailed">Ma setgħux jiġu ċċekkjati l-aġġornamenti.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">It-tniżżil diġà beda.</string>
+    <string name="UltraTelUpdateDownloading">Qed jitniżżel l-aġġornament ta’ UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Ma setax jinbeda t-tniżżil.</string>
+    <string name="UltraTelUpdateInstallerFailed">Ma setax jinfetaħ l-installatur.</string>
+    <string name="UltraTelUpdateRejected">Aġġornament miċħud: it-tniżżil jew il-verifika tal-integrità fallew.</string>
+</resources>

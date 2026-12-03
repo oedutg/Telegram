@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Nuashonrú UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Tá leagan %1$s ar fáil.</string>
+    <string name="UltraTelUpdateCheckFailed">Níorbh fhéidir nuashonruithe a sheiceáil.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Tá an íoslódáil tosaithe cheana féin.</string>
+    <string name="UltraTelUpdateDownloading">Nuashonrú UltraTel á íoslódáil</string>
+    <string name="UltraTelUpdateDownloadFailed">Níorbh fhéidir an íoslódáil a thosú.</string>
+    <string name="UltraTelUpdateInstallerFailed">Níorbh fhéidir an suiteálaí a oscailt.</string>
+    <string name="UltraTelUpdateRejected">Diúltaíodh don nuashonrú: theip ar an íoslódáil nó ar an tseiceáil sláine.</string>
+</resources>

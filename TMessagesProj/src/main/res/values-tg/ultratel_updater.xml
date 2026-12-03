@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Навсозии UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Нусхаи %1$s дастрас аст.</string>
+    <string name="UltraTelUpdateCheckFailed">Санҷидани навсозиҳо имконнопазир буд.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Боргирӣ аллакай оғоз шудааст.</string>
+    <string name="UltraTelUpdateDownloading">Навсозии UltraTel боргирӣ мешавад</string>
+    <string name="UltraTelUpdateDownloadFailed">Оғози боргирӣ имконнопазир буд.</string>
+    <string name="UltraTelUpdateInstallerFailed">Кушодани насбкунанда имконнопазир буд.</string>
+    <string name="UltraTelUpdateRejected">Навсозӣ рад шуд: боргирӣ ё санҷиши якпорчагӣ ноком шуд.</string>
+</resources>

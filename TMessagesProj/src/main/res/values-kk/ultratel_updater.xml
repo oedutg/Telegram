@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel жаңартуы</string>
+    <string name="UltraTelUpdateAvailable">%1$s нұсқасы қолжетімді.</string>
+    <string name="UltraTelUpdateCheckFailed">Жаңартуларды тексеру мүмкін болмады.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Жүктеп алу басталып қойған.</string>
+    <string name="UltraTelUpdateDownloading">UltraTel жаңартуы жүктелуде</string>
+    <string name="UltraTelUpdateDownloadFailed">Жүктеп алуды бастау мүмкін болмады.</string>
+    <string name="UltraTelUpdateInstallerFailed">Орнатқышты ашу мүмкін болмады.</string>
+    <string name="UltraTelUpdateRejected">Жаңарту қабылданбады: жүктеп алу немесе тұтастықты тексеру сәтсіз аяқталды.</string>
+</resources>

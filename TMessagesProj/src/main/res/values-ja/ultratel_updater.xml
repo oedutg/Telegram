@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel のアップデート</string>
+    <string name="UltraTelUpdateAvailable">バージョン %1$s が利用可能です。</string>
+    <string name="UltraTelUpdateCheckFailed">アップデートを確認できませんでした。</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">ダウンロードはすでに開始されています。</string>
+    <string name="UltraTelUpdateDownloading">UltraTel のアップデートをダウンロード中</string>
+    <string name="UltraTelUpdateDownloadFailed">ダウンロードを開始できませんでした。</string>
+    <string name="UltraTelUpdateInstallerFailed">インストーラーを開けませんでした。</string>
+    <string name="UltraTelUpdateRejected">アップデートが拒否されました。ダウンロードまたは整合性チェックに失敗しました。</string>
+</resources>

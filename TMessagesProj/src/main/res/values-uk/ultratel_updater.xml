@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Оновлення UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Доступна версія %1$s.</string>
+    <string name="UltraTelUpdateCheckFailed">Не вдалося перевірити наявність оновлень.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Завантаження вже розпочато.</string>
+    <string name="UltraTelUpdateDownloading">Завантаження оновлення UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Не вдалося почати завантаження.</string>
+    <string name="UltraTelUpdateInstallerFailed">Не вдалося відкрити інсталятор.</string>
+    <string name="UltraTelUpdateRejected">Оновлення відхилено: помилка завантаження або перевірки цілісності.</string>
+</resources>

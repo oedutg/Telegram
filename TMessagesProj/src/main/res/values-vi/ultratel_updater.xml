@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Cập nhật UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Phiên bản %1$s đã có sẵn.</string>
+    <string name="UltraTelUpdateCheckFailed">Không thể kiểm tra bản cập nhật.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Quá trình tải xuống đã bắt đầu.</string>
+    <string name="UltraTelUpdateDownloading">Đang tải bản cập nhật UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Không thể bắt đầu tải xuống.</string>
+    <string name="UltraTelUpdateInstallerFailed">Không thể mở trình cài đặt.</string>
+    <string name="UltraTelUpdateRejected">Bản cập nhật bị từ chối: tải xuống hoặc kiểm tra tính toàn vẹn thất bại.</string>
+</resources>

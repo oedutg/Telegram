@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel täzelenmesi</string>
+    <string name="UltraTelUpdateAvailable">%1$s wersiýasy elýeterli.</string>
+    <string name="UltraTelUpdateCheckFailed">Täzelenmeleri barlamak başartmady.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Göçürip almak eýýäm başlandy.</string>
+    <string name="UltraTelUpdateDownloading">UltraTel täzelenmesi göçürilýär</string>
+    <string name="UltraTelUpdateDownloadFailed">Göçürip almagy başlatmak başartmady.</string>
+    <string name="UltraTelUpdateInstallerFailed">Gurnaýjyny açmak başartmady.</string>
+    <string name="UltraTelUpdateRejected">Täzelenme ret edildi: göçürip almak ýa-da bitewülik barlagy şowsuz boldy.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Update ng UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Available na ang bersyong %1$s.</string>
+    <string name="UltraTelUpdateCheckFailed">Hindi masuri kung may update.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Nagsimula na ang pag-download.</string>
+    <string name="UltraTelUpdateDownloading">Dina-download ang update ng UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Hindi masimulan ang pag-download.</string>
+    <string name="UltraTelUpdateInstallerFailed">Hindi mabuksan ang installer.</string>
+    <string name="UltraTelUpdateRejected">Tinanggihan ang update: nabigo ang pag-download o pagsusuri sa integridad.</string>
+</resources>

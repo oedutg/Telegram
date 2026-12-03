@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel-update</string>
+    <string name="UltraTelUpdateAvailable">Versie %1$s is beschikbaar.</string>
+    <string name="UltraTelUpdateCheckFailed">Kon niet controleren op updates.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">De download is al gestart.</string>
+    <string name="UltraTelUpdateDownloading">UltraTel-update downloaden</string>
+    <string name="UltraTelUpdateDownloadFailed">Kon de download niet starten.</string>
+    <string name="UltraTelUpdateInstallerFailed">Kon het installatieprogramma niet openen.</string>
+    <string name="UltraTelUpdateRejected">Update geweigerd: download of integriteitscontrole mislukt.</string>
+</resources>

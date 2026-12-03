@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">อัปเดต UltraTel</string>
+    <string name="UltraTelUpdateAvailable">เวอร์ชัน %1$s พร้อมใช้งานแล้ว</string>
+    <string name="UltraTelUpdateCheckFailed">ไม่สามารถตรวจสอบการอัปเดตได้</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">การดาวน์โหลดเริ่มแล้ว</string>
+    <string name="UltraTelUpdateDownloading">กำลังดาวน์โหลดอัปเดต UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">ไม่สามารถเริ่มการดาวน์โหลดได้</string>
+    <string name="UltraTelUpdateInstallerFailed">ไม่สามารถเปิดโปรแกรมติดตั้งได้</string>
+    <string name="UltraTelUpdateRejected">การอัปเดตถูกปฏิเสธ: การดาวน์โหลดหรือการตรวจสอบความสมบูรณ์ล้มเหลว</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel ଅପଡେଟ୍</string>
+    <string name="UltraTelUpdateAvailable">ସଂସ୍କରଣ %1$s ଉପଲବ୍ଧ ଅଛି।</string>
+    <string name="UltraTelUpdateCheckFailed">ଅପଡେଟ୍ ଯାଞ୍ଚ କରିହେଲା ନାହିଁ।</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">ଡାଉନଲୋଡ୍ ପୂର୍ବରୁ ଆରମ୍ଭ ହୋଇଛି।</string>
+    <string name="UltraTelUpdateDownloading">UltraTel ଅପଡେଟ୍ ଡାଉନଲୋଡ୍ ହେଉଛି</string>
+    <string name="UltraTelUpdateDownloadFailed">ଡାଉନଲୋଡ୍ ଆରମ୍ଭ କରିହେଲା ନାହିଁ।</string>
+    <string name="UltraTelUpdateInstallerFailed">ଇନଷ୍ଟଲର୍ ଖୋଲିହେଲା ନାହିଁ।</string>
+    <string name="UltraTelUpdateRejected">ଅପଡେଟ୍ ପ୍ରତ୍ୟାଖ୍ୟାନ ହେଲା: ଡାଉନଲୋଡ୍ କିମ୍ବା ଅଖଣ୍ଡତା ଯାଞ୍ଚ ବିଫଳ ହେଲା।</string>
+</resources>

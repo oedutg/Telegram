@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel-frissítés</string>
+    <string name="UltraTelUpdateAvailable">A(z) %1$s verzió elérhető.</string>
+    <string name="UltraTelUpdateCheckFailed">Nem sikerült ellenőrizni a frissítéseket.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">A letöltés már elindult.</string>
+    <string name="UltraTelUpdateDownloading">UltraTel-frissítés letöltése</string>
+    <string name="UltraTelUpdateDownloadFailed">Nem sikerült elindítani a letöltést.</string>
+    <string name="UltraTelUpdateInstallerFailed">Nem sikerült megnyitni a telepítőt.</string>
+    <string name="UltraTelUpdateRejected">Frissítés elutasítva: a letöltés vagy az integritás-ellenőrzés sikertelen.</string>
+</resources>

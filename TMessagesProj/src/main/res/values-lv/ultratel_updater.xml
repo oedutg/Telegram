@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel atjauninājums</string>
+    <string name="UltraTelUpdateAvailable">Ir pieejama versija %1$s.</string>
+    <string name="UltraTelUpdateCheckFailed">Neizdevās pārbaudīt atjauninājumus.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Lejupielāde jau ir sākta.</string>
+    <string name="UltraTelUpdateDownloading">Notiek UltraTel atjauninājuma lejupielāde</string>
+    <string name="UltraTelUpdateDownloadFailed">Neizdevās sākt lejupielādi.</string>
+    <string name="UltraTelUpdateInstallerFailed">Neizdevās atvērt instalētāju.</string>
+    <string name="UltraTelUpdateRejected">Atjauninājums noraidīts: lejupielāde vai integritātes pārbaude neizdevās.</string>
+</resources>

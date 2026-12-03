@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel naujinimas</string>
+    <string name="UltraTelUpdateAvailable">Pasiekiama versija %1$s.</string>
+    <string name="UltraTelUpdateCheckFailed">Nepavyko patikrinti naujinimų.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Atsisiuntimas jau pradėtas.</string>
+    <string name="UltraTelUpdateDownloading">Atsisiunčiamas UltraTel naujinimas</string>
+    <string name="UltraTelUpdateDownloadFailed">Nepavyko pradėti atsisiuntimo.</string>
+    <string name="UltraTelUpdateInstallerFailed">Nepavyko atidaryti diegimo programos.</string>
+    <string name="UltraTelUpdateRejected">Naujinimas atmestas: nepavyko atsisiųsti arba patikrinti vientisumo.</string>
+</resources>

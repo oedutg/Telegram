@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Ενημέρωση UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Η έκδοση %1$s είναι διαθέσιμη.</string>
+    <string name="UltraTelUpdateCheckFailed">Δεν ήταν δυνατός ο έλεγχος ενημερώσεων.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Η λήψη έχει ήδη ξεκινήσει.</string>
+    <string name="UltraTelUpdateDownloading">Λήψη ενημέρωσης UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Δεν ήταν δυνατή η έναρξη της λήψης.</string>
+    <string name="UltraTelUpdateInstallerFailed">Δεν ήταν δυνατό το άνοιγμα του προγράμματος εγκατάστασης.</string>
+    <string name="UltraTelUpdateRejected">Η ενημέρωση απορρίφθηκε: απέτυχε η λήψη ή ο έλεγχος ακεραιότητας.</string>
+</resources>

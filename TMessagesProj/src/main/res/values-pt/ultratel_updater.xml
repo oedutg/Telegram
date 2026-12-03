@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Atualização do UltraTel</string>
+    <string name="UltraTelUpdateAvailable">A versão %1$s está disponível.</string>
+    <string name="UltraTelUpdateCheckFailed">Não foi possível verificar se existem atualizações.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">A transferência já foi iniciada.</string>
+    <string name="UltraTelUpdateDownloading">A transferir a atualização do UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Não foi possível iniciar a transferência.</string>
+    <string name="UltraTelUpdateInstallerFailed">Não foi possível abrir o instalador.</string>
+    <string name="UltraTelUpdateRejected">Atualização rejeitada: falha na transferência ou na verificação de integridade.</string>
+</resources>

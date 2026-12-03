@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">עדכון UltraTel</string>
+    <string name="UltraTelUpdateAvailable">גרסה %1$s זמינה.</string>
+    <string name="UltraTelUpdateCheckFailed">לא ניתן לבדוק אם יש עדכונים.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">ההורדה כבר החלה.</string>
+    <string name="UltraTelUpdateDownloading">עדכון UltraTel בהורדה</string>
+    <string name="UltraTelUpdateDownloadFailed">לא ניתן להתחיל את ההורדה.</string>
+    <string name="UltraTelUpdateInstallerFailed">לא ניתן לפתוח את תוכנית ההתקנה.</string>
+    <string name="UltraTelUpdateRejected">העדכון נדחה: ההורדה או בדיקת התקינות נכשלה.</string>
+</resources>

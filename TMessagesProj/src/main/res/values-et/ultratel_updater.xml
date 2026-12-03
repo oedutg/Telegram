@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTeli uuendus</string>
+    <string name="UltraTelUpdateAvailable">Versioon %1$s on saadaval.</string>
+    <string name="UltraTelUpdateCheckFailed">Uuendusi ei õnnestunud kontrollida.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Allalaadimine on juba alanud.</string>
+    <string name="UltraTelUpdateDownloading">UltraTeli uuenduse allalaadimine</string>
+    <string name="UltraTelUpdateDownloadFailed">Allalaadimist ei õnnestunud alustada.</string>
+    <string name="UltraTelUpdateInstallerFailed">Paigaldusprogrammi ei õnnestunud avada.</string>
+    <string name="UltraTelUpdateRejected">Uuendus lükati tagasi: allalaadimine või tervikluse kontroll ebaõnnestus.</string>
+</resources>

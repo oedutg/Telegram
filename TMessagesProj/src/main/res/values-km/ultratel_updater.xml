@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">ការអាប់ដេត UltraTel</string>
+    <string name="UltraTelUpdateAvailable">កំណែ %1$s អាចប្រើបានហើយ។</string>
+    <string name="UltraTelUpdateCheckFailed">មិនអាចពិនិត្យមើលការអាប់ដេតបានទេ។</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">ការទាញយកបានចាប់ផ្តើមរួចហើយ។</string>
+    <string name="UltraTelUpdateDownloading">កំពុងទាញយកការអាប់ដេត UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">មិនអាចចាប់ផ្តើមការទាញយកបានទេ។</string>
+    <string name="UltraTelUpdateInstallerFailed">មិនអាចបើកកម្មវិធីដំឡើងបានទេ។</string>
+    <string name="UltraTelUpdateRejected">ការអាប់ដេតត្រូវបានបដិសេធ៖ ការទាញយក ឬការផ្ទៀងផ្ទាត់ភាពត្រឹមត្រូវបានបរាជ័យ។</string>
+</resources>

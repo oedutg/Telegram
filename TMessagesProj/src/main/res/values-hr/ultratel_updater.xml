@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Ažuriranje UltraTela</string>
+    <string name="UltraTelUpdateAvailable">Dostupna je verzija %1$s.</string>
+    <string name="UltraTelUpdateCheckFailed">Nije moguće provjeriti ažuriranja.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Preuzimanje je već započelo.</string>
+    <string name="UltraTelUpdateDownloading">Preuzimanje ažuriranja UltraTela</string>
+    <string name="UltraTelUpdateDownloadFailed">Nije moguće pokrenuti preuzimanje.</string>
+    <string name="UltraTelUpdateInstallerFailed">Nije moguće otvoriti instalacijski program.</string>
+    <string name="UltraTelUpdateRejected">Ažuriranje odbijeno: preuzimanje ili provjera cjelovitosti nije uspjela.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Posodobitev UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Na voljo je različica %1$s.</string>
+    <string name="UltraTelUpdateCheckFailed">Posodobitev ni bilo mogoče preveriti.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Prenos se je že začel.</string>
+    <string name="UltraTelUpdateDownloading">Prenašanje posodobitve UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Prenosa ni bilo mogoče začeti.</string>
+    <string name="UltraTelUpdateInstallerFailed">Namestitvenega programa ni bilo mogoče odpreti.</string>
+    <string name="UltraTelUpdateRejected">Posodobitev je bila zavrnjena: prenos ali preverjanje celovitosti ni uspelo.</string>
+</resources>

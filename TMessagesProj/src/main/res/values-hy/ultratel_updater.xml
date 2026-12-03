@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel-ի թարմացում</string>
+    <string name="UltraTelUpdateAvailable">%1$s տարբերակը հասանելի է։</string>
+    <string name="UltraTelUpdateCheckFailed">Չհաջողվեց ստուգել թարմացումները։</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Ներբեռնումն արդեն սկսվել է։</string>
+    <string name="UltraTelUpdateDownloading">UltraTel-ի թարմացման ներբեռնում</string>
+    <string name="UltraTelUpdateDownloadFailed">Չհաջողվեց սկսել ներբեռնումը։</string>
+    <string name="UltraTelUpdateInstallerFailed">Չհաջողվեց բացել տեղադրիչը։</string>
+    <string name="UltraTelUpdateRejected">Թարմացումը մերժվել է. ներբեռնումը կամ ամբողջականության ստուգումը ձախողվել է։</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">Përditësimi i UltraTel</string>
+    <string name="UltraTelUpdateAvailable">Versioni %1$s është i disponueshëm.</string>
+    <string name="UltraTelUpdateCheckFailed">Nuk u kontrolluan dot përditësimet.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Shkarkimi ka filluar tashmë.</string>
+    <string name="UltraTelUpdateDownloading">Po shkarkohet përditësimi i UltraTel</string>
+    <string name="UltraTelUpdateDownloadFailed">Nuk u nis dot shkarkimi.</string>
+    <string name="UltraTelUpdateInstallerFailed">Nuk u hap dot instaluesi.</string>
+    <string name="UltraTelUpdateRejected">Përditësimi u refuzua: shkarkimi ose kontrolli i integritetit dështoi.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel-ის განახლება</string>
+    <string name="UltraTelUpdateAvailable">ხელმისაწვდომია ვერსია %1$s.</string>
+    <string name="UltraTelUpdateCheckFailed">განახლებების შემოწმება ვერ მოხერხდა.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">ჩამოტვირთვა უკვე დაწყებულია.</string>
+    <string name="UltraTelUpdateDownloading">UltraTel-ის განახლება იტვირთება</string>
+    <string name="UltraTelUpdateDownloadFailed">ჩამოტვირთვის დაწყება ვერ მოხერხდა.</string>
+    <string name="UltraTelUpdateInstallerFailed">ინსტალერის გახსნა ვერ მოხერხდა.</string>
+    <string name="UltraTelUpdateRejected">განახლება უარყოფილია: ჩამოტვირთვა ან მთლიანობის შემოწმება ვერ მოხერხდა.</string>
+</resources>

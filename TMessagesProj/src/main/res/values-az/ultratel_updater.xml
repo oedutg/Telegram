@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel yeniləməsi</string>
+    <string name="UltraTelUpdateAvailable">%1$s versiyası mövcuddur.</string>
+    <string name="UltraTelUpdateCheckFailed">Yeniləmələri yoxlamaq mümkün olmadı.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Endirmə artıq başlayıb.</string>
+    <string name="UltraTelUpdateDownloading">UltraTel yeniləməsi endirilir</string>
+    <string name="UltraTelUpdateDownloadFailed">Endirməni başlatmaq mümkün olmadı.</string>
+    <string name="UltraTelUpdateInstallerFailed">Quraşdırıcını açmaq mümkün olmadı.</string>
+    <string name="UltraTelUpdateRejected">Yeniləmə rədd edildi: endirmə və ya bütövlük yoxlaması uğursuz oldu.</string>
+</resources>

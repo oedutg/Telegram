@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel अपडेट</string>
+    <string name="UltraTelUpdateAvailable">संस्करण %1$s उपलब्ध छ।</string>
+    <string name="UltraTelUpdateCheckFailed">अपडेटहरू जाँच गर्न सकिएन।</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">डाउनलोड पहिले नै सुरु भइसकेको छ।</string>
+    <string name="UltraTelUpdateDownloading">UltraTel अपडेट डाउनलोड हुँदैछ</string>
+    <string name="UltraTelUpdateDownloadFailed">डाउनलोड सुरु गर्न सकिएन।</string>
+    <string name="UltraTelUpdateInstallerFailed">इन्स्टलर खोल्न सकिएन।</string>
+    <string name="UltraTelUpdateRejected">अपडेट अस्वीकृत: डाउनलोड वा अखण्डता जाँच असफल भयो।</string>
+</resources>

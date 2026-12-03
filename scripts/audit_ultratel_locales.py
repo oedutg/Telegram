@@ -39,18 +39,33 @@ def strings(path):
         result[key] = "".join(node.itertext())
     return result, duplicates
 
+def locale_strings(folder):
+    result, duplicates = {}, []
+    for name in ("strings.xml", "ultratel_updater.xml"):
+        path = folder / name
+        if not path.exists():
+            continue
+        values, repeated = strings(path)
+        duplicates.extend(repeated)
+        duplicates.extend(sorted(result.keys() & values.keys()))
+        result.update(values)
+    return result, duplicates
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--expected", type=Path, help="JSON array of official Android locale codes, or langpack language objects")
-    parser.add_argument("--strict", action="store_true", help="Require an authoritative locale list and full key coverage")
+    parser.add_argument("--strict", action="store_true", help="Require an official server catalog and full key coverage")
+    parser.add_argument("--check-candidates", action="store_true", help="Validate the bundled public candidate catalog (not proof of official server coverage)")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    default, _ = strings(RES / "values/strings.xml")
+    default, default_duplicates = locale_strings(RES / "values")
     report = {"default_keys": sorted(default), "locales": {}, "missing_expected_locales": [], "hardcoded_candidates": []}
-    errors = []
-    for path in sorted(RES.glob("values*/strings.xml")):
-        localized, duplicates = strings(path)
-        code = tag(path.parent)
+    errors = ["en"] if default_duplicates else []
+    folders = {path.parent for name in ("strings.xml", "ultratel_updater.xml")
+               for path in RES.glob("values*/" + name)}
+    for folder in sorted(folders):
+        localized, duplicates = locale_strings(folder)
+        code = tag(folder)
         if not localized and not re.fullmatch(r"[a-z]{2,3}(?:-[a-z0-9]+)*", code):
             continue
         missing = sorted(set(default) - set(localized))
@@ -61,9 +76,16 @@ def main():
                                    "duplicates": duplicates, "invalid": sorted(invalid)}
         if missing or duplicates or invalid:
             errors.append(code)
-    if args.expected:
-        raw = json.loads(args.expected.read_text(encoding="utf-8"))
+    expected_path = args.expected
+    if args.check_candidates:
+        if args.expected:
+            parser.error("Choose --expected or --check-candidates")
+        expected_path = ROOT / "localization/telegram-platform-candidates.json"
+    authoritative = False
+    if expected_path:
+        raw = json.loads(expected_path.read_text(encoding="utf-8"))
         if isinstance(raw, dict):
+            authoritative = raw.get("source") == "langpack.getLanguages:android"
             raw = raw["languages"]
         expected = {str(x["lang_code"] if isinstance(x, dict) else x).replace("_", "-").lower()
                     for x in raw if not isinstance(x, dict) or x.get("official", True)}
@@ -73,7 +95,7 @@ def main():
         report["missing_expected_locales"] = sorted(
             code for code in expected if aliases.get(code, code) not in report["locales"]
         )
-        report["expected_source"] = str(args.expected)
+        report["expected_source"] = str(expected_path)
     else:
         report["expected_source"] = None
     for module in ("TMessagesProj", "TMessagesProj_App", "TMessagesProj_AppHockeyApp"):
@@ -91,7 +113,9 @@ def main():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(payload + "\n", encoding="utf-8")
     print(payload)
-    if args.strict and (not args.expected or errors or report["missing_expected_locales"]):
+    if args.strict and not authoritative:
+        return 1
+    if (args.strict or args.check_candidates) and (errors or report["missing_expected_locales"]):
         return 1
     return 0
 

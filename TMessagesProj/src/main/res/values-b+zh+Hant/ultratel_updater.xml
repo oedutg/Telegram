@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel 更新</string>
+    <string name="UltraTelUpdateAvailable">版本 %1$s 已推出。</string>
+    <string name="UltraTelUpdateCheckFailed">無法檢查更新。</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">下載已開始。</string>
+    <string name="UltraTelUpdateDownloading">正在下載 UltraTel 更新</string>
+    <string name="UltraTelUpdateDownloadFailed">無法開始下載。</string>
+    <string name="UltraTelUpdateInstallerFailed">無法開啟安裝程式。</string>
+    <string name="UltraTelUpdateRejected">更新遭拒：下載或完整性檢查失敗。</string>
+</resources>

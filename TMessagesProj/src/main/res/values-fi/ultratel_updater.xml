@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelUpdateTitle">UltraTel-päivitys</string>
+    <string name="UltraTelUpdateAvailable">Versio %1$s on saatavilla.</string>
+    <string name="UltraTelUpdateCheckFailed">Päivityksiä ei voitu tarkistaa.</string>
+    <string name="UltraTelUpdateDownloadAlreadyStarted">Lataus on jo aloitettu.</string>
+    <string name="UltraTelUpdateDownloading">Ladataan UltraTel-päivitystä</string>
+    <string name="UltraTelUpdateDownloadFailed">Latausta ei voitu aloittaa.</string>
+    <string name="UltraTelUpdateInstallerFailed">Asennusohjelmaa ei voitu avata.</string>
+    <string name="UltraTelUpdateRejected">Päivitys hylättiin: lataus tai eheystarkistus epäonnistui.</string>
+</resources>
