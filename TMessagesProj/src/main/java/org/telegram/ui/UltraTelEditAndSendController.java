@@ -4,6 +4,8 @@ import android.text.TextUtils;
 import android.widget.Toast;
 
 import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R;
 import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.UltraTelBulkSendGuard;
@@ -141,7 +143,7 @@ public final class UltraTelEditAndSendController {
             if (!(src.getPhoto() instanceof TLRPC.TL_photo)
                     && !(src.getDocument() instanceof TLRPC.TL_document)) {
                 Toast.makeText(host.getParentActivity(),
-                        "Esta mídia não está disponível para envio como nova mensagem.",
+                        LocaleController.getString(R.string.UltraTelMediaUnavailable),
                         Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -187,7 +189,7 @@ public final class UltraTelEditAndSendController {
             }
             if (!includeQuote && TextUtils.isEmpty(outgoing)) {
                 Toast.makeText(host.getParentActivity(),
-                        "Ative Texto ou Citar para enviar esta mensagem.",
+                        LocaleController.getString(R.string.UltraTelSelectTextOrQuote),
                         Toast.LENGTH_SHORT).show();
                 return false;
             }
@@ -209,7 +211,7 @@ public final class UltraTelEditAndSendController {
         if (includeQuote && includeText && !TextUtils.equals(
                 outgoingText == null ? "" : outgoingText.toString(), original)) {
             Toast.makeText(host.getParentActivity(),
-                    "Para enviar o texto editado, desmarque Citar.",
+                    LocaleController.getString(R.string.UltraTelUncheckQuoteForEdit),
                     Toast.LENGTH_LONG).show();
             return false;
         }
@@ -218,7 +220,7 @@ public final class UltraTelEditAndSendController {
         for (Long did : dialogIds) {
             if (did == null || !isValidDestination(host, did)) {
                 Toast.makeText(host.getParentActivity(),
-                        "O Telegram não permite enviar para este destino.",
+                        LocaleController.getString(R.string.UltraTelDestinationForbidden),
                         Toast.LENGTH_SHORT).show();
                 return false;
             }
@@ -296,7 +298,7 @@ public final class UltraTelEditAndSendController {
         if (includeQuote && includeText && !TextUtils.equals(
                 caption == null ? "" : caption.toString(), originalCaption)) {
             Toast.makeText(host.getParentActivity(),
-                    "Para manter a citação, mantenha a legenda original ou desmarque Citação.",
+                    LocaleController.getString(R.string.UltraTelKeepCaptionForQuote),
                     Toast.LENGTH_LONG).show();
             return false;
         }
@@ -305,7 +307,7 @@ public final class UltraTelEditAndSendController {
         for (Long did : dialogIds) {
             if (did == null || !isValidDestination(host, did)) {
                 Toast.makeText(host.getParentActivity(),
-                        "Selecione uma conversa na qual você pode enviar mídia.",
+                        LocaleController.getString(R.string.UltraTelSelectMediaDestination),
                         Toast.LENGTH_SHORT).show();
                 return false;
             }
@@ -421,7 +423,7 @@ public final class UltraTelEditAndSendController {
         for (Long did : dialogIds) {
             if (did == null || !isValidDestination(host, did)) {
                 Toast.makeText(host.getParentActivity(),
-                        "Selecione uma conversa na qual você pode enviar mídia.",
+                        LocaleController.getString(R.string.UltraTelSelectMediaDestination),
                         Toast.LENGTH_SHORT).show();
                 return false;
             }

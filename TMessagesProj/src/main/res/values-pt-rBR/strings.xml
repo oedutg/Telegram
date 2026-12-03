@@ -1260,4 +1260,10 @@
     <string name="UltraTelQuickEditSend">Editar e enviar</string>
     <string name="UltraTelQuickDirectForward">Envio direto</string>
     <string name="UltraTelQuickBulkSend">Envio múltiplo</string>
+    <string name="UltraTelMediaUnavailable">Esta mídia não está disponível para envio como nova mensagem.</string>
+    <string name="UltraTelSelectTextOrQuote">Ative Texto ou Citar para enviar esta mensagem.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Para enviar o texto editado, desmarque Citar.</string>
+    <string name="UltraTelDestinationForbidden">O Telegram não permite enviar para este destino.</string>
+    <string name="UltraTelKeepCaptionForQuote">Para manter a citação, mantenha a legenda original ou desmarque Citação.</string>
+    <string name="UltraTelSelectMediaDestination">Selecione uma conversa na qual você pode enviar mídia.</string>
 </resources>

@@ -11690,4 +11690,10 @@
     <string name="UltraTelQuickEditSend">Edit &amp; send</string>
     <string name="UltraTelQuickDirectForward">Direct forward</string>
     <string name="UltraTelQuickBulkSend">Bulk send</string>
+    <string name="UltraTelMediaUnavailable">This media is not available to send as a new message.</string>
+    <string name="UltraTelSelectTextOrQuote">Enable Text or Quote to send this message.</string>
+    <string name="UltraTelUncheckQuoteForEdit">To send the edited text, turn off Quote.</string>
+    <string name="UltraTelDestinationForbidden">Telegram does not allow sending to this destination.</string>
+    <string name="UltraTelKeepCaptionForQuote">To keep the quote, keep the original caption or turn off Quote.</string>
+    <string name="UltraTelSelectMediaDestination">Select a chat where you can send media.</string>
 </resources>
