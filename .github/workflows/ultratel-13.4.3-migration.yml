@@ -1,0 +1,45 @@
+name: UltraTel 13.4.3 - migration and localization audit
+on:
+  push:
+    branches: [work/ultratel-13.4.3]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: false
+          persist-credentials: false
+      - name: Inventory localization
+        run: |
+          mkdir -p migration-report
+          python3 scripts/audit_ultratel_locales.py --output migration-report/locales.json
+      - name: Check integration against pinned Telegram 13.4.3
+        id: merge
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p migration-report
+          upstream=ac44f6f261e74c46f0775e87860fd06669e61b09
+          git fetch --no-tags https://github.com/TelegramMessenger/Telegram-Android.git "$upstream"
+          git merge-base HEAD "$upstream" > migration-report/merge-base.txt
+          set +e
+          git merge-tree --write-tree --name-only HEAD "$upstream" > migration-report/merge-tree.txt 2>&1
+          result=$?
+          set -e
+          echo "$result" > migration-report/merge-exit-code.txt
+          cat migration-report/merge-tree.txt
+          if [ "$result" -gt 1 ]; then exit "$result"; fi
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ultratel-13.4.3-migration-report
+          path: migration-report/
+      - name: Enforce conflict-free migration
+        run: test "$(cat migration-report/merge-exit-code.txt)" = 0

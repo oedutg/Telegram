@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID akun</string>
+    <string name="UltraTelBotId">ID bot</string>
+    <string name="UltraTelGroupId">ID grup</string>
+    <string name="UltraTelChannelId">ID kanal</string>
+    <string name="UltraTelHidePhoneLocal">Sembunyikan nomor telepon di profil</string>
+    <string name="UltraTelContextMenu">Gaya menu pesan</string>
+    <string name="UltraTelContextMenuIOS">Terinspirasi iOS</string>
+    <string name="UltraTelContextMenuOriginal">Asli</string>
+    <string name="UltraTelQuickEditSend">Edit dan kirim</string>
+    <string name="UltraTelQuickDirectForward">Teruskan langsung</string>
+    <string name="UltraTelQuickBulkSend">Kirim massal</string>
+</resources>

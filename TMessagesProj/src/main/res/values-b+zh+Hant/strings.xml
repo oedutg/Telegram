@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">帳號 ID</string>
+    <string name="UltraTelBotId">機器人 ID</string>
+    <string name="UltraTelGroupId">群組 ID</string>
+    <string name="UltraTelChannelId">頻道 ID</string>
+    <string name="UltraTelHidePhoneLocal">隱藏個人資料中的電話號碼</string>
+    <string name="UltraTelContextMenu">訊息選單樣式</string>
+    <string name="UltraTelContextMenuIOS">iOS 風格</string>
+    <string name="UltraTelContextMenuOriginal">原始樣式</string>
+    <string name="UltraTelQuickEditSend">編輯並傳送</string>
+    <string name="UltraTelQuickDirectForward">直接轉傳</string>
+    <string name="UltraTelQuickBulkSend">批次傳送</string>
+</resources>

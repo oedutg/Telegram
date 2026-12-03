@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">アカウントID</string>
+    <string name="UltraTelBotId">ボットID</string>
+    <string name="UltraTelGroupId">グループID</string>
+    <string name="UltraTelChannelId">チャンネルID</string>
+    <string name="UltraTelHidePhoneLocal">プロフィールの電話番号を非表示にする</string>
+    <string name="UltraTelContextMenu">メッセージメニューのスタイル</string>
+    <string name="UltraTelContextMenuIOS">iOS風</string>
+    <string name="UltraTelContextMenuOriginal">オリジナル</string>
+    <string name="UltraTelQuickEditSend">編集して送信</string>
+    <string name="UltraTelQuickDirectForward">直接転送</string>
+    <string name="UltraTelQuickBulkSend">一括送信</string>
+</resources>

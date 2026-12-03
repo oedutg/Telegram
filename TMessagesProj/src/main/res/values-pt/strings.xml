@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID da conta</string>
+    <string name="UltraTelBotId">ID do bot</string>
+    <string name="UltraTelGroupId">ID do grupo</string>
+    <string name="UltraTelChannelId">ID do canal</string>
+    <string name="UltraTelHidePhoneLocal">Ocultar números de telefone nos perfis</string>
+    <string name="UltraTelContextMenu">Estilo do menu de mensagens</string>
+    <string name="UltraTelContextMenuIOS">Inspirado no iOS</string>
+    <string name="UltraTelContextMenuOriginal">Original</string>
+    <string name="UltraTelQuickEditSend">Editar e enviar</string>
+    <string name="UltraTelQuickDirectForward">Reencaminhar diretamente</string>
+    <string name="UltraTelQuickBulkSend">Envio múltiplo</string>
+</resources>

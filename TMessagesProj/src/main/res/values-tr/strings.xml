@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Hesap kimliği</string>
+    <string name="UltraTelBotId">Bot kimliği</string>
+    <string name="UltraTelGroupId">Grup kimliği</string>
+    <string name="UltraTelChannelId">Kanal kimliği</string>
+    <string name="UltraTelHidePhoneLocal">Profillerde telefon numaralarını gizle</string>
+    <string name="UltraTelContextMenu">Mesaj menüsü stili</string>
+    <string name="UltraTelContextMenuIOS">iOS esintili</string>
+    <string name="UltraTelContextMenuOriginal">Orijinal</string>
+    <string name="UltraTelQuickEditSend">Düzenle ve gönder</string>
+    <string name="UltraTelQuickDirectForward">Doğrudan ilet</string>
+    <string name="UltraTelQuickBulkSend">Toplu gönder</string>
+</resources>
