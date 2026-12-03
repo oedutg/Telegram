@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ИД налога</string>
+    <string name="UltraTelBotId">ИД бота</string>
+    <string name="UltraTelGroupId">ИД групе</string>
+    <string name="UltraTelChannelId">ИД канала</string>
+    <string name="UltraTelHidePhoneLocal">Сакриј бројеве телефона у профилима</string>
+    <string name="UltraTelContextMenu">Стил менија поруке</string>
+    <string name="UltraTelContextMenuIOS">У стилу iOS-а</string>
+    <string name="UltraTelContextMenuOriginal">Оригинални</string>
+    <string name="UltraTelQuickEditSend">Уреди и пошаљи</string>
+    <string name="UltraTelQuickDirectForward">Директно прослеђивање</string>
+    <string name="UltraTelQuickBulkSend">Масовно слање</string>
+    <string name="UltraTelMediaUnavailable">Овај медијски садржај не може се послати као нова порука.</string>
+    <string name="UltraTelSelectTextOrQuote">Укључите Текст или Цитат да бисте послали поруку.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Искључите Цитат да бисте послали измењени текст.</string>
+    <string name="UltraTelDestinationForbidden">Telegram не дозвољава слање на ово одредиште.</string>
+    <string name="UltraTelKeepCaptionForQuote">Да бисте задржали цитат, оставите оригинални опис или искључите Цитат.</string>
+    <string name="UltraTelSelectMediaDestination">Изаберите разговор у који можете слати медије.</string>
+</resources>

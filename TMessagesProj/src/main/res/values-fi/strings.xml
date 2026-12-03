@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Tilin tunnus</string>
+    <string name="UltraTelBotId">Botin tunnus</string>
+    <string name="UltraTelGroupId">Ryhmän tunnus</string>
+    <string name="UltraTelChannelId">Kanavan tunnus</string>
+    <string name="UltraTelHidePhoneLocal">Piilota puhelinnumerot profiileissa</string>
+    <string name="UltraTelContextMenu">Viestivalikon tyyli</string>
+    <string name="UltraTelContextMenuIOS">iOS-tyylinen</string>
+    <string name="UltraTelContextMenuOriginal">Alkuperäinen</string>
+    <string name="UltraTelQuickEditSend">Muokkaa ja lähetä</string>
+    <string name="UltraTelQuickDirectForward">Välitä suoraan</string>
+    <string name="UltraTelQuickBulkSend">Joukkolähetys</string>
+    <string name="UltraTelMediaUnavailable">Tätä mediaa ei voi lähettää uutena viestinä.</string>
+    <string name="UltraTelSelectTextOrQuote">Ota Teksti tai Lainaus käyttöön lähettääksesi viestin.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Poista Lainaus käytöstä lähettääksesi muokatun tekstin.</string>
+    <string name="UltraTelDestinationForbidden">Telegram ei salli lähettämistä tähän kohteeseen.</string>
+    <string name="UltraTelKeepCaptionForQuote">Säilytä lainaus pitämällä alkuperäinen kuvateksti tai poista Lainaus käytöstä.</string>
+    <string name="UltraTelSelectMediaDestination">Valitse keskustelu, johon voit lähettää mediaa.</string>
+</resources>

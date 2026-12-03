@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID акаўнта</string>
+    <string name="UltraTelBotId">ID бота</string>
+    <string name="UltraTelGroupId">ID групы</string>
+    <string name="UltraTelChannelId">ID канала</string>
+    <string name="UltraTelHidePhoneLocal">Хаваць нумары тэлефонаў у профілях</string>
+    <string name="UltraTelContextMenu">Стыль меню паведамлення</string>
+    <string name="UltraTelContextMenuIOS">У стылі iOS</string>
+    <string name="UltraTelContextMenuOriginal">Арыгінальны</string>
+    <string name="UltraTelQuickEditSend">Рэдагаваць і адправіць</string>
+    <string name="UltraTelQuickDirectForward">Пераслаць напрамую</string>
+    <string name="UltraTelQuickBulkSend">Масавая адпраўка</string>
+    <string name="UltraTelMediaUnavailable">Гэты медыяфайл нельга адправіць як новае паведамленне.</string>
+    <string name="UltraTelSelectTextOrQuote">Уключыце тэкст або цытату, каб адправіць паведамленне.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Каб адправіць адрэдагаваны тэкст, выключыце цытату.</string>
+    <string name="UltraTelDestinationForbidden">Telegram не дазваляе адпраўляць у гэты чат.</string>
+    <string name="UltraTelKeepCaptionForQuote">Каб захаваць цытату, пакіньце зыходны подпіс або выключыце цытату.</string>
+    <string name="UltraTelSelectMediaDestination">Выберыце чат, у які можна адпраўляць медыя.</string>
+</resources>

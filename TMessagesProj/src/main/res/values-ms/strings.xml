@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID akaun</string>
+    <string name="UltraTelBotId">ID bot</string>
+    <string name="UltraTelGroupId">ID kumpulan</string>
+    <string name="UltraTelChannelId">ID saluran</string>
+    <string name="UltraTelHidePhoneLocal">Sembunyikan nombor telefon dalam profil</string>
+    <string name="UltraTelContextMenu">Gaya menu mesej</string>
+    <string name="UltraTelContextMenuIOS">Diilhamkan oleh iOS</string>
+    <string name="UltraTelContextMenuOriginal">Asal</string>
+    <string name="UltraTelQuickEditSend">Edit dan hantar</string>
+    <string name="UltraTelQuickDirectForward">Majukan terus</string>
+    <string name="UltraTelQuickBulkSend">Hantar secara pukal</string>
+    <string name="UltraTelMediaUnavailable">Media ini tidak boleh dihantar sebagai mesej baharu.</string>
+    <string name="UltraTelSelectTextOrQuote">Aktifkan Teks atau Petikan untuk menghantar mesej ini.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Untuk menghantar teks yang diedit, matikan Petikan.</string>
+    <string name="UltraTelDestinationForbidden">Telegram tidak membenarkan penghantaran ke destinasi ini.</string>
+    <string name="UltraTelKeepCaptionForQuote">Untuk mengekalkan petikan, kekalkan kapsyen asal atau matikan Petikan.</string>
+    <string name="UltraTelSelectMediaDestination">Pilih sembang yang membenarkan anda menghantar media.</string>
+</resources>

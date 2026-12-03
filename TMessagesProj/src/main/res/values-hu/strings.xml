@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Fiókazonosító</string>
+    <string name="UltraTelBotId">Botazonosító</string>
+    <string name="UltraTelGroupId">Csoportazonosító</string>
+    <string name="UltraTelChannelId">Csatornaazonosító</string>
+    <string name="UltraTelHidePhoneLocal">Telefonszámok elrejtése a profilokban</string>
+    <string name="UltraTelContextMenu">Üzenetmenü stílusa</string>
+    <string name="UltraTelContextMenuIOS">iOS ihlette</string>
+    <string name="UltraTelContextMenuOriginal">Eredeti</string>
+    <string name="UltraTelQuickEditSend">Szerkesztés és küldés</string>
+    <string name="UltraTelQuickDirectForward">Közvetlen továbbítás</string>
+    <string name="UltraTelQuickBulkSend">Tömeges küldés</string>
+    <string name="UltraTelMediaUnavailable">Ez a média nem küldhető el új üzenetként.</string>
+    <string name="UltraTelSelectTextOrQuote">Az üzenet küldéséhez kapcsold be a Szöveg vagy Idézet opciót.</string>
+    <string name="UltraTelUncheckQuoteForEdit">A szerkesztett szöveg küldéséhez kapcsold ki az Idézet opciót.</string>
+    <string name="UltraTelDestinationForbidden">A Telegram nem engedélyezi a küldést erre a célhelyre.</string>
+    <string name="UltraTelKeepCaptionForQuote">Az idézet megőrzéséhez tartsd meg az eredeti képaláírást, vagy kapcsold ki az Idézet opciót.</string>
+    <string name="UltraTelSelectMediaDestination">Válassz olyan csevegést, amelybe médiát küldhetsz.</string>
+</resources>

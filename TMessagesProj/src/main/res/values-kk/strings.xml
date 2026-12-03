@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Аккаунт идентификаторы</string>
+    <string name="UltraTelBotId">Бот идентификаторы</string>
+    <string name="UltraTelGroupId">Топ идентификаторы</string>
+    <string name="UltraTelChannelId">Арна идентификаторы</string>
+    <string name="UltraTelHidePhoneLocal">Профильдердегі телефон нөмірлерін жасыру</string>
+    <string name="UltraTelContextMenu">Хабар мәзірінің стилі</string>
+    <string name="UltraTelContextMenuIOS">iOS стилінде</string>
+    <string name="UltraTelContextMenuOriginal">Бастапқы</string>
+    <string name="UltraTelQuickEditSend">Өңдеу және жіберу</string>
+    <string name="UltraTelQuickDirectForward">Тікелей қайта жіберу</string>
+    <string name="UltraTelQuickBulkSend">Жаппай жіберу</string>
+    <string name="UltraTelMediaUnavailable">Бұл медианы жаңа хабар ретінде жіберу мүмкін емес.</string>
+    <string name="UltraTelSelectTextOrQuote">Хабарды жіберу үшін Мәтін немесе Дәйексөз опциясын қосыңыз.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Өңделген мәтінді жіберу үшін Дәйексөзді өшіріңіз.</string>
+    <string name="UltraTelDestinationForbidden">Telegram бұл чатқа жіберуге рұқсат бермейді.</string>
+    <string name="UltraTelKeepCaptionForQuote">Дәйексөзді сақтау үшін бастапқы сипаттаманы сақтаңыз немесе Дәйексөзді өшіріңіз.</string>
+    <string name="UltraTelSelectMediaDestination">Медиа жібере алатын чатты таңдаңыз.</string>
+</resources>

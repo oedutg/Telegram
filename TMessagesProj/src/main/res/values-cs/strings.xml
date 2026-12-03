@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID účtu</string>
+    <string name="UltraTelBotId">ID bota</string>
+    <string name="UltraTelGroupId">ID skupiny</string>
+    <string name="UltraTelChannelId">ID kanálu</string>
+    <string name="UltraTelHidePhoneLocal">Skrýt telefonní čísla v profilech</string>
+    <string name="UltraTelContextMenu">Styl nabídky zprávy</string>
+    <string name="UltraTelContextMenuIOS">Ve stylu iOS</string>
+    <string name="UltraTelContextMenuOriginal">Původní</string>
+    <string name="UltraTelQuickEditSend">Upravit a odeslat</string>
+    <string name="UltraTelQuickDirectForward">Přímé přeposlání</string>
+    <string name="UltraTelQuickBulkSend">Hromadné odeslání</string>
+    <string name="UltraTelMediaUnavailable">Toto médium nelze odeslat jako novou zprávu.</string>
+    <string name="UltraTelSelectTextOrQuote">Pro odeslání zprávy zapněte Text nebo Citaci.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Chcete-li odeslat upravený text, vypněte Citaci.</string>
+    <string name="UltraTelDestinationForbidden">Telegram neumožňuje odesílat do tohoto chatu.</string>
+    <string name="UltraTelKeepCaptionForQuote">Chcete-li zachovat citaci, ponechte původní popisek nebo vypněte Citaci.</string>
+    <string name="UltraTelSelectMediaDestination">Vyberte chat, do kterého můžete odesílat média.</string>
+</resources>

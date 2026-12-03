@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Hisob ID raqami</string>
+    <string name="UltraTelBotId">Bot ID raqami</string>
+    <string name="UltraTelGroupId">Guruh ID raqami</string>
+    <string name="UltraTelChannelId">Kanal ID raqami</string>
+    <string name="UltraTelHidePhoneLocal">Profillarda telefon raqamlarini yashirish</string>
+    <string name="UltraTelContextMenu">Xabar menyusi uslubi</string>
+    <string name="UltraTelContextMenuIOS">iOS uslubida</string>
+    <string name="UltraTelContextMenuOriginal">Asl</string>
+    <string name="UltraTelQuickEditSend">Tahrirlash va yuborish</string>
+    <string name="UltraTelQuickDirectForward">Bevosita yo‘naltirish</string>
+    <string name="UltraTelQuickBulkSend">Ommaviy yuborish</string>
+    <string name="UltraTelMediaUnavailable">Bu mediani yangi xabar sifatida yuborib bo‘lmaydi.</string>
+    <string name="UltraTelSelectTextOrQuote">Xabarni yuborish uchun Matn yoki Iqtibosni yoqing.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Tahrirlangan matnni yuborish uchun Iqtibosni o‘chiring.</string>
+    <string name="UltraTelDestinationForbidden">Telegram bu manzilga yuborishga ruxsat bermaydi.</string>
+    <string name="UltraTelKeepCaptionForQuote">Iqtibosni saqlash uchun asl izohni qoldiring yoki Iqtibosni o‘chiring.</string>
+    <string name="UltraTelSelectMediaDestination">Media yuborish mumkin bo‘lgan chatni tanlang.</string>
+</resources>

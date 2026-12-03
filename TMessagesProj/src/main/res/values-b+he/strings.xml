@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">מזהה חשבון</string>
+    <string name="UltraTelBotId">מזהה בוט</string>
+    <string name="UltraTelGroupId">מזהה קבוצה</string>
+    <string name="UltraTelChannelId">מזהה ערוץ</string>
+    <string name="UltraTelHidePhoneLocal">הסתרת מספרי טלפון בפרופילים</string>
+    <string name="UltraTelContextMenu">סגנון תפריט ההודעות</string>
+    <string name="UltraTelContextMenuIOS">בסגנון iOS</string>
+    <string name="UltraTelContextMenuOriginal">מקורי</string>
+    <string name="UltraTelQuickEditSend">עריכה ושליחה</string>
+    <string name="UltraTelQuickDirectForward">העברה ישירה</string>
+    <string name="UltraTelQuickBulkSend">שליחה מרובה</string>
+    <string name="UltraTelMediaUnavailable">לא ניתן לשלוח מדיה זו כהודעה חדשה.</string>
+    <string name="UltraTelSelectTextOrQuote">כדי לשלוח הודעה זו, יש להפעיל טקסט או ציטוט.</string>
+    <string name="UltraTelUncheckQuoteForEdit">כדי לשלוח את הטקסט הערוך, יש לכבות את הציטוט.</string>
+    <string name="UltraTelDestinationForbidden">טלגרם אינה מאפשרת לשלוח ליעד זה.</string>
+    <string name="UltraTelKeepCaptionForQuote">כדי לשמור על הציטוט, יש להשאיר את הכיתוב המקורי או לכבות את הציטוט.</string>
+    <string name="UltraTelSelectMediaDestination">יש לבחור צ׳אט שניתן לשלוח אליו מדיה.</string>
+</resources>

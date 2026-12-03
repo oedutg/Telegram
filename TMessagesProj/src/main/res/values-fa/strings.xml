@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">شناسه حساب</string>
+    <string name="UltraTelBotId">شناسه ربات</string>
+    <string name="UltraTelGroupId">شناسه گروه</string>
+    <string name="UltraTelChannelId">شناسه کانال</string>
+    <string name="UltraTelHidePhoneLocal">پنهان کردن شماره تلفن در نمایه‌ها</string>
+    <string name="UltraTelContextMenu">سبک منوی پیام</string>
+    <string name="UltraTelContextMenuIOS">با الهام از iOS</string>
+    <string name="UltraTelContextMenuOriginal">اصلی</string>
+    <string name="UltraTelQuickEditSend">ویرایش و ارسال</string>
+    <string name="UltraTelQuickDirectForward">بازارسال مستقیم</string>
+    <string name="UltraTelQuickBulkSend">ارسال گروهی</string>
+    <string name="UltraTelMediaUnavailable">این رسانه را نمی‌توان به‌عنوان پیام جدید ارسال کرد.</string>
+    <string name="UltraTelSelectTextOrQuote">برای ارسال این پیام، متن یا نقل‌قول را فعال کنید.</string>
+    <string name="UltraTelUncheckQuoteForEdit">برای ارسال متن ویرایش‌شده، نقل‌قول را غیرفعال کنید.</string>
+    <string name="UltraTelDestinationForbidden">تلگرام اجازه ارسال به این مقصد را نمی‌دهد.</string>
+    <string name="UltraTelKeepCaptionForQuote">برای حفظ نقل‌قول، توضیح اصلی را نگه دارید یا نقل‌قول را غیرفعال کنید.</string>
+    <string name="UltraTelSelectMediaDestination">گفتگویی را انتخاب کنید که بتوانید در آن رسانه ارسال کنید.</string>
+</resources>
