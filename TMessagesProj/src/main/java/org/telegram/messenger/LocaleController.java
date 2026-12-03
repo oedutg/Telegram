@@ -4810,20 +4810,58 @@ public class LocaleController {
 
     private Localization localizationInternalDefault;
     private volatile Locale localizationInternalLastLocale;
+    private volatile String localizationInternalLastSelectedLanguage;
     private volatile Localization localizationInternal = Localization.EMPTY;
     private volatile boolean localizationInternalPending;
     private @NonNull Localization localizationExternal = Localization.EMPTY;
     private int localizationExternalSize;
 
+    // The plural language can differ from the selected interface language (e.g. zh-hant).
+    private String getSelectedLocalizationLanguage() {
+        LocaleInfo info = currentLocaleInfo;
+        return info == null ? null : info.shortName;
+    }
+
+    private static String getSelectedLocalizationAsset(String language) {
+        if (TextUtils.isEmpty(language)) {
+            return null;
+        }
+        String tag = language.replace('_', '-').toLowerCase(Locale.ROOT);
+        switch (tag) {
+            case "zh-tw":
+            case "zh-hk":
+            case "zh-mo":
+            case "zh-hant":
+                tag = "zh-Hant";
+                break;
+            case "zh-cn":
+            case "zh-sg":
+            case "zh-hans":
+                tag = "zh";
+                break;
+            case "no":
+                tag = "nb";
+                break;
+            case "tl":
+                tag = "fil";
+                break;
+        }
+        return LocalizationUtils.getLocalizationAsset(Locale.forLanguageTag(tag));
+    }
+
     private void checkLocalizationInternal() {
         Locale currentLocale = this.currentLocale;
-        boolean localeChanged = !Objects.equals(localizationInternalLastLocale, currentLocale);
+        String selectedLanguage = getSelectedLocalizationLanguage();
+        boolean localeChanged = !Objects.equals(localizationInternalLastLocale, currentLocale)
+                || !Objects.equals(localizationInternalLastSelectedLanguage, selectedLanguage);
 
         if (localeChanged || localizationInternal == null || localizationInternalPending) {
             localizationInternalPending = true;
             synchronized (this) {
                 currentLocale = this.currentLocale;
-                localeChanged = !Objects.equals(localizationInternalLastLocale, currentLocale);
+                selectedLanguage = getSelectedLocalizationLanguage();
+                localeChanged = !Objects.equals(localizationInternalLastLocale, currentLocale)
+                        || !Objects.equals(localizationInternalLastSelectedLanguage, selectedLanguage);
                 if (localeChanged || localizationInternal == null) {
                     if (localizationInternalDefault == null) {
                         localizationInternalDefault = new Localization.Builder()
@@ -4831,17 +4869,20 @@ public class LocaleController {
                             .build();
                     }
 
-                    final String assetPath = LocalizationUtils.getLocalizationAsset(currentLocale);
-                    if (assetPath == null || TextUtils.equals(assetPath, LocalizationUtils.DEFAULT_LOCALIZATION)) {
-                        localizationInternal = localizationInternalDefault;
-                    } else {
-                        localizationInternal = new Localization.Builder()
-                            .addLocalization(localizationInternalDefault)
-                            .addResLocalization(ApplicationLoader.applicationContext, assetPath)
-                            .build();
+                    final String baseAssetPath = LocalizationUtils.getLocalizationAsset(currentLocale);
+                    final String selectedAssetPath = getSelectedLocalizationAsset(selectedLanguage);
+                    final Localization.Builder builder = new Localization.Builder()
+                            .addLocalization(localizationInternalDefault);
+                    if (baseAssetPath != null && !TextUtils.equals(baseAssetPath, LocalizationUtils.DEFAULT_LOCALIZATION)) {
+                        builder.addResLocalization(ApplicationLoader.applicationContext, baseAssetPath);
                     }
+                    if (selectedAssetPath != null && !TextUtils.equals(selectedAssetPath, baseAssetPath)) {
+                        builder.addResLocalization(ApplicationLoader.applicationContext, selectedAssetPath);
+                    }
+                    localizationInternal = builder.build();
 
                     localizationInternalLastLocale = currentLocale;
+                    localizationInternalLastSelectedLanguage = selectedLanguage;
                 }
             }
             localizationInternalPending = false;

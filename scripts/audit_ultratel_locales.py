@@ -63,9 +63,16 @@ def main():
             errors.append(code)
     if args.expected:
         raw = json.loads(args.expected.read_text(encoding="utf-8"))
+        if isinstance(raw, dict):
+            raw = raw["languages"]
         expected = {str(x["lang_code"] if isinstance(x, dict) else x).replace("_", "-").lower()
                     for x in raw if not isinstance(x, dict) or x.get("official", True)}
-        report["missing_expected_locales"] = sorted(expected - set(report["locales"]))
+        aliases = {"pt-pt": "pt", "zh-hans": "zh", "zh-cn": "zh", "zh-sg": "zh",
+                   "zh-tw": "zh-hant", "zh-hk": "zh-hant", "zh-mo": "zh-hant",
+                   "iw": "he", "in": "id", "tl": "fil", "no": "nb"}
+        report["missing_expected_locales"] = sorted(
+            code for code in expected if aliases.get(code, code) not in report["locales"]
+        )
         report["expected_source"] = str(args.expected)
     else:
         report["expected_source"] = None
