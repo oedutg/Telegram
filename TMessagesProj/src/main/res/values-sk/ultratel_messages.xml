@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Správa nesmie byť prázdna.</string>
+    <string name="UltraTelBulkPrivateOnly">Vyberte iba súkromné chaty.</string>
+    <string name="UltraTelBulkRecipientLimit">Vyberte 1 až 20 príjemcov.</string>
+    <string name="UltraTelBulkCooldown">Pred ďalším hromadným odoslaním počkajte %1$d h.</string>
+    <string name="UltraTelBulkConfirmMessage">Odoslať túto správu? Príjemcovia (súkromné chaty): %1$d. Ďalšiu kampaň môžete začať po 24 hodinách. Uistite sa, že príjemcovia súhlasili s prijatím správy.</string>
+    <string name="UltraTelBulkUnauthorized">Kampaň nie je povolená alebo už bola použitá.</string>
+    <string name="UltraTelSelectRecipient">Vyberte aspoň jedného príjemcu.</string>
+</resources>

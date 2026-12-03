@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">संदेश रिकामा असू शकत नाही.</string>
+    <string name="UltraTelBulkPrivateOnly">फक्त खाजगी चॅट निवडा.</string>
+    <string name="UltraTelBulkRecipientLimit">1 ते 20 प्राप्तकर्ते निवडा.</string>
+    <string name="UltraTelBulkCooldown">पुढील सामूहिक पाठवणीपूर्वी %1$d तास थांबा.</string>
+    <string name="UltraTelBulkConfirmMessage">हा संदेश पाठवायचा आहे का? प्राप्तकर्ते (खाजगी चॅट): %1$d. 24 तासांनंतर नवीन मोहीम सुरू करू शकता. प्राप्तकर्त्यांनी संदेश मिळवण्यास संमती दिली आहे याची खात्री करा.</string>
+    <string name="UltraTelBulkUnauthorized">मोहिमेला परवानगी नाही किंवा ती आधीच वापरली आहे.</string>
+    <string name="UltraTelSelectRecipient">किमान एक प्राप्तकर्ता निवडा.</string>
+</resources>

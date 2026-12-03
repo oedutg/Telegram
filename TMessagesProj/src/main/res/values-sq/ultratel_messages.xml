@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Mesazhi nuk mund të jetë bosh.</string>
+    <string name="UltraTelBulkPrivateOnly">Zgjidh vetëm biseda private.</string>
+    <string name="UltraTelBulkRecipientLimit">Zgjidh nga 1 deri në 20 marrës.</string>
+    <string name="UltraTelBulkCooldown">Prit %1$d orë para dërgimit tjetër në masë.</string>
+    <string name="UltraTelBulkConfirmMessage">Ta dërgosh këtë mesazh? Marrësit (biseda private): %1$d. Mund të nisësh një fushatë tjetër pas 24 orësh. Sigurohu që marrësit kanë pranuar ta marrin këtë mesazh.</string>
+    <string name="UltraTelBulkUnauthorized">Fushata nuk është autorizuar ose është përdorur tashmë.</string>
+    <string name="UltraTelSelectRecipient">Zgjidh të paktën një marrës.</string>
+</resources>

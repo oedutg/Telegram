@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Žinutė negali būti tuščia.</string>
+    <string name="UltraTelBulkPrivateOnly">Pasirinkite tik privačius pokalbius.</string>
+    <string name="UltraTelBulkRecipientLimit">Pasirinkite nuo 1 iki 20 gavėjų.</string>
+    <string name="UltraTelBulkCooldown">Prieš kitą masinį siuntimą palaukite %1$d val.</string>
+    <string name="UltraTelBulkConfirmMessage">Siųsti šią žinutę? Gavėjai (privatūs pokalbiai): %1$d. Kitą kampaniją galite pradėti po 24 valandų. Įsitikinkite, kad gavėjai sutiko gauti šią žinutę.</string>
+    <string name="UltraTelBulkUnauthorized">Kampanija nepatvirtinta arba jau panaudota.</string>
+    <string name="UltraTelSelectRecipient">Pasirinkite bent vieną gavėją.</string>
+</resources>

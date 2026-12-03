@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Паём холӣ буда наметавонад.</string>
+    <string name="UltraTelBulkPrivateOnly">Танҳо суҳбатҳои шахсиро интихоб кунед.</string>
+    <string name="UltraTelBulkRecipientLimit">Аз 1 то 20 қабулкунанда интихоб кунед.</string>
+    <string name="UltraTelBulkCooldown">Пеш аз ирсоли оммавии навбатӣ %1$d соат интизор шавед.</string>
+    <string name="UltraTelBulkConfirmMessage">Ин паём фиристода шавад? Қабулкунандагон (суҳбатҳои шахсӣ): %1$d. Пас аз 24 соат маъракаи дигарро оғоз карда метавонед. Боварӣ ҳосил кунед, ки қабулкунандагон барои гирифтани паём розӣ шудаанд.</string>
+    <string name="UltraTelBulkUnauthorized">Маърака иҷозат дода нашудааст ё аллакай истифода шудааст.</string>
+    <string name="UltraTelSelectRecipient">Ҳадди ақал як қабулкунандаро интихоб кунед.</string>
+</resources>

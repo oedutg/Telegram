@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">မက်ဆေ့ချ်ကို အလွတ်ထား၍မရပါ။</string>
+    <string name="UltraTelBulkPrivateOnly">ကိုယ်ပိုင်ချတ်များကိုသာ ရွေးပါ။</string>
+    <string name="UltraTelBulkRecipientLimit">လက်ခံသူ ၁ ဦးမှ ၂၀ ဦးအထိ ရွေးပါ။</string>
+    <string name="UltraTelBulkCooldown">နောက်ထပ် အစုလိုက်မပို့မီ %1$d နာရီ စောင့်ပါ။</string>
+    <string name="UltraTelBulkConfirmMessage">ဤမက်ဆေ့ချ်ကို ပို့မည်လား။ လက်ခံသူများ (ကိုယ်ပိုင်ချတ်များ) - %1$d။ ၂၄ နာရီအကြာတွင် နောက်ထပ်အစီအစဉ် စတင်နိုင်ပါသည်။ လက်ခံသူများက ဤမက်ဆေ့ချ်ကို လက်ခံရန် သဘောတူထားကြောင်း သေချာပါစေ။</string>
+    <string name="UltraTelBulkUnauthorized">အစီအစဉ်ကို ခွင့်မပြုထားပါ သို့မဟုတ် အသုံးပြုပြီးဖြစ်သည်။</string>
+    <string name="UltraTelSelectRecipient">အနည်းဆုံး လက်ခံသူတစ်ဦး ရွေးပါ။</string>
+</resources>

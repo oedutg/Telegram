@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Le message ne peut pas être vide.</string>
+    <string name="UltraTelBulkPrivateOnly">Sélectionnez uniquement des discussions privées.</string>
+    <string name="UltraTelBulkRecipientLimit">Sélectionnez de 1 à 20 destinataires.</string>
+    <string name="UltraTelBulkCooldown">Attendez %1$d h avant un nouvel envoi groupé.</string>
+    <string name="UltraTelBulkConfirmMessage">Envoyer ce message ? Destinataires (discussions privées) : %1$d. Vous pourrez lancer une autre campagne après 24 heures. Assurez-vous que les destinataires ont accepté de recevoir ce message.</string>
+    <string name="UltraTelBulkUnauthorized">Campagne non autorisée ou déjà utilisée.</string>
+    <string name="UltraTelSelectRecipient">Sélectionnez au moins un destinataire.</string>
+</resources>

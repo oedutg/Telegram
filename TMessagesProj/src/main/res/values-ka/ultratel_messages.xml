@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">შეტყობინება ცარიელი არ უნდა იყოს.</string>
+    <string name="UltraTelBulkPrivateOnly">აირჩიეთ მხოლოდ პირადი ჩატები.</string>
+    <string name="UltraTelBulkRecipientLimit">აირჩიეთ 1-დან 20-მდე მიმღები.</string>
+    <string name="UltraTelBulkCooldown">შემდეგ მასობრივ გაგზავნამდე მოიცადეთ %1$d საათი.</string>
+    <string name="UltraTelBulkConfirmMessage">გაიგზავნოს ეს შეტყობინება? მიმღებები (პირადი ჩატები): %1$d. ახალი კამპანიის დაწყება 24 საათის შემდეგ შეგიძლიათ. დარწმუნდით, რომ მიმღებები შეტყობინების მიღებას დათანხმდნენ.</string>
+    <string name="UltraTelBulkUnauthorized">კამპანია არ არის ნებადართული ან უკვე გამოყენებულია.</string>
+    <string name="UltraTelSelectRecipient">აირჩიეთ მინიმუმ ერთი მიმღები.</string>
+</resources>

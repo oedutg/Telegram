@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">消息不能为空。</string>
+    <string name="UltraTelBulkPrivateOnly">仅选择私聊。</string>
+    <string name="UltraTelBulkRecipientLimit">请选择 1 至 20 位接收者。</string>
+    <string name="UltraTelBulkCooldown">请等待 %1$d 小时后再批量发送。</string>
+    <string name="UltraTelBulkConfirmMessage">发送此消息？接收者（私聊）：%1$d。24 小时后可以开始下一次活动。请确认接收者已同意接收此消息。</string>
+    <string name="UltraTelBulkUnauthorized">活动未获授权或已使用。</string>
+    <string name="UltraTelSelectRecipient">请至少选择一位接收者。</string>
+</resources>

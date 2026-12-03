@@ -82,6 +82,7 @@ def main():
     codes, authoritative = load_codes()
     default = read_strings(RES / "values/strings.xml")
     default.update(read_strings(RES / "values/ultratel_updater.xml"))
+    default.update(read_strings(RES / "values/ultratel_messages.xml"))
     keys = {k:v for k,v in default.items() if k.startswith("UltraTel")}
     report = {"live_catalog_present": authoritative, "source_keys": len(keys), "locales": {}}
     if not args.dry_run:
@@ -95,6 +96,8 @@ def main():
             updater_path = RES / folder / "ultratel_updater.xml"
             existing = read_strings(path)
             existing.update(read_strings(updater_path))
+            messages_path = RES / folder / "ultratel_messages.xml"
+            existing.update(read_strings(messages_path))
             missing = {k:v for k,v in keys.items() if k not in existing}
             row["missing"] = sorted(missing)
             if args.dry_run or not missing:
@@ -132,8 +135,11 @@ def main():
                     pending[key] = translated
                 except Exception as exc:
                     row["errors"][key] = str(exc)[:200]
-            insert(path, {k:v for k,v in pending.items() if not k.startswith("UltraTelUpdate")})
+            def message_key(k):
+                return k.startswith("UltraTelBulk") or k in {"UltraTelEmptyMessage", "UltraTelSelectRecipient"}
+            insert(path, {k:v for k,v in pending.items() if not k.startswith("UltraTelUpdate") and not message_key(k)})
             insert(updater_path, {k:v for k,v in pending.items() if k.startswith("UltraTelUpdate")})
+            insert(messages_path, {k:v for k,v in pending.items() if message_key(k)})
             row["missing"] = sorted(set(missing) - set(pending))
         except Exception as exc:
             row["errors"]["locale"] = str(exc)[:200]

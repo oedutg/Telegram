@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Habar boş bolup bilmez.</string>
+    <string name="UltraTelBulkPrivateOnly">Diňe şahsy söhbetleri saýlaň.</string>
+    <string name="UltraTelBulkRecipientLimit">1-den 20-ä çenli alyjy saýlaň.</string>
+    <string name="UltraTelBulkCooldown">Indiki köpçülikleýin iberişden öň %1$d sagat garaşyň.</string>
+    <string name="UltraTelBulkConfirmMessage">Bu habary ibermelimi? Alyjylar (şahsy söhbetler): %1$d. 24 sagatdan soň täze kampaniýa başlap bilersiňiz. Alyjylaryň bu habary almaga razy bolandyklaryna göz ýetiriň.</string>
+    <string name="UltraTelBulkUnauthorized">Kampaniýa rugsat berilmedik ýa-da eýýäm ulanylan.</string>
+    <string name="UltraTelSelectRecipient">Iň bolmanda bir alyjy saýlaň.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">لا يمكن أن تكون الرسالة فارغة.</string>
+    <string name="UltraTelBulkPrivateOnly">حدد المحادثات الخاصة فقط.</string>
+    <string name="UltraTelBulkRecipientLimit">حدد من 1 إلى 20 مستلمًا.</string>
+    <string name="UltraTelBulkCooldown">انتظر %1$d ساعة قبل إرسال جماعي آخر.</string>
+    <string name="UltraTelBulkConfirmMessage">إرسال هذه الرسالة؟ المستلمون (المحادثات الخاصة): %1$d. يمكنك بدء حملة أخرى بعد 24 ساعة. تأكد من موافقة المستلمين على تلقي هذه الرسالة.</string>
+    <string name="UltraTelBulkUnauthorized">الحملة غير مصرح بها أو مستخدمة بالفعل.</string>
+    <string name="UltraTelSelectRecipient">حدد مستلمًا واحدًا على الأقل.</string>
+</resources>

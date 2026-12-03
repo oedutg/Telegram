@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Sõnum ei tohi olla tühi.</string>
+    <string name="UltraTelBulkPrivateOnly">Vali ainult privaatvestlused.</string>
+    <string name="UltraTelBulkRecipientLimit">Vali 1–20 saajat.</string>
+    <string name="UltraTelBulkCooldown">Oota %1$d tundi enne järgmist hulgisaatmist.</string>
+    <string name="UltraTelBulkConfirmMessage">Kas saata see sõnum? Saajad (privaatvestlused): %1$d. Uut kampaaniat saad alustada 24 tunni pärast. Veendu, et saajad on sõnumi saamisega nõustunud.</string>
+    <string name="UltraTelBulkUnauthorized">Kampaania pole lubatud või on juba kasutatud.</string>
+    <string name="UltraTelSelectRecipient">Vali vähemalt üks saaja.</string>
+</resources>

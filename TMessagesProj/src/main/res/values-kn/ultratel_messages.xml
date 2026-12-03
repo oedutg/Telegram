@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">ಸಂದೇಶ ಖಾಲಿಯಾಗಿರಬಾರದು.</string>
+    <string name="UltraTelBulkPrivateOnly">ಖಾಸಗಿ ಚಾಟ್‌ಗಳನ್ನು ಮಾತ್ರ ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="UltraTelBulkRecipientLimit">1 ರಿಂದ 20 ಸ್ವೀಕರಿಸುವವರನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="UltraTelBulkCooldown">ಮುಂದಿನ ಸಾಮೂಹಿಕ ಕಳುಹಿಸುವಿಕೆಗೆ ಮೊದಲು %1$d ಗಂಟೆ ಕಾಯಿರಿ.</string>
+    <string name="UltraTelBulkConfirmMessage">ಈ ಸಂದೇಶವನ್ನು ಕಳುಹಿಸಬೇಕೇ? ಸ್ವೀಕರಿಸುವವರು (ಖಾಸಗಿ ಚಾಟ್‌ಗಳು): %1$d. 24 ಗಂಟೆಗಳ ನಂತರ ಮತ್ತೊಂದು ಅಭಿಯಾನ ಆರಂಭಿಸಬಹುದು. ಸಂದೇಶವನ್ನು ಸ್ವೀಕರಿಸಲು ಅವರು ಒಪ್ಪಿದ್ದಾರೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</string>
+    <string name="UltraTelBulkUnauthorized">ಅಭಿಯಾನಕ್ಕೆ ಅನುಮತಿ ಇಲ್ಲ ಅಥವಾ ಈಗಾಗಲೇ ಬಳಸಲಾಗಿದೆ.</string>
+    <string name="UltraTelSelectRecipient">ಕನಿಷ್ಠ ಒಬ್ಬ ಸ್ವೀಕರಿಸುವವರನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+</resources>

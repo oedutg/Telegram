@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Το μήνυμα δεν μπορεί να είναι κενό.</string>
+    <string name="UltraTelBulkPrivateOnly">Επιλέξτε μόνο ιδιωτικές συνομιλίες.</string>
+    <string name="UltraTelBulkRecipientLimit">Επιλέξτε 1 έως 20 παραλήπτες.</string>
+    <string name="UltraTelBulkCooldown">Περιμένετε %1$d ώρες πριν από την επόμενη μαζική αποστολή.</string>
+    <string name="UltraTelBulkConfirmMessage">Να σταλεί αυτό το μήνυμα; Παραλήπτες (ιδιωτικές συνομιλίες): %1$d. Μπορείτε να ξεκινήσετε νέα καμπάνια μετά από 24 ώρες. Βεβαιωθείτε ότι οι παραλήπτες έχουν συμφωνήσει να λάβουν το μήνυμα.</string>
+    <string name="UltraTelBulkUnauthorized">Η καμπάνια δεν έχει εγκριθεί ή έχει ήδη χρησιμοποιηθεί.</string>
+    <string name="UltraTelSelectRecipient">Επιλέξτε τουλάχιστον έναν παραλήπτη.</string>
+</resources>

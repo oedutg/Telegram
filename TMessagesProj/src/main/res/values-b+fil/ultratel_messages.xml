@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Hindi maaaring walang laman ang mensahe.</string>
+    <string name="UltraTelBulkPrivateOnly">Mga pribadong chat lamang ang piliin.</string>
+    <string name="UltraTelBulkRecipientLimit">Pumili ng 1 hanggang 20 recipient.</string>
+    <string name="UltraTelBulkCooldown">Maghintay ng %1$d oras bago muling magpadala nang maramihan.</string>
+    <string name="UltraTelBulkConfirmMessage">Ipadala ang mensaheng ito? Mga recipient (pribadong chat): %1$d. Maaari kang magsimula ng ibang campaign pagkalipas ng 24 oras. Tiyaking pumayag ang mga recipient na tanggapin ang mensaheng ito.</string>
+    <string name="UltraTelBulkUnauthorized">Hindi awtorisado o nagamit na ang campaign.</string>
+    <string name="UltraTelSelectRecipient">Pumili ng kahit isang recipient.</string>
+</resources>

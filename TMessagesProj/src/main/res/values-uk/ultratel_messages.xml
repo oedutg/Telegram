@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Повідомлення не може бути порожнім.</string>
+    <string name="UltraTelBulkPrivateOnly">Виберіть лише особисті чати.</string>
+    <string name="UltraTelBulkRecipientLimit">Виберіть від 1 до 20 одержувачів.</string>
+    <string name="UltraTelBulkCooldown">Зачекайте %1$d год перед наступним масовим надсиланням.</string>
+    <string name="UltraTelBulkConfirmMessage">Надіслати повідомлення? Одержувачі (особисті чати): %1$d. Наступну кампанію можна почати через 24 години. Переконайтеся, що одержувачі погодилися отримати це повідомлення.</string>
+    <string name="UltraTelBulkUnauthorized">Кампанію не дозволено або вже використано.</string>
+    <string name="UltraTelSelectRecipient">Виберіть принаймні одного одержувача.</string>
+</resources>

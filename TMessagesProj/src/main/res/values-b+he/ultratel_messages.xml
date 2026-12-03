@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">ההודעה אינה יכולה להיות ריקה.</string>
+    <string name="UltraTelBulkPrivateOnly">יש לבחור צ׳אטים פרטיים בלבד.</string>
+    <string name="UltraTelBulkRecipientLimit">יש לבחור 1 עד 20 נמענים.</string>
+    <string name="UltraTelBulkCooldown">יש להמתין %1$d שעות לפני שליחה מרובה נוספת.</string>
+    <string name="UltraTelBulkConfirmMessage">לשלוח הודעה זו? נמענים (צ׳אטים פרטיים): %1$d. ניתן להתחיל קמפיין נוסף לאחר 24 שעות. יש לוודא שהנמענים הסכימו לקבל הודעה זו.</string>
+    <string name="UltraTelBulkUnauthorized">הקמפיין אינו מורשה או שכבר נעשה בו שימוש.</string>
+    <string name="UltraTelSelectRecipient">יש לבחור לפחות נמען אחד.</string>
+</resources>

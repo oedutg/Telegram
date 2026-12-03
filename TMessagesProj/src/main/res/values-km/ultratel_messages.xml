@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">សារមិនអាចទទេបានទេ។</string>
+    <string name="UltraTelBulkPrivateOnly">ជ្រើសរើសតែការជជែកឯកជនប៉ុណ្ណោះ។</string>
+    <string name="UltraTelBulkRecipientLimit">ជ្រើសរើសអ្នកទទួលពី 1 ដល់ 20 នាក់។</string>
+    <string name="UltraTelBulkCooldown">រង់ចាំ %1$d ម៉ោងមុនពេលផ្ញើច្រើនម្តងទៀត។</string>
+    <string name="UltraTelBulkConfirmMessage">ផ្ញើសារនេះឬ? អ្នកទទួល (ការជជែកឯកជន)៖ %1$d។ អ្នកអាចចាប់ផ្តើមយុទ្ធនាការថ្មីបន្ទាប់ពី 24 ម៉ោង។ សូមប្រាកដថាអ្នកទទួលបានយល់ព្រមទទួលសារនេះ។</string>
+    <string name="UltraTelBulkUnauthorized">យុទ្ធនាការមិនត្រូវបានអនុញ្ញាត ឬបានប្រើរួចហើយ។</string>
+    <string name="UltraTelSelectRecipient">ជ្រើសរើសអ្នកទទួលយ៉ាងហោចណាស់ម្នាក់។</string>
+</resources>

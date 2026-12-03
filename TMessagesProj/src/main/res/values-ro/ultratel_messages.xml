@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Mesajul nu poate fi gol.</string>
+    <string name="UltraTelBulkPrivateOnly">Selectează doar conversații private.</string>
+    <string name="UltraTelBulkRecipientLimit">Selectează între 1 și 20 de destinatari.</string>
+    <string name="UltraTelBulkCooldown">Așteaptă %1$d ore înainte de următoarea trimitere în masă.</string>
+    <string name="UltraTelBulkConfirmMessage">Trimiți acest mesaj? Destinatari (conversații private): %1$d. Poți începe altă campanie după 24 de ore. Asigură-te că destinatarii au acceptat să primească mesajul.</string>
+    <string name="UltraTelBulkUnauthorized">Campania nu este autorizată sau a fost deja utilizată.</string>
+    <string name="UltraTelSelectRecipient">Selectează cel puțin un destinatar.</string>
+</resources>

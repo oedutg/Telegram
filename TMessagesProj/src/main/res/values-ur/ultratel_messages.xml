@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">پیغام خالی نہیں ہو سکتا۔</string>
+    <string name="UltraTelBulkPrivateOnly">صرف نجی چیٹس منتخب کریں۔</string>
+    <string name="UltraTelBulkRecipientLimit">1 سے 20 وصول کنندگان منتخب کریں۔</string>
+    <string name="UltraTelBulkCooldown">دوبارہ بڑی تعداد میں بھیجنے سے پہلے %1$d گھنٹے انتظار کریں۔</string>
+    <string name="UltraTelBulkConfirmMessage">یہ پیغام بھیجیں؟ وصول کنندگان (نجی چیٹس): %1$d۔ 24 گھنٹے بعد نئی مہم شروع کر سکتے ہیں۔ یقینی بنائیں کہ وصول کنندگان نے یہ پیغام وصول کرنے پر رضامندی دی ہے۔</string>
+    <string name="UltraTelBulkUnauthorized">مہم کی اجازت نہیں یا پہلے ہی استعمال ہو چکی ہے۔</string>
+    <string name="UltraTelSelectRecipient">کم از کم ایک وصول کنندہ منتخب کریں۔</string>
+</resources>

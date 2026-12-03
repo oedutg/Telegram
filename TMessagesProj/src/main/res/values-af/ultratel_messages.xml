@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Die boodskap mag nie leeg wees nie.</string>
+    <string name="UltraTelBulkPrivateOnly">Kies slegs privaat gesprekke.</string>
+    <string name="UltraTelBulkRecipientLimit">Kies 1 tot 20 ontvangers.</string>
+    <string name="UltraTelBulkCooldown">Wag %1$d uur voor die volgende massaversending.</string>
+    <string name="UltraTelBulkConfirmMessage">Stuur hierdie boodskap? Ontvangers (privaat gesprekke): %1$d. Jy kan ná 24 uur nog ’n veldtog begin. Maak seker ontvangers het ingestem om die boodskap te ontvang.</string>
+    <string name="UltraTelBulkUnauthorized">Veldtog nie gemagtig nie of reeds gebruik.</string>
+    <string name="UltraTelSelectRecipient">Kies minstens een ontvanger.</string>
+</resources>

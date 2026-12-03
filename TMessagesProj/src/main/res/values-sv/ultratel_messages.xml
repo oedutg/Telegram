@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Meddelandet får inte vara tomt.</string>
+    <string name="UltraTelBulkPrivateOnly">Välj endast privata chattar.</string>
+    <string name="UltraTelBulkRecipientLimit">Välj 1 till 20 mottagare.</string>
+    <string name="UltraTelBulkCooldown">Vänta %1$d timmar innan nästa massutskick.</string>
+    <string name="UltraTelBulkConfirmMessage">Skicka meddelandet? Mottagare (privata chattar): %1$d. Du kan starta en ny kampanj efter 24 timmar. Kontrollera att mottagarna har samtyckt till att ta emot meddelandet.</string>
+    <string name="UltraTelBulkUnauthorized">Kampanjen är inte godkänd eller har redan använts.</string>
+    <string name="UltraTelSelectRecipient">Välj minst en mottagare.</string>
+</resources>

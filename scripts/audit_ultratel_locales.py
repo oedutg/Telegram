@@ -41,7 +41,7 @@ def strings(path):
 
 def locale_strings(folder):
     result, duplicates = {}, []
-    for name in ("strings.xml", "ultratel_updater.xml"):
+    for name in ("strings.xml", "ultratel_updater.xml", "ultratel_messages.xml"):
         path = folder / name
         if not path.exists():
             continue
@@ -61,7 +61,7 @@ def main():
     default, default_duplicates = locale_strings(RES / "values")
     report = {"default_keys": sorted(default), "locales": {}, "missing_expected_locales": [], "hardcoded_candidates": []}
     errors = ["en"] if default_duplicates else []
-    folders = {path.parent for name in ("strings.xml", "ultratel_updater.xml")
+    folders = {path.parent for name in ("strings.xml", "ultratel_updater.xml", "ultratel_messages.xml")
                for path in RES.glob("values*/" + name)}
     for folder in sorted(folders):
         localized, duplicates = locale_strings(folder)
@@ -98,6 +98,7 @@ def main():
         report["expected_source"] = str(expected_path)
     else:
         report["expected_source"] = None
+    report["authoritative_catalog"] = authoritative
     for module in ("TMessagesProj", "TMessagesProj_App", "TMessagesProj_AppHockeyApp"):
         for path in (ROOT / module / "src/main/java").rglob("UltraTel*.java"):
             for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):

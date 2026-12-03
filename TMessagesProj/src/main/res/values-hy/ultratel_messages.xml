@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Հաղորդագրությունը չի կարող դատարկ լինել։</string>
+    <string name="UltraTelBulkPrivateOnly">Ընտրեք միայն անձնական զրույցներ։</string>
+    <string name="UltraTelBulkRecipientLimit">Ընտրեք 1-ից 20 ստացող։</string>
+    <string name="UltraTelBulkCooldown">Հաջորդ զանգվածային ուղարկումից առաջ սպասեք %1$d ժամ։</string>
+    <string name="UltraTelBulkConfirmMessage">Ուղարկե՞լ այս հաղորդագրությունը։ Ստացողներ (անձնական զրույցներ)՝ %1$d։ Հաջորդ արշավը կարող եք սկսել 24 ժամ անց։ Համոզվեք, որ ստացողները համաձայնել են ստանալ հաղորդագրությունը։</string>
+    <string name="UltraTelBulkUnauthorized">Արշավը թույլատրված չէ կամ արդեն օգտագործվել է։</string>
+    <string name="UltraTelSelectRecipient">Ընտրեք առնվազն մեկ ստացող։</string>
+</resources>

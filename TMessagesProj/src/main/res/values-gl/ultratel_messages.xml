@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">A mensaxe non pode estar baleira.</string>
+    <string name="UltraTelBulkPrivateOnly">Selecciona só chats privados.</string>
+    <string name="UltraTelBulkRecipientLimit">Selecciona entre 1 e 20 destinatarios.</string>
+    <string name="UltraTelBulkCooldown">Agarda %1$d h antes doutro envío masivo.</string>
+    <string name="UltraTelBulkConfirmMessage">Enviar esta mensaxe? Destinatarios (chats privados): %1$d. Poderás iniciar outra campaña despois de 24 horas. Asegúrate de que os destinatarios aceptaron recibir esta mensaxe.</string>
+    <string name="UltraTelBulkUnauthorized">Campaña non autorizada ou xa utilizada.</string>
+    <string name="UltraTelSelectRecipient">Selecciona polo menos un destinatario.</string>
+</resources>

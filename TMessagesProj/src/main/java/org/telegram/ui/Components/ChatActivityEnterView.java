@@ -419,7 +419,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         labels.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView title = new TextView(getContext());
-        title.setText("Editar e enviar");
+        title.setText(getString(R.string.UltraTelQuickEditSend));
         title.setTextColor(getThemedColor(Theme.key_chat_replyPanelName));
         title.setTypeface(AndroidUtilities.bold());
         title.setTextSize(14);
@@ -428,9 +428,9 @@ public class ChatActivityEnterView extends FrameLayout implements
                 LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
 
         TextView description = new TextView(getContext());
-        String type = source.isVideo() ? "Vídeo" : source.isGif() ? "GIF"
-                : source.type == MessageObject.TYPE_TEXT ? "Mensagem" : "Foto";
-        description.setText(count > 1 ? count + " mídias" : type);
+        String type = source.isVideo() ? getString(R.string.AttachVideo) : source.isGif() ? getString(R.string.AttachGif)
+                : source.type == MessageObject.TYPE_TEXT ? getString(R.string.Message) : getString(R.string.AttachPhoto);
+        description.setText(count > 1 ? LocaleController.formatPluralString("Media", count) : type);
         if (source.type == MessageObject.TYPE_TEXT) {
             thumbnail.setVisibility(View.GONE);
         }
@@ -449,7 +449,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         cancel.setText("×");
         cancel.setTextSize(27);
         cancel.setGravity(Gravity.CENTER);
-        cancel.setContentDescription("Cancelar Editar e enviar");
+        cancel.setContentDescription(getString(R.string.Cancel) + " — " + getString(R.string.UltraTelQuickEditSend));
         cancel.setTextColor(getThemedColor(Theme.key_chat_messagePanelText));
         cancel.setOnClickListener(v -> {
             if (onCancel != null) {

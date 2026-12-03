@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Pesan tidak boleh kosong.</string>
+    <string name="UltraTelBulkPrivateOnly">Pilih hanya obrolan pribadi.</string>
+    <string name="UltraTelBulkRecipientLimit">Pilih 1 hingga 20 penerima.</string>
+    <string name="UltraTelBulkCooldown">Tunggu %1$d jam sebelum pengiriman massal berikutnya.</string>
+    <string name="UltraTelBulkConfirmMessage">Kirim pesan ini? Penerima (obrolan pribadi): %1$d. Anda dapat memulai kampanye lain setelah 24 jam. Pastikan penerima telah setuju menerima pesan ini.</string>
+    <string name="UltraTelBulkUnauthorized">Kampanye tidak diizinkan atau sudah digunakan.</string>
+    <string name="UltraTelSelectRecipient">Pilih setidaknya satu penerima.</string>
+</resources>

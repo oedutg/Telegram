@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">सन्देश खाली हुन सक्दैन।</string>
+    <string name="UltraTelBulkPrivateOnly">निजी च्याट मात्र छान्नुहोस्।</string>
+    <string name="UltraTelBulkRecipientLimit">1 देखि 20 जना प्रापक छान्नुहोस्।</string>
+    <string name="UltraTelBulkCooldown">अर्को सामूहिक पठाइअघि %1$d घण्टा पर्खनुहोस्।</string>
+    <string name="UltraTelBulkConfirmMessage">यो सन्देश पठाउने? प्रापकहरू (निजी च्याट): %1$d। 24 घण्टापछि अर्को अभियान सुरु गर्न सक्नुहुन्छ। प्रापकहरूले यो सन्देश प्राप्त गर्न सहमति दिएका छन् भनी सुनिश्चित गर्नुहोस्।</string>
+    <string name="UltraTelBulkUnauthorized">अभियान अधिकृत छैन वा पहिले नै प्रयोग भएको छ।</string>
+    <string name="UltraTelSelectRecipient">कम्तीमा एक जना प्रापक छान्नुहोस्।</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Порука не сме бити празна.</string>
+    <string name="UltraTelBulkPrivateOnly">Изаберите само приватне разговоре.</string>
+    <string name="UltraTelBulkRecipientLimit">Изаберите од 1 до 20 прималаца.</string>
+    <string name="UltraTelBulkCooldown">Сачекајте %1$d ч пре следећег масовног слања.</string>
+    <string name="UltraTelBulkConfirmMessage">Послати ову поруку? Примаоци (приватни разговори): %1$d. Нову кампању можете започети после 24 сата. Уверите се да су примаоци пристали да приме ову поруку.</string>
+    <string name="UltraTelBulkUnauthorized">Кампања није одобрена или је већ искоришћена.</string>
+    <string name="UltraTelSelectRecipient">Изаберите најмање једног примаоца.</string>
+</resources>

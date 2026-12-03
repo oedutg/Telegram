@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Mesaj boş ola bilməz.</string>
+    <string name="UltraTelBulkPrivateOnly">Yalnız şəxsi söhbətləri seçin.</string>
+    <string name="UltraTelBulkRecipientLimit">1-dən 20-dək alıcı seçin.</string>
+    <string name="UltraTelBulkCooldown">Növbəti kütləvi göndərişdən əvvəl %1$d saat gözləyin.</string>
+    <string name="UltraTelBulkConfirmMessage">Bu mesaj göndərilsin? Alıcılar (şəxsi söhbətlər): %1$d. 24 saatdan sonra yeni kampaniya başlada bilərsiniz. Alıcıların bu mesajı almağa razı olduğuna əmin olun.</string>
+    <string name="UltraTelBulkUnauthorized">Kampaniyaya icazə verilməyib və ya artıq istifadə olunub.</string>
+    <string name="UltraTelSelectRecipient">Ən azı bir alıcı seçin.</string>
+</resources>

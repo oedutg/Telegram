@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">메시지를 비워 둘 수 없습니다.</string>
+    <string name="UltraTelBulkPrivateOnly">개인 채팅만 선택하세요.</string>
+    <string name="UltraTelBulkRecipientLimit">받는 사람을 1~20명 선택하세요.</string>
+    <string name="UltraTelBulkCooldown">다음 일괄 전송까지 %1$d시간 기다리세요.</string>
+    <string name="UltraTelBulkConfirmMessage">이 메시지를 보낼까요? 받는 사람(개인 채팅): %1$d. 24시간 후 새 캠페인을 시작할 수 있습니다. 받는 사람이 이 메시지 수신에 동의했는지 확인하세요.</string>
+    <string name="UltraTelBulkUnauthorized">허용되지 않았거나 이미 사용된 캠페인입니다.</string>
+    <string name="UltraTelSelectRecipient">받는 사람을 한 명 이상 선택하세요.</string>
+</resources>

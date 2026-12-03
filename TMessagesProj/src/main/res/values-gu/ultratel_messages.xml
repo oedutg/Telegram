@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">સંદેશ ખાલી ન હોઈ શકે.</string>
+    <string name="UltraTelBulkPrivateOnly">ફક્ત ખાનગી ચેટ પસંદ કરો.</string>
+    <string name="UltraTelBulkRecipientLimit">1 થી 20 પ્રાપ્તકર્તા પસંદ કરો.</string>
+    <string name="UltraTelBulkCooldown">આગામી એકસાથે મોકલતા પહેલાં %1$d કલાક રાહ જુઓ.</string>
+    <string name="UltraTelBulkConfirmMessage">આ સંદેશ મોકલવો છે? પ્રાપ્તકર્તા (ખાનગી ચેટ): %1$d. 24 કલાક પછી બીજું અભિયાન શરૂ કરી શકો છો. ખાતરી કરો કે પ્રાપ્તકર્તાઓએ આ સંદેશ મેળવવા સંમતિ આપી છે.</string>
+    <string name="UltraTelBulkUnauthorized">અભિયાન અધિકૃત નથી અથવા પહેલેથી ઉપયોગમાં લેવાયું છે.</string>
+    <string name="UltraTelSelectRecipient">ઓછામાં ઓછો એક પ્રાપ્તકર્તા પસંદ કરો.</string>
+</resources>

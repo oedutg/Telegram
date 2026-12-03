@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">El missatge no pot estar buit.</string>
+    <string name="UltraTelBulkPrivateOnly">Selecciona només xats privats.</string>
+    <string name="UltraTelBulkRecipientLimit">Selecciona entre 1 i 20 destinataris.</string>
+    <string name="UltraTelBulkCooldown">Espera %1$d h abans d’un altre enviament massiu.</string>
+    <string name="UltraTelBulkConfirmMessage">Enviar aquest missatge? Destinataris (xats privats): %1$d. Podràs iniciar una altra campanya després de 24 hores. Assegura’t que els destinataris han acceptat rebre aquest missatge.</string>
+    <string name="UltraTelBulkUnauthorized">Campanya no autoritzada o ja utilitzada.</string>
+    <string name="UltraTelSelectRecipient">Selecciona almenys un destinatari.</string>
+</resources>

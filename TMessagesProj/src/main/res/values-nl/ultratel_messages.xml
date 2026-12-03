@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Het bericht mag niet leeg zijn.</string>
+    <string name="UltraTelBulkPrivateOnly">Selecteer alleen privéchats.</string>
+    <string name="UltraTelBulkRecipientLimit">Selecteer 1 tot 20 ontvangers.</string>
+    <string name="UltraTelBulkCooldown">Wacht %1$d uur voor een nieuwe massaverzending.</string>
+    <string name="UltraTelBulkConfirmMessage">Dit bericht verzenden? Ontvangers (privéchats): %1$d. Na 24 uur kun je een nieuwe campagne starten. Zorg dat de ontvangers ermee hebben ingestemd dit bericht te ontvangen.</string>
+    <string name="UltraTelBulkUnauthorized">Campagne niet toegestaan of al gebruikt.</string>
+    <string name="UltraTelSelectRecipient">Selecteer ten minste één ontvanger.</string>
+</resources>

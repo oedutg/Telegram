@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Mesej tidak boleh kosong.</string>
+    <string name="UltraTelBulkPrivateOnly">Pilih sembang peribadi sahaja.</string>
+    <string name="UltraTelBulkRecipientLimit">Pilih 1 hingga 20 penerima.</string>
+    <string name="UltraTelBulkCooldown">Tunggu %1$d jam sebelum penghantaran pukal seterusnya.</string>
+    <string name="UltraTelBulkConfirmMessage">Hantar mesej ini? Penerima (sembang peribadi): %1$d. Anda boleh memulakan kempen lain selepas 24 jam. Pastikan penerima telah bersetuju menerima mesej ini.</string>
+    <string name="UltraTelBulkUnauthorized">Kempen tidak dibenarkan atau telah digunakan.</string>
+    <string name="UltraTelSelectRecipient">Pilih sekurang-kurangnya seorang penerima.</string>
+</resources>

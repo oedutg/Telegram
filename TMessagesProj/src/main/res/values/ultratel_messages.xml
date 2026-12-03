@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Message cannot be empty.</string>
+    <string name="UltraTelBulkPrivateOnly">Select private chats only.</string>
+    <string name="UltraTelBulkRecipientLimit">Select 1 to 20 recipients.</string>
+    <string name="UltraTelBulkCooldown">Wait %1$d h before another bulk send.</string>
+    <string name="UltraTelBulkConfirmMessage">Send this message? Recipients (private chats): %1$d. You can start another campaign after 24 hours. Make sure recipients have agreed to receive this message.</string>
+    <string name="UltraTelBulkUnauthorized">Campaign not authorized or already used.</string>
+    <string name="UltraTelSelectRecipient">Select at least one recipient.</string>
+</resources>

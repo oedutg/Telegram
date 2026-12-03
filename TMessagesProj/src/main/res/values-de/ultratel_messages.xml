@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Die Nachricht darf nicht leer sein.</string>
+    <string name="UltraTelBulkPrivateOnly">Wähle nur private Chats aus.</string>
+    <string name="UltraTelBulkRecipientLimit">Wähle 1 bis 20 Empfänger aus.</string>
+    <string name="UltraTelBulkCooldown">Warte %1$d Std. vor dem nächsten Mehrfachversand.</string>
+    <string name="UltraTelBulkConfirmMessage">Diese Nachricht senden? Empfänger (private Chats): %1$d. Eine weitere Kampagne ist nach 24 Stunden möglich. Stelle sicher, dass die Empfänger dem Erhalt dieser Nachricht zugestimmt haben.</string>
+    <string name="UltraTelBulkUnauthorized">Kampagne nicht autorisiert oder bereits verwendet.</string>
+    <string name="UltraTelSelectRecipient">Wähle mindestens einen Empfänger aus.</string>
+</resources>

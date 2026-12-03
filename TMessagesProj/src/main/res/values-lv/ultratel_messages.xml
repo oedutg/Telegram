@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Ziņojums nedrīkst būt tukšs.</string>
+    <string name="UltraTelBulkPrivateOnly">Atlasiet tikai privātas sarunas.</string>
+    <string name="UltraTelBulkRecipientLimit">Atlasiet 1 līdz 20 saņēmējus.</string>
+    <string name="UltraTelBulkCooldown">Pirms nākamās masveida sūtīšanas uzgaidiet %1$d h.</string>
+    <string name="UltraTelBulkConfirmMessage">Nosūtīt šo ziņojumu? Saņēmēji (privātās sarunas): %1$d. Jaunu kampaņu var sākt pēc 24 stundām. Pārliecinieties, ka saņēmēji ir piekrituši saņemt ziņojumu.</string>
+    <string name="UltraTelBulkUnauthorized">Kampaņa nav atļauta vai jau izmantota.</string>
+    <string name="UltraTelSelectRecipient">Atlasiet vismaz vienu saņēmēju.</string>
+</resources>

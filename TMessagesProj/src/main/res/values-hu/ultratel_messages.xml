@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Az üzenet nem lehet üres.</string>
+    <string name="UltraTelBulkPrivateOnly">Csak privát csevegéseket válassz.</string>
+    <string name="UltraTelBulkRecipientLimit">Válassz 1–20 címzettet.</string>
+    <string name="UltraTelBulkCooldown">Várj %1$d órát a következő tömeges küldés előtt.</string>
+    <string name="UltraTelBulkConfirmMessage">Elküldöd ezt az üzenetet? Címzettek (privát csevegések): %1$d. Új kampányt 24 óra múlva indíthatsz. Győződj meg arról, hogy a címzettek beleegyeztek az üzenet fogadásába.</string>
+    <string name="UltraTelBulkUnauthorized">A kampány nem engedélyezett vagy már felhasználták.</string>
+    <string name="UltraTelSelectRecipient">Válassz legalább egy címzettet.</string>
+</resources>

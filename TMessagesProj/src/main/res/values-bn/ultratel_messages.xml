@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">বার্তা খালি রাখা যাবে না।</string>
+    <string name="UltraTelBulkPrivateOnly">শুধু ব্যক্তিগত চ্যাট নির্বাচন করুন।</string>
+    <string name="UltraTelBulkRecipientLimit">১ থেকে ২০ জন প্রাপক নির্বাচন করুন।</string>
+    <string name="UltraTelBulkCooldown">পরবর্তী একসঙ্গে পাঠানোর আগে %1$d ঘণ্টা অপেক্ষা করুন।</string>
+    <string name="UltraTelBulkConfirmMessage">এই বার্তাটি পাঠাবেন? প্রাপক (ব্যক্তিগত চ্যাট): %1$d। ২৪ ঘণ্টা পরে আরেকটি ক্যাম্পেইন শুরু করতে পারবেন। প্রাপকেরা এই বার্তা পেতে সম্মত হয়েছেন কি না নিশ্চিত করুন।</string>
+    <string name="UltraTelBulkUnauthorized">ক্যাম্পেইন অনুমোদিত নয় বা ইতিমধ্যে ব্যবহৃত হয়েছে।</string>
+    <string name="UltraTelSelectRecipient">অন্তত একজন প্রাপক নির্বাচন করুন।</string>
+</resources>

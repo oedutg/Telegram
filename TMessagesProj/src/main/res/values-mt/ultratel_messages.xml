@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Il-messaġġ ma jistax ikun vojt.</string>
+    <string name="UltraTelBulkPrivateOnly">Agħżel chats privati biss.</string>
+    <string name="UltraTelBulkRecipientLimit">Agħżel bejn 1 u 20 riċevitur.</string>
+    <string name="UltraTelBulkCooldown">Stenna %1$d siegħa qabel tibgħat mill-ġdid bil-massa.</string>
+    <string name="UltraTelBulkConfirmMessage">Tibgħat dan il-messaġġ? Riċevituri (chats privati): %1$d. Tista’ tibda kampanja oħra wara 24 siegħa. Kun żgur li r-riċevituri qablu li jirċievu dan il-messaġġ.</string>
+    <string name="UltraTelBulkUnauthorized">Il-kampanja mhix awtorizzata jew diġà ntużat.</string>
+    <string name="UltraTelSelectRecipient">Agħżel mill-inqas riċevitur wieħed.</string>
+</resources>

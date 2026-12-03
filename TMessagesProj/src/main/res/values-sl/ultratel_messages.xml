@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Sporočilo ne sme biti prazno.</string>
+    <string name="UltraTelBulkPrivateOnly">Izberite samo zasebne klepete.</string>
+    <string name="UltraTelBulkRecipientLimit">Izberite od 1 do 20 prejemnikov.</string>
+    <string name="UltraTelBulkCooldown">Pred naslednjim množičnim pošiljanjem počakajte %1$d ur.</string>
+    <string name="UltraTelBulkConfirmMessage">Pošljem to sporočilo? Prejemniki (zasebni klepeti): %1$d. Novo kampanjo lahko začnete po 24 urah. Prepričajte se, da so prejemniki privolili v prejem sporočila.</string>
+    <string name="UltraTelBulkUnauthorized">Kampanja ni odobrena ali je bila že uporabljena.</string>
+    <string name="UltraTelSelectRecipient">Izberite vsaj enega prejemnika.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Tin nhắn không được để trống.</string>
+    <string name="UltraTelBulkPrivateOnly">Chỉ chọn cuộc trò chuyện riêng tư.</string>
+    <string name="UltraTelBulkRecipientLimit">Chọn từ 1 đến 20 người nhận.</string>
+    <string name="UltraTelBulkCooldown">Chờ %1$d giờ trước lần gửi hàng loạt tiếp theo.</string>
+    <string name="UltraTelBulkConfirmMessage">Gửi tin nhắn này? Người nhận (trò chuyện riêng tư): %1$d. Bạn có thể bắt đầu chiến dịch khác sau 24 giờ. Hãy đảm bảo người nhận đã đồng ý nhận tin nhắn này.</string>
+    <string name="UltraTelBulkUnauthorized">Chiến dịch chưa được cấp phép hoặc đã được sử dụng.</string>
+    <string name="UltraTelSelectRecipient">Chọn ít nhất một người nhận.</string>
+</resources>

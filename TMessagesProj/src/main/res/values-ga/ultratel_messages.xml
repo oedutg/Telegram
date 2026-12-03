@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Ní féidir an teachtaireacht a bheith folamh.</string>
+    <string name="UltraTelBulkPrivateOnly">Roghnaigh comhráite príobháideacha amháin.</string>
+    <string name="UltraTelBulkRecipientLimit">Roghnaigh idir 1 agus 20 faighteoir.</string>
+    <string name="UltraTelBulkCooldown">Fan %1$d uair an chloig roimh an gcéad bhulcsheoladh eile.</string>
+    <string name="UltraTelBulkConfirmMessage">An seolfar an teachtaireacht seo? Faighteoirí (comhráite príobháideacha): %1$d. Is féidir feachtas eile a thosú tar éis 24 uair an chloig. Cinntigh gur aontaigh na faighteoirí an teachtaireacht a fháil.</string>
+    <string name="UltraTelBulkUnauthorized">Níl an feachtas údaraithe nó úsáideadh cheana é.</string>
+    <string name="UltraTelSelectRecipient">Roghnaigh faighteoir amháin ar a laghad.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Xabar bo‘sh bo‘lmasligi kerak.</string>
+    <string name="UltraTelBulkPrivateOnly">Faqat shaxsiy chatlarni tanlang.</string>
+    <string name="UltraTelBulkRecipientLimit">1 dan 20 gacha qabul qiluvchini tanlang.</string>
+    <string name="UltraTelBulkCooldown">Keyingi ommaviy yuborishdan oldin %1$d soat kuting.</string>
+    <string name="UltraTelBulkConfirmMessage">Xabar yuborilsinmi? Qabul qiluvchilar (shaxsiy chatlar): %1$d. Yangi kampaniyani 24 soatdan keyin boshlash mumkin. Qabul qiluvchilar ushbu xabarni olishga rozilik berganiga ishonch hosil qiling.</string>
+    <string name="UltraTelBulkUnauthorized">Kampaniyaga ruxsat berilmagan yoki u avval ishlatilgan.</string>
+    <string name="UltraTelSelectRecipient">Kamida bitta qabul qiluvchini tanlang.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">پیام نباید خالی باشد.</string>
+    <string name="UltraTelBulkPrivateOnly">فقط گفتگوهای خصوصی را انتخاب کنید.</string>
+    <string name="UltraTelBulkRecipientLimit">۱ تا ۲۰ گیرنده انتخاب کنید.</string>
+    <string name="UltraTelBulkCooldown">پیش از ارسال گروهی بعدی %1$d ساعت صبر کنید.</string>
+    <string name="UltraTelBulkConfirmMessage">این پیام ارسال شود؟ گیرندگان (گفتگوهای خصوصی): %1$d. پس از ۲۴ ساعت می‌توانید کمپین دیگری آغاز کنید. مطمئن شوید گیرندگان با دریافت این پیام موافقت کرده‌اند.</string>
+    <string name="UltraTelBulkUnauthorized">کمپین مجاز نیست یا قبلاً استفاده شده است.</string>
+    <string name="UltraTelSelectRecipient">حداقل یک گیرنده انتخاب کنید.</string>
+</resources>

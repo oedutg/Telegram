@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Ujumbe hauwezi kuwa tupu.</string>
+    <string name="UltraTelBulkPrivateOnly">Chagua gumzo za faragha pekee.</string>
+    <string name="UltraTelBulkRecipientLimit">Chagua wapokeaji 1 hadi 20.</string>
+    <string name="UltraTelBulkCooldown">Subiri saa %1$d kabla ya kutuma kwa wingi tena.</string>
+    <string name="UltraTelBulkConfirmMessage">Utume ujumbe huu? Wapokeaji (gumzo za faragha): %1$d. Unaweza kuanza kampeni nyingine baada ya saa 24. Hakikisha wapokeaji wamekubali kupokea ujumbe huu.</string>
+    <string name="UltraTelBulkUnauthorized">Kampeni haijaidhinishwa au tayari imetumika.</string>
+    <string name="UltraTelSelectRecipient">Chagua angalau mpokeaji mmoja.</string>
+</resources>

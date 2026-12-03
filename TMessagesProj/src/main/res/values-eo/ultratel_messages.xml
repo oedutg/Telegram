@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">La mesaĝo ne povas esti malplena.</string>
+    <string name="UltraTelBulkPrivateOnly">Elektu nur privatajn babilejojn.</string>
+    <string name="UltraTelBulkRecipientLimit">Elektu 1 ĝis 20 ricevantojn.</string>
+    <string name="UltraTelBulkCooldown">Atendu %1$d horojn antaŭ la sekva amasa sendo.</string>
+    <string name="UltraTelBulkConfirmMessage">Ĉu sendi ĉi tiun mesaĝon? Ricevantoj (privataj babilejoj): %1$d. Vi povas komenci alian kampanjon post 24 horoj. Certigu, ke la ricevantoj konsentis ricevi la mesaĝon.</string>
+    <string name="UltraTelBulkUnauthorized">La kampanjo ne estas rajtigita aŭ jam estis uzita.</string>
+    <string name="UltraTelSelectRecipient">Elektu almenaŭ unu ricevanton.</string>
+</resources>

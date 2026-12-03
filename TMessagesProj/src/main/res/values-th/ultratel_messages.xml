@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">ข้อความต้องไม่ว่างเปล่า</string>
+    <string name="UltraTelBulkPrivateOnly">เลือกเฉพาะแชทส่วนตัว</string>
+    <string name="UltraTelBulkRecipientLimit">เลือกผู้รับ 1 ถึง 20 คน</string>
+    <string name="UltraTelBulkCooldown">รอ %1$d ชั่วโมงก่อนส่งหลายรายการอีกครั้ง</string>
+    <string name="UltraTelBulkConfirmMessage">ส่งข้อความนี้หรือไม่ ผู้รับ (แชทส่วนตัว): %1$d คุณสามารถเริ่มแคมเปญใหม่หลังจาก 24 ชั่วโมง โปรดตรวจสอบว่าผู้รับยินยอมรับข้อความนี้แล้ว</string>
+    <string name="UltraTelBulkUnauthorized">แคมเปญไม่ได้รับอนุญาตหรือถูกใช้ไปแล้ว</string>
+    <string name="UltraTelSelectRecipient">เลือกผู้รับอย่างน้อยหนึ่งคน</string>
+</resources>

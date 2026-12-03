@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">ବାର୍ତ୍ତା ଖାଲି ରହିପାରିବ ନାହିଁ।</string>
+    <string name="UltraTelBulkPrivateOnly">କେବଳ ବ୍ୟକ୍ତିଗତ ଚ୍ୟାଟ୍ ବାଛନ୍ତୁ।</string>
+    <string name="UltraTelBulkRecipientLimit">1 ରୁ 20 ଜଣ ପ୍ରାପକ ବାଛନ୍ତୁ।</string>
+    <string name="UltraTelBulkCooldown">ପରବର୍ତ୍ତୀ ଏକସାଙ୍ଗରେ ପଠାଇବା ପୂର୍ବରୁ %1$d ଘଣ୍ଟା ଅପେକ୍ଷା କରନ୍ତୁ।</string>
+    <string name="UltraTelBulkConfirmMessage">ଏହି ବାର୍ତ୍ତା ପଠାଇବେ କି? ପ୍ରାପକ (ବ୍ୟକ୍ତିଗତ ଚ୍ୟାଟ୍): %1$d। 24 ଘଣ୍ଟା ପରେ ଅନ୍ୟ ଅଭିଯାନ ଆରମ୍ଭ କରିପାରିବେ। ପ୍ରାପକମାନେ ବାର୍ତ୍ତା ଗ୍ରହଣ କରିବାକୁ ସମ୍ମତି ଦେଇଛନ୍ତି କି ନାହିଁ ନିଶ୍ଚିତ କରନ୍ତୁ।</string>
+    <string name="UltraTelBulkUnauthorized">ଅଭିଯାନ ଅନୁମୋଦିତ ନୁହେଁ କିମ୍ବା ପୂର୍ବରୁ ବ୍ୟବହୃତ।</string>
+    <string name="UltraTelSelectRecipient">ଅତି କମରେ ଜଣେ ପ୍ରାପକ ବାଛନ୍ତୁ।</string>
+</resources>

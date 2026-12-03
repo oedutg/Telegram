@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">メッセージを空にすることはできません。</string>
+    <string name="UltraTelBulkPrivateOnly">個人チャットのみを選択してください。</string>
+    <string name="UltraTelBulkRecipientLimit">送信先を1〜20件選択してください。</string>
+    <string name="UltraTelBulkCooldown">次の一括送信まで%1$d時間お待ちください。</string>
+    <string name="UltraTelBulkConfirmMessage">このメッセージを送信しますか？送信先（個人チャット）：%1$d件。24時間後に別のキャンペーンを開始できます。受信者がこのメッセージの受信に同意していることを確認してください。</string>
+    <string name="UltraTelBulkUnauthorized">許可されていないか、すでに使用されたキャンペーンです。</string>
+    <string name="UltraTelSelectRecipient">送信先を1件以上選択してください。</string>
+</resources>

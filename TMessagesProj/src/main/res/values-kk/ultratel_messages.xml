@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Хабар бос болмауы керек.</string>
+    <string name="UltraTelBulkPrivateOnly">Тек жеке чаттарды таңдаңыз.</string>
+    <string name="UltraTelBulkRecipientLimit">1-ден 20-ға дейін алушы таңдаңыз.</string>
+    <string name="UltraTelBulkCooldown">Келесі жаппай жіберуге дейін %1$d сағат күтіңіз.</string>
+    <string name="UltraTelBulkConfirmMessage">Осы хабарды жіберу керек пе? Алушылар (жеке чаттар): %1$d. Жаңа науқанды 24 сағаттан кейін бастауға болады. Алушылардың осы хабарды алуға келісім бергеніне көз жеткізіңіз.</string>
+    <string name="UltraTelBulkUnauthorized">Науқанға рұқсат жоқ немесе ол бұрын пайдаланылған.</string>
+    <string name="UltraTelSelectRecipient">Кемінде бір алушы таңдаңыз.</string>
+</resources>

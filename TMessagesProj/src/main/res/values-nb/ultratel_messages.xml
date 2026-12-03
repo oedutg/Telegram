@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Meldingen kan ikke være tom.</string>
+    <string name="UltraTelBulkPrivateOnly">Velg bare private samtaler.</string>
+    <string name="UltraTelBulkRecipientLimit">Velg 1 til 20 mottakere.</string>
+    <string name="UltraTelBulkCooldown">Vent %1$d timer før neste masseutsending.</string>
+    <string name="UltraTelBulkConfirmMessage">Sende denne meldingen? Mottakere (private samtaler): %1$d. Du kan starte en ny kampanje etter 24 timer. Kontroller at mottakerne har samtykket til å motta meldingen.</string>
+    <string name="UltraTelBulkUnauthorized">Kampanjen er ikke godkjent eller er allerede brukt.</string>
+    <string name="UltraTelSelectRecipient">Velg minst én mottaker.</string>
+</resources>

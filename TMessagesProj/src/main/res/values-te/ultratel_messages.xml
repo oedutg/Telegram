@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">సందేశం ఖాళీగా ఉండకూడదు.</string>
+    <string name="UltraTelBulkPrivateOnly">ప్రైవేట్ చాట్‌లను మాత్రమే ఎంచుకోండి.</string>
+    <string name="UltraTelBulkRecipientLimit">1 నుండి 20 మంది స్వీకర్తలను ఎంచుకోండి.</string>
+    <string name="UltraTelBulkCooldown">మరోసారి ఒకేసారి పంపే ముందు %1$d గంటలు వేచి ఉండండి.</string>
+    <string name="UltraTelBulkConfirmMessage">ఈ సందేశాన్ని పంపాలా? స్వీకర్తలు (ప్రైవేట్ చాట్‌లు): %1$d. 24 గంటల తర్వాత మరో ప్రచారం ప్రారంభించవచ్చు. సందేశాన్ని స్వీకరించడానికి వారు అంగీకరించారని నిర్ధారించుకోండి.</string>
+    <string name="UltraTelBulkUnauthorized">ప్రచారానికి అనుమతి లేదు లేదా ఇప్పటికే ఉపయోగించబడింది.</string>
+    <string name="UltraTelSelectRecipient">కనీసం ఒక స్వీకర్తను ఎంచుకోండి.</string>
+</resources>

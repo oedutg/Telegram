@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">സന്ദേശം ശൂന്യമായിരിക്കരുത്.</string>
+    <string name="UltraTelBulkPrivateOnly">സ്വകാര്യ ചാറ്റുകൾ മാത്രം തിരഞ്ഞെടുക്കുക.</string>
+    <string name="UltraTelBulkRecipientLimit">1 മുതൽ 20 വരെ സ്വീകർത്താക്കളെ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="UltraTelBulkCooldown">അടുത്ത കൂട്ട അയയ്ക്കലിന് മുമ്പ് %1$d മണിക്കൂർ കാത്തിരിക്കുക.</string>
+    <string name="UltraTelBulkConfirmMessage">ഈ സന്ദേശം അയയ്ക്കണോ? സ്വീകർത്താക്കൾ (സ്വകാര്യ ചാറ്റുകൾ): %1$d. 24 മണിക്കൂറിന് ശേഷം മറ്റൊരു പ്രചാരണം ആരംഭിക്കാം. സന്ദേശം സ്വീകരിക്കാൻ സ്വീകർത്താക്കൾ സമ്മതിച്ചിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക.</string>
+    <string name="UltraTelBulkUnauthorized">പ്രചാരണത്തിന് അനുമതിയില്ല അല്ലെങ്കിൽ ഇതിനകം ഉപയോഗിച്ചു.</string>
+    <string name="UltraTelSelectRecipient">കുറഞ്ഞത് ഒരു സ്വീകർത്താവിനെ തിരഞ്ഞെടുക്കുക.</string>
+</resources>

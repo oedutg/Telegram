@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Viesti ei voi olla tyhjä.</string>
+    <string name="UltraTelBulkPrivateOnly">Valitse vain yksityisiä keskusteluja.</string>
+    <string name="UltraTelBulkRecipientLimit">Valitse 1–20 vastaanottajaa.</string>
+    <string name="UltraTelBulkCooldown">Odota %1$d t ennen seuraavaa joukkolähetystä.</string>
+    <string name="UltraTelBulkConfirmMessage">Lähetetäänkö viesti? Vastaanottajat (yksityiset keskustelut): %1$d. Voit aloittaa uuden kampanjan 24 tunnin kuluttua. Varmista, että vastaanottajat ovat suostuneet vastaanottamaan viestin.</string>
+    <string name="UltraTelBulkUnauthorized">Kampanjaa ei ole hyväksytty tai se on jo käytetty.</string>
+    <string name="UltraTelSelectRecipient">Valitse vähintään yksi vastaanottaja.</string>
+</resources>

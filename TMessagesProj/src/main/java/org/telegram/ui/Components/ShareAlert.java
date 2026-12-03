@@ -1136,7 +1136,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         frameLayout.addView(searchView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 40, Gravity.BOTTOM | Gravity.LEFT, 11, 7, 11, 11));
         if (BuildVars.isBetaApp()) {
             ultraTelSelectAllSwitch = new Switch(context);
-            ultraTelSelectAllSwitch.setText("Selecionar todos");
+            ultraTelSelectAllSwitch.setText(LocaleController.getString(R.string.SelectAll));
             ultraTelSelectAllSwitch.setVisibility(View.GONE);
             ultraTelSelectAllSwitch.setTextColor(getThemedColor(Theme.key_dialogTextBlack));
             ultraTelSelectAllSwitch.setOnCheckedChangeListener((button, checked) -> {
@@ -2062,13 +2062,13 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         params.rightMargin = margin;
         wrapper.addView(editor, params);
         new AlertDialog.Builder(getContext())
-                .setTitle("Editar e Enviar")
+                .setTitle(LocaleController.getString(R.string.UltraTelQuickEditSend))
                 .setView(wrapper)
-                .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Aplicar", (dialog, which) -> {
+                .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
+                .setPositiveButton(LocaleController.getString(R.string.Apply), (dialog, which) -> {
                     String draft = editor.getText().toString();
                     if (draft.trim().isEmpty()) {
-                        Toast.makeText(getContext(), "A mensagem não pode ficar vazia.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getContext(), LocaleController.getString(R.string.UltraTelEmptyMessage), Toast.LENGTH_SHORT).show();
                         return;
                     }
                     sendingText[0] = draft;
@@ -2187,9 +2187,9 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         ultraTelEditControls.setGravity(Gravity.CENTER_VERTICAL);
         ultraTelEditControls.setBackgroundColor(getThemedColor(Theme.key_dialogBackground));
 
-        ultraTelEditAll = createUltraTelNativeSwitch("Todos", 0);
-        ultraTelEditText = createUltraTelNativeSwitch("Texto", 1);
-        ultraTelEditQuote = createUltraTelNativeSwitch("Citar", 2);
+        ultraTelEditAll = createUltraTelNativeSwitch(LocaleController.getString(R.string.FilterAllChatsShort), 0);
+        ultraTelEditText = createUltraTelNativeSwitch(LocaleController.getString(R.string.ArticleText), 1);
+        ultraTelEditQuote = createUltraTelNativeSwitch(LocaleController.getString(R.string.Quote), 2);
         FrameLayout.LayoutParams controlsLp = new FrameLayout.LayoutParams(
                 controlsWidth, dp(54), Gravity.TOP | Gravity.RIGHT);
         controlsLp.topMargin = dp(2);
@@ -2279,13 +2279,13 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         ArrayList<MessagesController.DialogFilter> filters =
                 MessagesController.getInstance(currentAccount).dialogFilters;
         if (filters == null || filters.size() == 0) {
-            ultraTelFolderTabs.addTab(0, 0, "Todos", false, true, false);
+            ultraTelFolderTabs.addTab(0, 0, LocaleController.getString(R.string.FilterAllChatsShort), false, true, false);
         } else {
             if (ultraTelFolderIndex >= filters.size()) ultraTelFolderIndex = 0;
             for (int index = 0; index < filters.size(); index++) {
                 MessagesController.DialogFilter filter = filters.get(index);
                 if (index == 0) {
-                    ultraTelFolderTabs.addTab(index, filter.localId, "Todos",
+                    ultraTelFolderTabs.addTab(index, filter.localId, LocaleController.getString(R.string.FilterAllChatsShort),
                             false, true, false);
                 } else {
                     ultraTelFolderTabs.addTab(index, filter.localId,
@@ -2371,17 +2371,17 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         // Telegram's normal permission-aware picker, including groups/channels.
         if (ultraTelBulkMode && dialog != null) {
             if (!org.telegram.messenger.UltraTelBulkSendGuard.isEligibleRecipient(dialog.id)) {
-                Toast.makeText(getContext(), "Selecione apenas conversas privadas.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), LocaleController.getString(R.string.UltraTelBulkPrivateOnly), Toast.LENGTH_SHORT).show();
                 return;
             }
             if (selectedDialogs.indexOfKey(dialog.id) < 0
                     && selectedDialogs.size() >= org.telegram.messenger.UltraTelBulkSendGuard.MAX_RECIPIENTS) {
-                Toast.makeText(getContext(), "Limite de 20 destinatários por envio.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), LocaleController.getString(R.string.UltraTelBulkRecipientLimit), Toast.LENGTH_SHORT).show();
                 return;
             }
         }
         if (ultraTelEditedMediaMode && dialog != null && !isUltraTelEditRecipient(dialog.id)) {
-            Toast.makeText(getContext(), "Este destino não permite enviar esta mídia.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), LocaleController.getString(R.string.UltraTelSelectMediaDestination), Toast.LENGTH_SHORT).show();
             return;
         }
         if (dialog instanceof ShareDialogsAdapter.MyStoryDialog) {
@@ -2858,7 +2858,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         if (ultraTelEditedMediaMode) {
             if (ultraTelEditedMediaDispatching || ultraTelEditedMediaCallback == null) return;
             if (selectedDialogs.size() == 0) {
-                Toast.makeText(getContext(), "Selecione pelo menos um destinatário.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), LocaleController.getString(R.string.UltraTelSelectRecipient), Toast.LENGTH_SHORT).show();
                 return;
             }
             ArrayList<Long> recipientIds = new ArrayList<>();
@@ -2866,7 +2866,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
             for (int i = 0; i < selectedDialogs.size(); i++) {
                 long did = selectedDialogs.keyAt(i);
                 if (!isUltraTelEditRecipient(did)) {
-                    Toast.makeText(getContext(), "Destino sem permissão de envio.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), LocaleController.getString(R.string.UltraTelDestinationForbidden), Toast.LENGTH_SHORT).show();
                     return;
                 }
                 recipientIds.add(did);
@@ -2884,12 +2884,12 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         }
         if (ultraTelBulkMode) {
             if (!org.telegram.messenger.UltraTelBulkSendGuard.isWithinRecipientLimit(selectedDialogs.size())) {
-                Toast.makeText(getContext(), "Selecione de 1 a 20 destinatários.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), LocaleController.getString(R.string.UltraTelBulkRecipientLimit), Toast.LENGTH_SHORT).show();
                 return;
             }
             for (int i = 0; i < selectedDialogs.size(); i++) {
                 if (!org.telegram.messenger.UltraTelBulkSendGuard.isEligibleRecipient(selectedDialogs.keyAt(i))) {
-                    Toast.makeText(getContext(), "Seleção contém uma conversa não permitida.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), LocaleController.getString(R.string.UltraTelBulkPrivateOnly), Toast.LENGTH_SHORT).show();
                     return;
                 }
             }
@@ -2897,15 +2897,15 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
             long remaining = org.telegram.messenger.UltraTelBulkSendGuard.remainingCooldownMs(getContext(), currentAccount);
             if (remaining > 0) {
                 long hours = (remaining + 3599999L) / 3600000L;
-                Toast.makeText(getContext(), "Aguarde " + hours + "h para outro envio múltiplo.", Toast.LENGTH_LONG).show();
+                Toast.makeText(getContext(), LocaleController.formatString(R.string.UltraTelBulkCooldown, hours), Toast.LENGTH_LONG).show();
                 return;
             }
             if (!ultraTelBulkConfirmed) {
                 new AlertDialog.Builder(getContext())
-                    .setTitle("Confirmar envio múltiplo")
-                    .setMessage("Enviar para " + selectedDialogs.size() + " conversas privadas? Você poderá iniciar outra campanha após 24 horas. Verifique se os destinatários concordaram em receber a mensagem.")
-                    .setNegativeButton("Cancelar", null)
-                    .setPositiveButton("Enviar", (dialog, which) -> {
+                    .setTitle(LocaleController.getString(R.string.UltraTelQuickBulkSend))
+                    .setMessage(LocaleController.formatString(R.string.UltraTelBulkConfirmMessage, selectedDialogs.size()))
+                    .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
+                    .setPositiveButton(LocaleController.getString(R.string.Send), (dialog, which) -> {
                         ultraTelBulkConfirmed = true;
                         sendInternal(withSound);
                     }).show();
@@ -2998,7 +2998,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
             if (ultraTelBulkMode) {
                 if (ultraTelBulkDispatching || !ultraTelBulkConfirmed
                         || !org.telegram.messenger.UltraTelBulkSendGuard.tryReserveCampaign(getContext(), currentAccount, selectedDialogs.size())) {
-                    Toast.makeText(getContext(), "Campanha não autorizada ou já utilizada.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getContext(), LocaleController.getString(R.string.UltraTelBulkUnauthorized), Toast.LENGTH_LONG).show();
                     return;
                 }
                 ultraTelBulkDispatching = true;

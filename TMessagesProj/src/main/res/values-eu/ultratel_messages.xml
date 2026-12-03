@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Mezua ezin da hutsik egon.</string>
+    <string name="UltraTelBulkPrivateOnly">Hautatu txat pribatuak soilik.</string>
+    <string name="UltraTelBulkRecipientLimit">Hautatu 1 eta 20 hartzaile artean.</string>
+    <string name="UltraTelBulkCooldown">Itxaron %1$d ordu hurrengo bidalketa masiboa egin aurretik.</string>
+    <string name="UltraTelBulkConfirmMessage">Mezu hau bidali? Hartzaileak (txat pribatuak): %1$d. Beste kanpaina bat has dezakezu 24 ordu igaro ondoren. Ziurtatu hartzaileek mezua jasotzea onartu dutela.</string>
+    <string name="UltraTelBulkUnauthorized">Kanpaina ez dago baimenduta edo dagoeneko erabili da.</string>
+    <string name="UltraTelSelectRecipient">Hautatu gutxienez hartzaile bat.</string>
+</resources>

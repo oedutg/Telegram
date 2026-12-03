@@ -21,7 +21,7 @@ class TelegramBuildPlugin : Plugin<Project> {
             ) {
                 localizationFiles.from(
                     project.fileTree("src/main/res") {
-                        include("values-*/strings.xml", "values-*/ultratel_updater.xml")
+                        include("values-*/strings.xml", "values-*/ultratel_updater.xml", "values-*/ultratel_messages.xml")
                     }
                 )
 

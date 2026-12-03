@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">መልዕክቱ ባዶ መሆን አይችልም።</string>
+    <string name="UltraTelBulkPrivateOnly">የግል ውይይቶችን ብቻ ይምረጡ።</string>
+    <string name="UltraTelBulkRecipientLimit">ከ1 እስከ 20 ተቀባዮችን ይምረጡ።</string>
+    <string name="UltraTelBulkCooldown">በጅምላ ደግመው ከመላክዎ በፊት %1$d ሰዓት ይጠብቁ።</string>
+    <string name="UltraTelBulkConfirmMessage">ይህን መልዕክት ይላኩ? ተቀባዮች (የግል ውይይቶች)፦ %1$d። ከ24 ሰዓት በኋላ ሌላ ዘመቻ መጀመር ይችላሉ። ተቀባዮቹ መልዕክቱን ለመቀበል መስማማታቸውን ያረጋግጡ።</string>
+    <string name="UltraTelBulkUnauthorized">ዘመቻው አልተፈቀደም ወይም ቀድሞ ጥቅም ላይ ውሏል።</string>
+    <string name="UltraTelSelectRecipient">ቢያንስ አንድ ተቀባይ ይምረጡ።</string>
+</resources>

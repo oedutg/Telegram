@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Il messaggio non può essere vuoto.</string>
+    <string name="UltraTelBulkPrivateOnly">Seleziona solo chat private.</string>
+    <string name="UltraTelBulkRecipientLimit">Seleziona da 1 a 20 destinatari.</string>
+    <string name="UltraTelBulkCooldown">Attendi %1$d ore prima di un altro invio multiplo.</string>
+    <string name="UltraTelBulkConfirmMessage">Inviare questo messaggio? Destinatari (chat private): %1$d. Potrai avviare un’altra campagna dopo 24 ore. Assicurati che i destinatari abbiano accettato di ricevere questo messaggio.</string>
+    <string name="UltraTelBulkUnauthorized">Campagna non autorizzata o già utilizzata.</string>
+    <string name="UltraTelSelectRecipient">Seleziona almeno un destinatario.</string>
+</resources>

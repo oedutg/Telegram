@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelEmptyMessage">Beskeden må ikke være tom.</string>
+    <string name="UltraTelBulkPrivateOnly">Vælg kun private chats.</string>
+    <string name="UltraTelBulkRecipientLimit">Vælg 1 til 20 modtagere.</string>
+    <string name="UltraTelBulkCooldown">Vent %1$d timer før næste masseafsendelse.</string>
+    <string name="UltraTelBulkConfirmMessage">Send denne besked? Modtagere (private chats): %1$d. Du kan starte en ny kampagne efter 24 timer. Sørg for, at modtagerne har accepteret at modtage beskeden.</string>
+    <string name="UltraTelBulkUnauthorized">Kampagnen er ikke godkendt eller er allerede brugt.</string>
+    <string name="UltraTelSelectRecipient">Vælg mindst én modtager.</string>
+</resources>
