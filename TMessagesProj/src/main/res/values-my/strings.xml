@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">အကောင့် ID</string>
+    <string name="UltraTelBotId">ဘော့တ် ID</string>
+    <string name="UltraTelGroupId">အဖွဲ့ ID</string>
+    <string name="UltraTelChannelId">ချန်နယ် ID</string>
+    <string name="UltraTelHidePhoneLocal">ပရိုဖိုင်များတွင် ဖုန်းနံပါတ်များကို ဖျောက်ရန်</string>
+    <string name="UltraTelContextMenu">မက်ဆေ့ချ် မီနူးပုံစံ</string>
+    <string name="UltraTelContextMenuIOS">iOS ပုံစံ</string>
+    <string name="UltraTelContextMenuOriginal">မူရင်း</string>
+    <string name="UltraTelQuickEditSend">တည်းဖြတ်ပြီး ပို့ရန်</string>
+    <string name="UltraTelQuickDirectForward">တိုက်ရိုက် ထပ်ဆင့်ပို့ရန်</string>
+    <string name="UltraTelQuickBulkSend">အစုလိုက် ပို့ရန်</string>
+    <string name="UltraTelMediaUnavailable">ဤမီဒီယာကို မက်ဆေ့ချ်အသစ်အဖြစ် ပို့၍မရပါ။</string>
+    <string name="UltraTelSelectTextOrQuote">ဤမက်ဆေ့ချ်ကို ပို့ရန် စာသား သို့မဟုတ် ကိုးကားချက်ကို ဖွင့်ပါ။</string>
+    <string name="UltraTelUncheckQuoteForEdit">တည်းဖြတ်ထားသော စာသားကို ပို့ရန် ကိုးကားချက်ကို ပိတ်ပါ။</string>
+    <string name="UltraTelDestinationForbidden">Telegram က ဤနေရာသို့ ပို့ခြင်းကို ခွင့်မပြုပါ။</string>
+    <string name="UltraTelKeepCaptionForQuote">ကိုးကားချက်ကို ထိန်းထားရန် မူရင်းစာတန်းကို ထားပါ သို့မဟုတ် ကိုးကားချက်ကို ပိတ်ပါ။</string>
+    <string name="UltraTelSelectMediaDestination">မီဒီယာပို့နိုင်သော ချတ်တစ်ခုကို ရွေးပါ။</string>
+</resources>

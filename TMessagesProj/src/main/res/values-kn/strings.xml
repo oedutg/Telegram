@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ಖಾತೆ ID</string>
+    <string name="UltraTelBotId">ಬಾಟ್ ID</string>
+    <string name="UltraTelGroupId">ಗುಂಪು ID</string>
+    <string name="UltraTelChannelId">ಚಾನಲ್ ID</string>
+    <string name="UltraTelHidePhoneLocal">ಪ್ರೊಫೈಲ್‌ಗಳಲ್ಲಿ ಫೋನ್ ಸಂಖ್ಯೆಗಳನ್ನು ಮರೆಮಾಡಿ</string>
+    <string name="UltraTelContextMenu">ಸಂದೇಶ ಮೆನು ಶೈಲಿ</string>
+    <string name="UltraTelContextMenuIOS">iOS ಪ್ರೇರಿತ</string>
+    <string name="UltraTelContextMenuOriginal">ಮೂಲ</string>
+    <string name="UltraTelQuickEditSend">ಸಂಪಾದಿಸಿ ಕಳುಹಿಸಿ</string>
+    <string name="UltraTelQuickDirectForward">ನೇರವಾಗಿ ಫಾರ್ವರ್ಡ್ ಮಾಡಿ</string>
+    <string name="UltraTelQuickBulkSend">ಒಟ್ಟಿಗೆ ಕಳುಹಿಸಿ</string>
+    <string name="UltraTelMediaUnavailable">ಈ ಮಾಧ್ಯಮವನ್ನು ಹೊಸ ಸಂದೇಶವಾಗಿ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="UltraTelSelectTextOrQuote">ಈ ಸಂದೇಶವನ್ನು ಕಳುಹಿಸಲು ಪಠ್ಯ ಅಥವಾ ಉಲ್ಲೇಖವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.</string>
+    <string name="UltraTelUncheckQuoteForEdit">ಸಂಪಾದಿಸಿದ ಪಠ್ಯವನ್ನು ಕಳುಹಿಸಲು ಉಲ್ಲೇಖವನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.</string>
+    <string name="UltraTelDestinationForbidden">Telegram ಈ ಗಮ್ಯಸ್ಥಾನಕ್ಕೆ ಕಳುಹಿಸಲು ಅನುಮತಿಸುವುದಿಲ್ಲ.</string>
+    <string name="UltraTelKeepCaptionForQuote">ಉಲ್ಲೇಖವನ್ನು ಉಳಿಸಲು ಮೂಲ ಶೀರ್ಷಿಕೆಯನ್ನು ಉಳಿಸಿ ಅಥವಾ ಉಲ್ಲೇಖವನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ.</string>
+    <string name="UltraTelSelectMediaDestination">ಮಾಧ್ಯಮವನ್ನು ಕಳುಹಿಸಬಹುದಾದ ಚಾಟ್ ಆಯ್ಕೆಮಾಡಿ.</string>
+</resources>

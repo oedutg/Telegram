@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">የመለያ መታወቂያ</string>
+    <string name="UltraTelBotId">የቦት መታወቂያ</string>
+    <string name="UltraTelGroupId">የቡድን መታወቂያ</string>
+    <string name="UltraTelChannelId">የቻናል መታወቂያ</string>
+    <string name="UltraTelHidePhoneLocal">በመገለጫዎች ውስጥ ስልክ ቁጥሮችን ደብቅ</string>
+    <string name="UltraTelContextMenu">የመልዕክት ምናሌ ቅጥ</string>
+    <string name="UltraTelContextMenuIOS">በiOS ቅጥ</string>
+    <string name="UltraTelContextMenuOriginal">የመጀመሪያው</string>
+    <string name="UltraTelQuickEditSend">አርትዕ እና ላክ</string>
+    <string name="UltraTelQuickDirectForward">በቀጥታ አስተላልፍ</string>
+    <string name="UltraTelQuickBulkSend">በጅምላ ላክ</string>
+    <string name="UltraTelMediaUnavailable">ይህ ሚዲያ እንደ አዲስ መልዕክት መላክ አይቻልም።</string>
+    <string name="UltraTelSelectTextOrQuote">መልዕክቱን ለመላክ ጽሑፍ ወይም ጥቅስ አንቃ።</string>
+    <string name="UltraTelUncheckQuoteForEdit">የተስተካከለውን ጽሑፍ ለመላክ ጥቅስን አሰናክል።</string>
+    <string name="UltraTelDestinationForbidden">Telegram ወደዚህ መድረሻ መላክን አይፈቅድም።</string>
+    <string name="UltraTelKeepCaptionForQuote">ጥቅሱን ለማቆየት ዋናውን መግለጫ አስቀምጥ ወይም ጥቅስን አሰናክል።</string>
+    <string name="UltraTelSelectMediaDestination">ሚዲያ መላክ የምትችልበትን ውይይት ምረጥ።</string>
+</resources>

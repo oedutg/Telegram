@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID da conta</string>
+    <string name="UltraTelBotId">ID do bot</string>
+    <string name="UltraTelGroupId">ID do grupo</string>
+    <string name="UltraTelChannelId">ID da canle</string>
+    <string name="UltraTelHidePhoneLocal">Agochar os números de teléfono nos perfís</string>
+    <string name="UltraTelContextMenu">Estilo do menú de mensaxes</string>
+    <string name="UltraTelContextMenuIOS">Inspirado en iOS</string>
+    <string name="UltraTelContextMenuOriginal">Orixinal</string>
+    <string name="UltraTelQuickEditSend">Editar e enviar</string>
+    <string name="UltraTelQuickDirectForward">Reenviar directamente</string>
+    <string name="UltraTelQuickBulkSend">Envío masivo</string>
+    <string name="UltraTelMediaUnavailable">Este contido multimedia non se pode enviar como unha mensaxe nova.</string>
+    <string name="UltraTelSelectTextOrQuote">Activa Texto ou Cita para enviar esta mensaxe.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Para enviar o texto editado, desactiva Cita.</string>
+    <string name="UltraTelDestinationForbidden">Telegram non permite enviar a este destino.</string>
+    <string name="UltraTelKeepCaptionForQuote">Para conservar a cita, mantén o pé orixinal ou desactiva Cita.</string>
+    <string name="UltraTelSelectMediaDestination">Escolle un chat no que poidas enviar contido multimedia.</string>
+</resources>

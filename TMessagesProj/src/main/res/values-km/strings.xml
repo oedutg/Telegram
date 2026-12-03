@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID គណនី</string>
+    <string name="UltraTelBotId">ID បូត</string>
+    <string name="UltraTelGroupId">ID ក្រុម</string>
+    <string name="UltraTelChannelId">ID ឆានែល</string>
+    <string name="UltraTelHidePhoneLocal">លាក់លេខទូរសព្ទក្នុងប្រវត្តិរូប</string>
+    <string name="UltraTelContextMenu">រចនាប័ទ្មម៉ឺនុយសារ</string>
+    <string name="UltraTelContextMenuIOS">តាមរចនាប័ទ្ម iOS</string>
+    <string name="UltraTelContextMenuOriginal">ដើម</string>
+    <string name="UltraTelQuickEditSend">កែសម្រួល និងផ្ញើ</string>
+    <string name="UltraTelQuickDirectForward">បញ្ជូនបន្តដោយផ្ទាល់</string>
+    <string name="UltraTelQuickBulkSend">ផ្ញើច្រើនក្នុងពេលតែមួយ</string>
+    <string name="UltraTelMediaUnavailable">មិនអាចផ្ញើមេឌៀនេះជាសារថ្មីបានទេ។</string>
+    <string name="UltraTelSelectTextOrQuote">បើកអត្ថបទ ឬសម្រង់ ដើម្បីផ្ញើសារនេះ។</string>
+    <string name="UltraTelUncheckQuoteForEdit">ដើម្បីផ្ញើអត្ថបទដែលបានកែសម្រួល សូមបិទសម្រង់។</string>
+    <string name="UltraTelDestinationForbidden">Telegram មិនអនុញ្ញាតឱ្យផ្ញើទៅគោលដៅនេះទេ។</string>
+    <string name="UltraTelKeepCaptionForQuote">ដើម្បីរក្សាសម្រង់ សូមរក្សាចំណងជើងដើម ឬបិទសម្រង់។</string>
+    <string name="UltraTelSelectMediaDestination">ជ្រើសរើសការជជែកដែលអ្នកអាចផ្ញើមេឌៀបាន។</string>
+</resources>

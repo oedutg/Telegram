@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Rekening-ID</string>
+    <string name="UltraTelBotId">Bot-ID</string>
+    <string name="UltraTelGroupId">Groep-ID</string>
+    <string name="UltraTelChannelId">Kanaal-ID</string>
+    <string name="UltraTelHidePhoneLocal">Versteek telefoonnommers in profiele</string>
+    <string name="UltraTelContextMenu">Styl van boodskapkieslys</string>
+    <string name="UltraTelContextMenuIOS">iOS-geïnspireer</string>
+    <string name="UltraTelContextMenuOriginal">Oorspronklik</string>
+    <string name="UltraTelQuickEditSend">Wysig en stuur</string>
+    <string name="UltraTelQuickDirectForward">Stuur direk aan</string>
+    <string name="UltraTelQuickBulkSend">Massaversending</string>
+    <string name="UltraTelMediaUnavailable">Hierdie media kan nie as \'n nuwe boodskap gestuur word nie.</string>
+    <string name="UltraTelSelectTextOrQuote">Aktiveer Teks of Aanhaling om dié boodskap te stuur.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Skakel Aanhaling af om die gewysigde teks te stuur.</string>
+    <string name="UltraTelDestinationForbidden">Telegram laat nie versending na hierdie bestemming toe nie.</string>
+    <string name="UltraTelKeepCaptionForQuote">Behou die oorspronklike onderskrif of skakel Aanhaling af om die aanhaling te behou.</string>
+    <string name="UltraTelSelectMediaDestination">Kies \'n gesprek waarheen jy media kan stuur.</string>
+</resources>

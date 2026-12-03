@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID ng account</string>
+    <string name="UltraTelBotId">ID ng bot</string>
+    <string name="UltraTelGroupId">ID ng grupo</string>
+    <string name="UltraTelChannelId">ID ng channel</string>
+    <string name="UltraTelHidePhoneLocal">Itago ang mga numero ng telepono sa mga profile</string>
+    <string name="UltraTelContextMenu">Estilo ng menu ng mensahe</string>
+    <string name="UltraTelContextMenuIOS">Hango sa iOS</string>
+    <string name="UltraTelContextMenuOriginal">Orihinal</string>
+    <string name="UltraTelQuickEditSend">I-edit at ipadala</string>
+    <string name="UltraTelQuickDirectForward">Direktang ipasa</string>
+    <string name="UltraTelQuickBulkSend">Maramihang pagpapadala</string>
+    <string name="UltraTelMediaUnavailable">Hindi maipapadala ang media na ito bilang bagong mensahe.</string>
+    <string name="UltraTelSelectTextOrQuote">I-enable ang Teksto o Sipi upang maipadala ang mensaheng ito.</string>
+    <string name="UltraTelUncheckQuoteForEdit">I-off ang Sipi upang maipadala ang na-edit na teksto.</string>
+    <string name="UltraTelDestinationForbidden">Hindi pinapayagan ng Telegram ang pagpapadala sa destinasyong ito.</string>
+    <string name="UltraTelKeepCaptionForQuote">Upang mapanatili ang sipi, panatilihin ang orihinal na caption o i-off ang Sipi.</string>
+    <string name="UltraTelSelectMediaDestination">Pumili ng chat kung saan maaari kang magpadala ng media.</string>
+</resources>

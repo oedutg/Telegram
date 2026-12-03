@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Հաշվի ID</string>
+    <string name="UltraTelBotId">Բոտի ID</string>
+    <string name="UltraTelGroupId">Խմբի ID</string>
+    <string name="UltraTelChannelId">Ալիքի ID</string>
+    <string name="UltraTelHidePhoneLocal">Թաքցնել հեռախոսահամարները պրոֆիլներում</string>
+    <string name="UltraTelContextMenu">Հաղորդագրության ցանկի ոճ</string>
+    <string name="UltraTelContextMenuIOS">iOS-ի ոճով</string>
+    <string name="UltraTelContextMenuOriginal">Բնօրինակ</string>
+    <string name="UltraTelQuickEditSend">Խմբագրել և ուղարկել</string>
+    <string name="UltraTelQuickDirectForward">Ուղղակի փոխանցում</string>
+    <string name="UltraTelQuickBulkSend">Զանգվածային ուղարկում</string>
+    <string name="UltraTelMediaUnavailable">Այս մեդիան հնարավոր չէ ուղարկել որպես նոր հաղորդագրություն։</string>
+    <string name="UltraTelSelectTextOrQuote">Միացրեք Տեքստը կամ Մեջբերումը՝ հաղորդագրությունն ուղարկելու համար։</string>
+    <string name="UltraTelUncheckQuoteForEdit">Խմբագրված տեքստն ուղարկելու համար անջատեք Մեջբերումը։</string>
+    <string name="UltraTelDestinationForbidden">Telegram-ը թույլ չի տալիս ուղարկել այս հասցեատիրոջը։</string>
+    <string name="UltraTelKeepCaptionForQuote">Մեջբերումը պահպանելու համար պահեք սկզբնական մակագրությունը կամ անջատեք Մեջբերումը։</string>
+    <string name="UltraTelSelectMediaDestination">Ընտրեք զրույց, որտեղ կարող եք մեդիա ուղարկել։</string>
+</resources>

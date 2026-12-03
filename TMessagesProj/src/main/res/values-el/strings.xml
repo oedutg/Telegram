@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID λογαριασμού</string>
+    <string name="UltraTelBotId">ID bot</string>
+    <string name="UltraTelGroupId">ID ομάδας</string>
+    <string name="UltraTelChannelId">ID καναλιού</string>
+    <string name="UltraTelHidePhoneLocal">Απόκρυψη αριθμών τηλεφώνου στα προφίλ</string>
+    <string name="UltraTelContextMenu">Στυλ μενού μηνύματος</string>
+    <string name="UltraTelContextMenuIOS">Εμπνευσμένο από το iOS</string>
+    <string name="UltraTelContextMenuOriginal">Αρχικό</string>
+    <string name="UltraTelQuickEditSend">Επεξεργασία και αποστολή</string>
+    <string name="UltraTelQuickDirectForward">Άμεση προώθηση</string>
+    <string name="UltraTelQuickBulkSend">Μαζική αποστολή</string>
+    <string name="UltraTelMediaUnavailable">Αυτό το πολυμέσο δεν μπορεί να σταλεί ως νέο μήνυμα.</string>
+    <string name="UltraTelSelectTextOrQuote">Ενεργοποιήστε το Κείμενο ή την Παράθεση για να στείλετε το μήνυμα.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Απενεργοποιήστε την Παράθεση για να στείλετε το επεξεργασμένο κείμενο.</string>
+    <string name="UltraTelDestinationForbidden">Το Telegram δεν επιτρέπει αποστολή σε αυτόν τον προορισμό.</string>
+    <string name="UltraTelKeepCaptionForQuote">Για να διατηρήσετε την παράθεση, κρατήστε την αρχική λεζάντα ή απενεργοποιήστε την Παράθεση.</string>
+    <string name="UltraTelSelectMediaDestination">Επιλέξτε συνομιλία όπου μπορείτε να στείλετε πολυμέσα.</string>
+</resources>

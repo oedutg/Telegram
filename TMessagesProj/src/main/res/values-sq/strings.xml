@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID e llogarisë</string>
+    <string name="UltraTelBotId">ID e botit</string>
+    <string name="UltraTelGroupId">ID e grupit</string>
+    <string name="UltraTelChannelId">ID e kanalit</string>
+    <string name="UltraTelHidePhoneLocal">Fshih numrat e telefonit në profile</string>
+    <string name="UltraTelContextMenu">Stili i menysë së mesazhit</string>
+    <string name="UltraTelContextMenuIOS">Frymëzuar nga iOS</string>
+    <string name="UltraTelContextMenuOriginal">Origjinal</string>
+    <string name="UltraTelQuickEditSend">Redakto dhe dërgo</string>
+    <string name="UltraTelQuickDirectForward">Përcill drejtpërdrejt</string>
+    <string name="UltraTelQuickBulkSend">Dërgim në masë</string>
+    <string name="UltraTelMediaUnavailable">Kjo media nuk mund të dërgohet si mesazh i ri.</string>
+    <string name="UltraTelSelectTextOrQuote">Aktivizo Tekstin ose Citimin për të dërguar mesazhin.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Çaktivizo Citimin për të dërguar tekstin e redaktuar.</string>
+    <string name="UltraTelDestinationForbidden">Telegram nuk lejon dërgimin në këtë destinacion.</string>
+    <string name="UltraTelKeepCaptionForQuote">Për të ruajtur citimin, mbaj përshkrimin origjinal ose çaktivizo Citimin.</string>
+    <string name="UltraTelSelectMediaDestination">Zgjidh një bisedë ku mund të dërgosh media.</string>
+</resources>

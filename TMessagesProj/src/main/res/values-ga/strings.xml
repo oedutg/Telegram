@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ID an chuntais</string>
+    <string name="UltraTelBotId">ID an róbait</string>
+    <string name="UltraTelGroupId">ID an ghrúpa</string>
+    <string name="UltraTelChannelId">ID an chainéil</string>
+    <string name="UltraTelHidePhoneLocal">Folaigh uimhreacha gutháin i bpróifílí</string>
+    <string name="UltraTelContextMenu">Stíl roghchlár na teachtaireachta</string>
+    <string name="UltraTelContextMenuIOS">Spreagtha ag iOS</string>
+    <string name="UltraTelContextMenuOriginal">Bunleagan</string>
+    <string name="UltraTelQuickEditSend">Cuir in eagar agus seol</string>
+    <string name="UltraTelQuickDirectForward">Cuir ar aghaidh go díreach</string>
+    <string name="UltraTelQuickBulkSend">Bulcsheoladh</string>
+    <string name="UltraTelMediaUnavailable">Ní féidir an meán seo a sheoladh mar theachtaireacht nua.</string>
+    <string name="UltraTelSelectTextOrQuote">Cumasaigh Téacs nó Lua chun an teachtaireacht seo a sheoladh.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Múch Lua chun an téacs curtha in eagar a sheoladh.</string>
+    <string name="UltraTelDestinationForbidden">Ní cheadaíonn Telegram seoladh chuig an gceann scríbe seo.</string>
+    <string name="UltraTelKeepCaptionForQuote">Chun an lua a choinneáil, coinnigh an bunfhotheideal nó múch Lua.</string>
+    <string name="UltraTelSelectMediaDestination">Roghnaigh comhrá inar féidir leat meáin a sheoladh.</string>
+</resources>

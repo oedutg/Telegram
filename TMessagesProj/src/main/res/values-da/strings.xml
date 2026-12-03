@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Konto-ID</string>
+    <string name="UltraTelBotId">Bot-ID</string>
+    <string name="UltraTelGroupId">Gruppe-ID</string>
+    <string name="UltraTelChannelId">Kanal-ID</string>
+    <string name="UltraTelHidePhoneLocal">Skjul telefonnumre på profiler</string>
+    <string name="UltraTelContextMenu">Stil for beskedmenu</string>
+    <string name="UltraTelContextMenuIOS">iOS-inspireret</string>
+    <string name="UltraTelContextMenuOriginal">Original</string>
+    <string name="UltraTelQuickEditSend">Rediger og send</string>
+    <string name="UltraTelQuickDirectForward">Videresend direkte</string>
+    <string name="UltraTelQuickBulkSend">Masseafsendelse</string>
+    <string name="UltraTelMediaUnavailable">Dette medie kan ikke sendes som en ny besked.</string>
+    <string name="UltraTelSelectTextOrQuote">Aktivér Tekst eller Citat for at sende beskeden.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Deaktivér Citat for at sende den redigerede tekst.</string>
+    <string name="UltraTelDestinationForbidden">Telegram tillader ikke afsendelse til denne destination.</string>
+    <string name="UltraTelKeepCaptionForQuote">Behold den oprindelige billedtekst eller deaktivér Citat for at bevare citatet.</string>
+    <string name="UltraTelSelectMediaDestination">Vælg en chat, hvor du kan sende medier.</string>
+</resources>

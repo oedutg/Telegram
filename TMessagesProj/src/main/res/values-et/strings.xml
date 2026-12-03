@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Konto ID</string>
+    <string name="UltraTelBotId">Boti ID</string>
+    <string name="UltraTelGroupId">Grupi ID</string>
+    <string name="UltraTelChannelId">Kanali ID</string>
+    <string name="UltraTelHidePhoneLocal">Peida profiilides telefoninumbrid</string>
+    <string name="UltraTelContextMenu">Sõnumimenüü stiil</string>
+    <string name="UltraTelContextMenuIOS">iOS-ist inspireeritud</string>
+    <string name="UltraTelContextMenuOriginal">Algne</string>
+    <string name="UltraTelQuickEditSend">Muuda ja saada</string>
+    <string name="UltraTelQuickDirectForward">Edasta otse</string>
+    <string name="UltraTelQuickBulkSend">Hulgisaatmine</string>
+    <string name="UltraTelMediaUnavailable">Seda meediat ei saa uue sõnumina saata.</string>
+    <string name="UltraTelSelectTextOrQuote">Sõnumi saatmiseks lülita sisse Tekst või Tsitaat.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Muudetud teksti saatmiseks lülita Tsitaat välja.</string>
+    <string name="UltraTelDestinationForbidden">Telegram ei luba sellesse sihtkohta saata.</string>
+    <string name="UltraTelKeepCaptionForQuote">Tsitaadi säilitamiseks jäta alles algne pealdis või lülita Tsitaat välja.</string>
+    <string name="UltraTelSelectMediaDestination">Vali vestlus, kuhu saad meediat saata.</string>
+</resources>

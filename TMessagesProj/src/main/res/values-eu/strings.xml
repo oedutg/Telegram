@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Kontuaren IDa</string>
+    <string name="UltraTelBotId">Botaren IDa</string>
+    <string name="UltraTelGroupId">Taldearen IDa</string>
+    <string name="UltraTelChannelId">Kanalaren IDa</string>
+    <string name="UltraTelHidePhoneLocal">Ezkutatu telefono-zenbakiak profiletan</string>
+    <string name="UltraTelContextMenu">Mezuen menuaren estiloa</string>
+    <string name="UltraTelContextMenuIOS">iOSen inspiratua</string>
+    <string name="UltraTelContextMenuOriginal">Jatorrizkoa</string>
+    <string name="UltraTelQuickEditSend">Editatu eta bidali</string>
+    <string name="UltraTelQuickDirectForward">Birbidali zuzenean</string>
+    <string name="UltraTelQuickBulkSend">Bidalketa masiboa</string>
+    <string name="UltraTelMediaUnavailable">Multimedia hau ezin da mezu berri gisa bidali.</string>
+    <string name="UltraTelSelectTextOrQuote">Aktibatu Testua edo Aipua mezua bidaltzeko.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Editatutako testua bidaltzeko, desaktibatu Aipua.</string>
+    <string name="UltraTelDestinationForbidden">Telegramek ez du helmuga honetara bidaltzea baimentzen.</string>
+    <string name="UltraTelKeepCaptionForQuote">Aipua mantentzeko, gorde jatorrizko epigrafea edo desaktibatu Aipua.</string>
+    <string name="UltraTelSelectMediaDestination">Aukeratu multimedia bidal dezakezun txat bat.</string>
+</resources>

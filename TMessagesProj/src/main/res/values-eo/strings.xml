@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">Konta ID</string>
+    <string name="UltraTelBotId">Bota ID</string>
+    <string name="UltraTelGroupId">Grupa ID</string>
+    <string name="UltraTelChannelId">Kanala ID</string>
+    <string name="UltraTelHidePhoneLocal">Kaŝi telefonnumerojn en profiloj</string>
+    <string name="UltraTelContextMenu">Stilo de mesaĝa menuo</string>
+    <string name="UltraTelContextMenuIOS">Inspirita de iOS</string>
+    <string name="UltraTelContextMenuOriginal">Originala</string>
+    <string name="UltraTelQuickEditSend">Redakti kaj sendi</string>
+    <string name="UltraTelQuickDirectForward">Rekte plusendi</string>
+    <string name="UltraTelQuickBulkSend">Amase sendi</string>
+    <string name="UltraTelMediaUnavailable">Ĉi tiu aŭdvidaĵo ne povas esti sendita kiel nova mesaĝo.</string>
+    <string name="UltraTelSelectTextOrQuote">Ŝaltu Tekston aŭ Citaĵon por sendi la mesaĝon.</string>
+    <string name="UltraTelUncheckQuoteForEdit">Malŝaltu Citaĵon por sendi la redaktitan tekston.</string>
+    <string name="UltraTelDestinationForbidden">Telegram ne permesas sendi al ĉi tiu celo.</string>
+    <string name="UltraTelKeepCaptionForQuote">Por konservi la citaĵon, konservu la originan apudskribon aŭ malŝaltu Citaĵon.</string>
+    <string name="UltraTelSelectMediaDestination">Elektu babilejon, en kiun vi povas sendi aŭdvidaĵojn.</string>
+</resources>

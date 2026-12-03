@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelAccountId">ანგარიშის ID</string>
+    <string name="UltraTelBotId">ბოტის ID</string>
+    <string name="UltraTelGroupId">ჯგუფის ID</string>
+    <string name="UltraTelChannelId">არხის ID</string>
+    <string name="UltraTelHidePhoneLocal">პროფილებში ტელეფონის ნომრების დამალვა</string>
+    <string name="UltraTelContextMenu">შეტყობინების მენიუს სტილი</string>
+    <string name="UltraTelContextMenuIOS">iOS-ის სტილში</string>
+    <string name="UltraTelContextMenuOriginal">ორიგინალი</string>
+    <string name="UltraTelQuickEditSend">რედაქტირება და გაგზავნა</string>
+    <string name="UltraTelQuickDirectForward">პირდაპირი გადაგზავნა</string>
+    <string name="UltraTelQuickBulkSend">მასობრივი გაგზავნა</string>
+    <string name="UltraTelMediaUnavailable">ამ მედიის ახალ შეტყობინებად გაგზავნა შეუძლებელია.</string>
+    <string name="UltraTelSelectTextOrQuote">შეტყობინების გასაგზავნად ჩართეთ ტექსტი ან ციტატა.</string>
+    <string name="UltraTelUncheckQuoteForEdit">რედაქტირებული ტექსტის გასაგზავნად გამორთეთ ციტატა.</string>
+    <string name="UltraTelDestinationForbidden">Telegram ამ დანიშნულების ადგილზე გაგზავნას არ უშვებს.</string>
+    <string name="UltraTelKeepCaptionForQuote">ციტატის შესანარჩუნებლად დატოვეთ საწყისი წარწერა ან გამორთეთ ციტატა.</string>
+    <string name="UltraTelSelectMediaDestination">აირჩიეთ ჩატი, სადაც მედიის გაგზავნა შეგიძლიათ.</string>
+</resources>
