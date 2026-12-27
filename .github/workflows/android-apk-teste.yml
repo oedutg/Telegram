@@ -1,6 +1,7 @@
 name: UltraTel Android - APK
 
 on:
+  # Push nesta branch gera apenas o APK de teste; releases exigem dispatch explícito.
   push:
     branches:
       - work/ultratel-13.4.6
