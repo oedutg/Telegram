@@ -3,7 +3,7 @@ name: UltraTel Android - APK
 on:
   push:
     branches:
-      - work/ultratel-13.4.3
+      - work/ultratel-13.4.6
     paths:
       - '.github/workflows/android-apk-teste.yml'
   workflow_dispatch:
