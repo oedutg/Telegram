@@ -1,0 +1,44 @@
+name: UltraTel 13.4.6 - diagnóstico de merge
+on:
+  push:
+    branches: [work/ultratel-13.4.6]
+    paths: ['.github/workflows/ultratel-merge-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verificar integração com o commit oficial
+        shell: bash
+        run: |
+          set -eu
+          git config user.name 'UltraTel CI'
+          git config user.email 'ci@example.invalid'
+          git remote add upstream https://github.com/TelegramMessenger/Telegram-Android.git
+          git fetch --no-tags upstream master
+          git merge --no-commit --no-ff 4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7 || true
+          git status --short
+          git diff --name-only --diff-filter=U | tee /tmp/ultratel-conflicts.txt
+          if test -s /tmp/ultratel-conflicts.txt; then
+            git diff --cc > /tmp/ultratel-conflicts.patch
+            echo 'Conflitos detectados: não publicar nem alterar refs.'
+            exit 1
+          fi
+          git rev-parse --verify MERGE_HEAD
+          git diff --check --cached
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ultratel-merge-diagnostics
+          path: |
+            /tmp/ultratel-conflicts.txt
+            /tmp/ultratel-conflicts.patch
+          if-no-files-found: ignore
+          retention-days: 7
