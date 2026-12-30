@@ -4,7 +4,7 @@ on:
   # Push nesta branch gera apenas o APK de teste; releases exigem dispatch explícito.
   push:
     branches:
-      - work/ultratel-13.4.6
+      - work/ultratel-13.5.0
     paths:
       - '.github/workflows/android-apk-teste.yml'
   workflow_dispatch:

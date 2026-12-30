@@ -13,6 +13,7 @@ import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLGen_Chat;
 import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.ShareAlert;
 
@@ -272,7 +273,7 @@ public final class UltraTelEditAndSendController {
         if (did == 0 || did == Long.MAX_VALUE || DialogObject.isEncryptedDialog(did)) return false;
         if (DialogObject.isUserDialog(did)) return true;
         if (!DialogObject.isChatDialog(did)) return false;
-        TLRPC.Chat chat = host.getMessagesController().getChat(-did);
+        TLGen_Chat chat = host.getMessagesController().getChat(-did);
         return chat != null && !org.telegram.messenger.ChatObject.isNotInChat(chat)
                 && (!org.telegram.messenger.ChatObject.isChannel(chat)
                     || chat.megagroup
