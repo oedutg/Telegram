@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Ýerli habar taryhy</string>
     <string name="UltraTelHistoryDeleted">Öçürilen habarlar</string>
     <string name="UltraTelHistoryEdited">Habar düzedişleri</string>
-    <string name="UltraTelHistoryInfo">Diňe adaty habarlar bu enjamda şifrlenýär. 30 güne ýa-da 500 ýazga çenli; media her faýla 50 MB we jemi 250 MB. Saýlawy öçürmek taryhyny arassalaýar. Täze ýükleme ýok.</string>
+    <string name="UltraTelHistoryInfo">Diňe adaty habarlar bu enjamda şifrlenýär. 30 güne ýa-da 500 ýazga çenli; media her faýla 50 MB we jemi 250 MB. Saýlawy öçürmek taryhyny arassalaýar. Faýl elýeterli wagty diňe haýyş boýunça ýükle.</string>
     <string name="UltraTelHistoryMedia">Ýüklenen mediany sakla</string>
 </resources>

@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Yerel mesaj geçmişi</string>
     <string name="UltraTelHistoryDeleted">Silinen mesajlar</string>
     <string name="UltraTelHistoryEdited">Mesaj düzenlemeleri</string>
-    <string name="UltraTelHistoryInfo">Yalnızca normal mesajlar bu cihazda şifrelenir. En fazla 30 gün veya 500 kayıt; medya dosya başına 50 MB, toplam 250 MB. Seçeneği kapatmak geçmişini temizler. Yeni indirme yapılmaz.</string>
+    <string name="UltraTelHistoryInfo">Yalnızca normal mesajlar bu cihazda şifrelenir. En fazla 30 gün veya 500 kayıt; medya dosya başına 50 MB, toplam 250 MB. Seçeneği kapatmak geçmişini temizler. Dosya erişilebilir olduğu sürece yalnızca istek üzerine indirilir.</string>
     <string name="UltraTelHistoryMedia">İndirilmiş medyayı kaydet</string>
 </resources>

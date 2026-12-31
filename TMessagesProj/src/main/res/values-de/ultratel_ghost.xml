@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Lokaler Nachrichtenverlauf</string>
     <string name="UltraTelHistoryDeleted">Gelöschte Nachrichten</string>
     <string name="UltraTelHistoryEdited">Nachrichtenänderungen</string>
-    <string name="UltraTelHistoryInfo">Nur gewöhnliche Nachrichten, verschlüsselt auf diesem Gerät. Bis zu 30 Tage oder 500 Einträge; Medien bis 50 MB je Datei und 250 MB insgesamt. Deaktivieren löscht den Verlauf. Keine neuen Downloads.</string>
+    <string name="UltraTelHistoryInfo">Nur gewöhnliche Nachrichten, verschlüsselt auf diesem Gerät. Bis zu 30 Tage oder 500 Einträge; Medien bis 50 MB je Datei und 250 MB insgesamt. Deaktivieren löscht den Verlauf. Download nur auf Anfrage, solange die Datei verfügbar ist.</string>
     <string name="UltraTelHistoryMedia">Heruntergeladene Medien speichern</string>
 </resources>

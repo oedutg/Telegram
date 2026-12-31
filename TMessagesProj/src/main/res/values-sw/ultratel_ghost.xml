@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Historia ya ujumbe kwenye kifaa</string>
     <string name="UltraTelHistoryDeleted">Ujumbe uliofutwa</string>
     <string name="UltraTelHistoryEdited">Mabadiliko ya ujumbe</string>
-    <string name="UltraTelHistoryInfo">Ujumbe wa kawaida pekee, uliosimbwa kwenye kifaa hiki. Hadi siku 30 au rekodi 500; media hadi 50 MB kwa faili na jumla ya 250 MB. Kuzima chaguo hufuta historia. Hakuna upakuaji mpya.</string>
+    <string name="UltraTelHistoryInfo">Ujumbe wa kawaida pekee, uliosimbwa kwenye kifaa hiki. Hadi siku 30 au rekodi 500; media hadi 50 MB kwa faili na jumla ya 250 MB. Kuzima chaguo hufuta historia. Pakua kwa ombi tu, faili inapopatikana.</string>
     <string name="UltraTelHistoryMedia">Hifadhi media iliyopakuliwa</string>
 </resources>

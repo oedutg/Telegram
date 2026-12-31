@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Kohalik sõnumiajalugu</string>
     <string name="UltraTelHistoryDeleted">Kustutatud sõnumid</string>
     <string name="UltraTelHistoryEdited">Sõnumite muudatused</string>
-    <string name="UltraTelHistoryInfo">Ainult tavalised sõnumid, krüpteeritult selles seadmes. Kuni 30 päeva või 500 kirjet; meedia kuni 50 MB faili kohta ja 250 MB kokku. Väljalülitamine kustutab ajaloo. Uusi allalaadimisi pole.</string>
+    <string name="UltraTelHistoryInfo">Ainult tavalised sõnumid, krüpteeritult selles seadmes. Kuni 30 päeva või 500 kirjet; meedia kuni 50 MB faili kohta ja 250 MB kokku. Väljalülitamine kustutab ajaloo. Allalaadimine ainult soovil, kuni fail on saadaval.</string>
     <string name="UltraTelHistoryMedia">Salvesta allalaaditud meedia</string>
 </resources>

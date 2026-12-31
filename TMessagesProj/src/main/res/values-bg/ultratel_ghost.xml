@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Локална история на съобщенията</string>
     <string name="UltraTelHistoryDeleted">Изтрити съобщения</string>
     <string name="UltraTelHistoryEdited">Редакции на съобщения</string>
-    <string name="UltraTelHistoryInfo">Само обикновени съобщения, криптирани на устройството. До 30 дни или 500 записа; медия до 50 MB на файл и общо 250 MB. Изключването изчиства историята. Без ново изтегляне.</string>
+    <string name="UltraTelHistoryInfo">Само обикновени съобщения, криптирани на устройството. До 30 дни или 500 записа; медия до 50 MB на файл и общо 250 MB. Изключването изчиства историята. Изтегляне само при поискване, докато файлът е достъпен.</string>
     <string name="UltraTelHistoryMedia">Запазване на изтеглена медия</string>
 </resources>

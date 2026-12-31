@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Lokal meddelandehistorik</string>
     <string name="UltraTelHistoryDeleted">Raderade meddelanden</string>
     <string name="UltraTelHistoryEdited">Meddelanderedigeringar</string>
-    <string name="UltraTelHistoryInfo">Endast vanliga meddelanden, krypterade på den här enheten. Upp till 30 dagar eller 500 poster; medier upp till 50 MB per fil och 250 MB totalt. Avstängning rensar historiken. Inga nya nedladdningar.</string>
+    <string name="UltraTelHistoryInfo">Endast vanliga meddelanden, krypterade på den här enheten. Upp till 30 dagar eller 500 poster; medier upp till 50 MB per fil och 250 MB totalt. Avstängning rensar historiken. Ladda bara ned på begäran, så länge filen är tillgänglig.</string>
     <string name="UltraTelHistoryMedia">Spara nedladdade medier</string>
 </resources>

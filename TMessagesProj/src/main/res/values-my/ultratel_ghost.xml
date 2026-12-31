@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">စက်တွင်း မက်ဆေ့ချ်မှတ်တမ်း</string>
     <string name="UltraTelHistoryDeleted">ဖျက်ထားသော မက်ဆေ့ချ်များ</string>
     <string name="UltraTelHistoryEdited">မက်ဆေ့ချ် ပြင်ဆင်မှုများ</string>
-    <string name="UltraTelHistoryInfo">သာမန်မက်ဆေ့ချ်များကိုသာ ဤစက်တွင် ကုဒ်ဝှက်၍ သိမ်းမည်။ 30 ရက် သို့မဟုတ် မှတ်တမ်း 500 အထိ၊ ဖိုင်တစ်ခု 50 MB နှင့် စုစုပေါင်း 250 MB။ ရွေးချယ်မှု ပိတ်လျှင် မှတ်တမ်းရှင်းမည်။ ထပ်မံဒေါင်းလုဒ်မလုပ်ပါ။</string>
+    <string name="UltraTelHistoryInfo">သာမန်မက်ဆေ့ချ်များကိုသာ ဤစက်တွင် ကုဒ်ဝှက်၍ သိမ်းမည်။ 30 ရက် သို့မဟုတ် မှတ်တမ်း 500 အထိ၊ ဖိုင်တစ်ခု 50 MB နှင့် စုစုပေါင်း 250 MB။ ရွေးချယ်မှု ပိတ်လျှင် မှတ်တမ်းရှင်းမည်။ ဖိုင်ရရှိနိုင်သေးလျှင် တောင်းဆိုမှသာ ဒေါင်းလုဒ်လုပ်မည်။</string>
     <string name="UltraTelHistoryMedia">ဒေါင်းလုဒ်လုပ်ထားသော မီဒီယာ သိမ်းမည်</string>
 </resources>

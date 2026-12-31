@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">స్థానిక సందేశ చరిత్ర</string>
     <string name="UltraTelHistoryDeleted">తొలగించిన సందేశాలు</string>
     <string name="UltraTelHistoryEdited">సందేశ సవరణలు</string>
-    <string name="UltraTelHistoryInfo">సాధారణ సందేశాలు మాత్రమే ఈ పరికరంలో ఎన్‌క్రిప్ట్ అవుతాయి. 30 రోజులు లేదా 500 రికార్డులు; మీడియా ఫైల్‌కు 50 MB, మొత్తం 250 MB. ఎంపికను ఆపితే చరిత్ర తొలగుతుంది. కొత్త డౌన్‌లోడ్‌లు లేవు.</string>
+    <string name="UltraTelHistoryInfo">సాధారణ సందేశాలు మాత్రమే ఈ పరికరంలో ఎన్‌క్రిప్ట్ అవుతాయి. 30 రోజులు లేదా 500 రికార్డులు; మీడియా ఫైల్‌కు 50 MB, మొత్తం 250 MB. ఎంపికను ఆపితే చరిత్ర తొలగుతుంది. ఫైల్ అందుబాటులో ఉన్నప్పుడు అభ్యర్థనపై మాత్రమే డౌన్‌లోడ్.</string>
     <string name="UltraTelHistoryMedia">డౌన్‌లోడ్ చేసిన మీడియాను నిల్వ చేయండి</string>
 </resources>

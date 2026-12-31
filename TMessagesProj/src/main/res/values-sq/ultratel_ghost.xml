@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Historiku lokal i mesazheve</string>
     <string name="UltraTelHistoryDeleted">Mesazhe të fshira</string>
     <string name="UltraTelHistoryEdited">Ndryshime mesazhesh</string>
-    <string name="UltraTelHistoryInfo">Vetëm mesazhe të zakonshme, të enkriptuara në këtë pajisje. Deri në 30 ditë ose 500 regjistrime; media deri në 50 MB për skedar dhe 250 MB gjithsej. Çaktivizimi fshin historikun. Pa shkarkime të reja.</string>
+    <string name="UltraTelHistoryInfo">Vetëm mesazhe të zakonshme, të enkriptuara në këtë pajisje. Deri në 30 ditë ose 500 regjistrime; media deri në 50 MB për skedar dhe 250 MB gjithsej. Çaktivizimi fshin historikun. Shkarkim vetëm me kërkesë, sa kohë skedari është i disponueshëm.</string>
     <string name="UltraTelHistoryMedia">Ruaj mediat e shkarkuara</string>
 </resources>

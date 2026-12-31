@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">سجل الرسائل المحلي</string>
     <string name="UltraTelHistoryDeleted">الرسائل المحذوفة</string>
     <string name="UltraTelHistoryEdited">تعديلات الرسائل</string>
-    <string name="UltraTelHistoryInfo">الرسائل العادية فقط، مشفرة على هذا الجهاز. حتى 30 يومًا أو 500 سجل؛ الوسائط حتى 50 MB لكل ملف و250 MB إجمالًا. إيقاف الخيار يمسح سجله. لا تنزيلات جديدة.</string>
+    <string name="UltraTelHistoryInfo">الرسائل العادية فقط، مشفرة على هذا الجهاز. حتى 30 يومًا أو 500 سجل؛ الوسائط حتى 50 MB لكل ملف و250 MB إجمالًا. إيقاف الخيار يمسح سجله. التنزيل عند الطلب فقط، ما دام الملف متاحًا.</string>
     <string name="UltraTelHistoryMedia">حفظ الوسائط المحمّلة سابقًا</string>
 </resources>

@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Τοπικό ιστορικό μηνυμάτων</string>
     <string name="UltraTelHistoryDeleted">Διαγραμμένα μηνύματα</string>
     <string name="UltraTelHistoryEdited">Επεξεργασίες μηνυμάτων</string>
-    <string name="UltraTelHistoryInfo">Μόνο απλά μηνύματα, κρυπτογραφημένα σε αυτή τη συσκευή. Έως 30 ημέρες ή 500 καταχωρίσεις· πολυμέσα έως 50 MB ανά αρχείο και 250 MB συνολικά. Η απενεργοποίηση διαγράφει το ιστορικό. Χωρίς νέες λήψεις.</string>
+    <string name="UltraTelHistoryInfo">Μόνο απλά μηνύματα, κρυπτογραφημένα σε αυτή τη συσκευή. Έως 30 ημέρες ή 500 καταχωρίσεις· πολυμέσα έως 50 MB ανά αρχείο και 250 MB συνολικά. Η απενεργοποίηση διαγράφει το ιστορικό. Λήψη μόνο κατόπιν αιτήματος, όσο το αρχείο είναι διαθέσιμο.</string>
     <string name="UltraTelHistoryMedia">Αποθήκευση ληφθέντων πολυμέσων</string>
 </resources>

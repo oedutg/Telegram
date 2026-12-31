@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Histórico local de mensagens</string>
     <string name="UltraTelHistoryDeleted">Mensagens apagadas</string>
     <string name="UltraTelHistoryEdited">Edições de mensagens</string>
-    <string name="UltraTelHistoryInfo">Apenas mensagens normais, encriptadas neste dispositivo. Até 30 dias ou 500 registos; multimédia até 50 MB por ficheiro e 250 MB no total. Desativar uma opção limpa o histórico. Sem novos downloads.</string>
+    <string name="UltraTelHistoryInfo">Apenas mensagens normais, encriptadas neste dispositivo. Até 30 dias ou 500 registos; multimédia até 50 MB por ficheiro e 250 MB no total. Desativar uma opção limpa o histórico. Download apenas a pedido, enquanto o ficheiro estiver disponível.</string>
     <string name="UltraTelHistoryMedia">Guardar multimédia já descarregada</string>
 </resources>

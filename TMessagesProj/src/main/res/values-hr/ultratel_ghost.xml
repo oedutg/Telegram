@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Lokalna povijest poruka</string>
     <string name="UltraTelHistoryDeleted">Izbrisane poruke</string>
     <string name="UltraTelHistoryEdited">Uređivanja poruka</string>
-    <string name="UltraTelHistoryInfo">Samo obične poruke, šifrirane na ovom uređaju. Do 30 dana ili 500 zapisa; mediji do 50 MB po datoteci i 250 MB ukupno. Isključivanje briše povijest. Bez novih preuzimanja.</string>
+    <string name="UltraTelHistoryInfo">Samo obične poruke, šifrirane na ovom uređaju. Do 30 dana ili 500 zapisa; mediji do 50 MB po datoteci i 250 MB ukupno. Isključivanje briše povijest. Preuzimanje samo na zahtjev, dok je datoteka dostupna.</string>
     <string name="UltraTelHistoryMedia">Spremi preuzete medije</string>
 </resources>

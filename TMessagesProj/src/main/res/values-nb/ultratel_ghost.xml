@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Lokal meldingshistorikk</string>
     <string name="UltraTelHistoryDeleted">Slettede meldinger</string>
     <string name="UltraTelHistoryEdited">Meldingsredigeringer</string>
-    <string name="UltraTelHistoryInfo">Bare vanlige meldinger, kryptert på denne enheten. Opptil 30 dager eller 500 oppføringer; medier opptil 50 MB per fil og 250 MB totalt. Deaktivering sletter historikken. Ingen nye nedlastinger.</string>
+    <string name="UltraTelHistoryInfo">Bare vanlige meldinger, kryptert på denne enheten. Opptil 30 dager eller 500 oppføringer; medier opptil 50 MB per fil og 250 MB totalt. Deaktivering sletter historikken. Last ned bare på forespørsel, så lenge filen er tilgjengelig.</string>
     <string name="UltraTelHistoryMedia">Lagre nedlastede medier</string>
 </resources>

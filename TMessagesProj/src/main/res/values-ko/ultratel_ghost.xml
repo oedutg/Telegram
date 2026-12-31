@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">기기 내 메시지 기록</string>
     <string name="UltraTelHistoryDeleted">삭제된 메시지</string>
     <string name="UltraTelHistoryEdited">메시지 수정 기록</string>
-    <string name="UltraTelHistoryInfo">일반 메시지만 이 기기에 암호화하여 저장합니다. 최대 30일 또는 500개 기록, 미디어는 파일당 50 MB, 총 250 MB. 옵션을 끄면 기록을 지웁니다. 새로 다운로드하지 않습니다.</string>
+    <string name="UltraTelHistoryInfo">일반 메시지만 이 기기에 암호화하여 저장합니다. 최대 30일 또는 500개 기록, 미디어는 파일당 50 MB, 총 250 MB. 옵션을 끄면 기록을 지웁니다. 파일을 사용할 수 있는 동안 요청 시에만 다운로드합니다.</string>
     <string name="UltraTelHistoryMedia">다운로드한 미디어 저장</string>
 </resources>

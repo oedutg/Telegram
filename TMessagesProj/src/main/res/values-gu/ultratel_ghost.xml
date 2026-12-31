@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">સ્થાનિક સંદેશ ઇતિહાસ</string>
     <string name="UltraTelHistoryDeleted">કાઢી નાખેલા સંદેશા</string>
     <string name="UltraTelHistoryEdited">સંદેશ સંપાદનો</string>
-    <string name="UltraTelHistoryInfo">માત્ર સામાન્ય સંદેશા આ ઉપકરણમાં એન્ક્રિપ્ટ કરીને સાચવાય છે. 30 દિવસ અથવા 500 નોંધ; મીડિયા દરેક ફાઇલ 50 MB અને કુલ 250 MB સુધી. વિકલ્પ બંધ કરવાથી ઇતિહાસ ભૂંસાય છે. નવા ડાઉનલોડ નહીં.</string>
+    <string name="UltraTelHistoryInfo">માત્ર સામાન્ય સંદેશા આ ઉપકરણમાં એન્ક્રિપ્ટ કરીને સાચવાય છે. 30 દિવસ અથવા 500 નોંધ; મીડિયા દરેક ફાઇલ 50 MB અને કુલ 250 MB સુધી. વિકલ્પ બંધ કરવાથી ઇતિહાસ ભૂંસાય છે. ઉપલબ્ધ હોય ત્યાં સુધી માત્ર વિનંતી પર ડાઉનલોડ.</string>
     <string name="UltraTelHistoryMedia">ડાઉનલોડ કરેલ મીડિયા સાચવો</string>
 </resources>

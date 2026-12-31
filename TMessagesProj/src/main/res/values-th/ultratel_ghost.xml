@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">ประวัติข้อความในเครื่อง</string>
     <string name="UltraTelHistoryDeleted">ข้อความที่ถูกลบ</string>
     <string name="UltraTelHistoryEdited">ประวัติการแก้ไขข้อความ</string>
-    <string name="UltraTelHistoryInfo">เฉพาะข้อความธรรมดาที่เข้ารหัสบนอุปกรณ์นี้ สูงสุด 30 วันหรือ 500 รายการ สื่อสูงสุด 50 MB ต่อไฟล์และรวม 250 MB เมื่อปิดตัวเลือกจะล้างประวัติ ไม่มีการดาวน์โหลดใหม่</string>
+    <string name="UltraTelHistoryInfo">เฉพาะข้อความธรรมดาที่เข้ารหัสบนอุปกรณ์นี้ สูงสุด 30 วันหรือ 500 รายการ สื่อสูงสุด 50 MB ต่อไฟล์และรวม 250 MB เมื่อปิดตัวเลือกจะล้างประวัติ ดาวน์โหลดเมื่อร้องขอเท่านั้น ตราบใดที่ไฟล์ยังพร้อมใช้งาน</string>
     <string name="UltraTelHistoryMedia">เก็บสื่อที่ดาวน์โหลดแล้ว</string>
 </resources>

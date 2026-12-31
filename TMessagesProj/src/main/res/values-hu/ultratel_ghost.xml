@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Helyi üzenetelőzmények</string>
     <string name="UltraTelHistoryDeleted">Törölt üzenetek</string>
     <string name="UltraTelHistoryEdited">Üzenetszerkesztések</string>
-    <string name="UltraTelHistoryInfo">Csak szokásos üzenetek, titkosítva ezen az eszközön. Legfeljebb 30 nap vagy 500 bejegyzés; média fájlonként 50 MB, összesen 250 MB. Kikapcsoláskor az előzmények törlődnek. Nincs új letöltés.</string>
+    <string name="UltraTelHistoryInfo">Csak szokásos üzenetek, titkosítva ezen az eszközön. Legfeljebb 30 nap vagy 500 bejegyzés; média fájlonként 50 MB, összesen 250 MB. Kikapcsoláskor az előzmények törlődnek. Letöltés csak kérésre, amíg a fájl elérhető.</string>
     <string name="UltraTelHistoryMedia">Letöltött média mentése</string>
 </resources>

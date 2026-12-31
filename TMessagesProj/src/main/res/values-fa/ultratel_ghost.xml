@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">تاریخچهٔ محلی پیام‌ها</string>
     <string name="UltraTelHistoryDeleted">پیام‌های حذف‌شده</string>
     <string name="UltraTelHistoryEdited">ویرایش پیام‌ها</string>
-    <string name="UltraTelHistoryInfo">فقط پیام‌های عادی، رمزگذاری‌شده روی این دستگاه. تا 30 روز یا 500 رکورد؛ رسانه تا 50 MB برای هر فایل و مجموع 250 MB. خاموش کردن گزینه تاریخچه را پاک می‌کند. بدون دانلود جدید.</string>
+    <string name="UltraTelHistoryInfo">فقط پیام‌های عادی، رمزگذاری‌شده روی این دستگاه. تا 30 روز یا 500 رکورد؛ رسانه تا 50 MB برای هر فایل و مجموع 250 MB. خاموش کردن گزینه تاریخچه را پاک می‌کند. دانلود فقط به درخواست شما، تا زمانی که فایل در دسترس باشد.</string>
     <string name="UltraTelHistoryMedia">ذخیرهٔ رسانه‌های دانلودشده</string>
 </resources>

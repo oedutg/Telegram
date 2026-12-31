@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">შეტყობინებების ადგილობრივი ისტორია</string>
     <string name="UltraTelHistoryDeleted">წაშლილი შეტყობინებები</string>
     <string name="UltraTelHistoryEdited">შეტყობინებების ცვლილებები</string>
-    <string name="UltraTelHistoryInfo">მხოლოდ ჩვეულებრივი შეტყობინებები, დაშიფრული ამ მოწყობილობაზე. 30 დღემდე ან 500 ჩანაწერამდე; მედია 50 MB თითო ფაილზე და 250 MB ჯამში. გამორთვა ისტორიას შლის. ახალი ჩამოტვირთვების გარეშე.</string>
+    <string name="UltraTelHistoryInfo">მხოლოდ ჩვეულებრივი შეტყობინებები, დაშიფრული ამ მოწყობილობაზე. 30 დღემდე ან 500 ჩანაწერამდე; მედია 50 MB თითო ფაილზე და 250 MB ჯამში. გამორთვა ისტორიას შლის. ჩამოტვირთვა მხოლოდ მოთხოვნისას, სანამ ფაილი ხელმისაწვდომია.</string>
     <string name="UltraTelHistoryMedia">ჩამოტვირთული მედიის შენახვა</string>
 </resources>

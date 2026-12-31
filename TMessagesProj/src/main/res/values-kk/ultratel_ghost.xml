@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Жергілікті хабар тарихы</string>
     <string name="UltraTelHistoryDeleted">Жойылған хабарлар</string>
     <string name="UltraTelHistoryEdited">Хабар өңдеулері</string>
-    <string name="UltraTelHistoryInfo">Тек кәдімгі хабарлар осы құрылғыда шифрланады. 30 күнге немесе 500 жазбаға дейін; медиа бір файлға 50 MB, барлығы 250 MB. Өшіру тарихты тазартады. Жаңа жүктеу жоқ.</string>
+    <string name="UltraTelHistoryInfo">Тек кәдімгі хабарлар осы құрылғыда шифрланады. 30 күнге немесе 500 жазбаға дейін; медиа бір файлға 50 MB, барлығы 250 MB. Өшіру тарихты тазартады. Файл қолжетімді болғанда тек сұрау бойынша жүктеледі.</string>
     <string name="UltraTelHistoryMedia">Жүктелген медианы сақтау</string>
 </resources>

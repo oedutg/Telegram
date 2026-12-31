@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Istoricul local al mesajelor</string>
     <string name="UltraTelHistoryDeleted">Mesaje șterse</string>
     <string name="UltraTelHistoryEdited">Editări ale mesajelor</string>
-    <string name="UltraTelHistoryInfo">Doar mesajele obișnuite, criptate pe acest dispozitiv. Până la 30 de zile sau 500 de înregistrări; media până la 50 MB pe fișier și 250 MB total. Dezactivarea opțiunii șterge istoricul. Fără descărcări noi.</string>
+    <string name="UltraTelHistoryInfo">Doar mesajele obișnuite, criptate pe acest dispozitiv. Până la 30 de zile sau 500 de înregistrări; media până la 50 MB pe fișier și 250 MB total. Dezactivarea opțiunii șterge istoricul. Descărcare doar la cerere, cât timp fișierul este disponibil.</string>
     <string name="UltraTelHistoryMedia">Salvează fișierele media descărcate</string>
 </resources>

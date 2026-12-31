@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">स्थानिक संदेश इतिहास</string>
     <string name="UltraTelHistoryDeleted">हटवलेले संदेश</string>
     <string name="UltraTelHistoryEdited">संदेश संपादने</string>
-    <string name="UltraTelHistoryInfo">केवळ सामान्य संदेश या डिव्हाइसवर एन्क्रिप्ट केले जातात. 30 दिवस किंवा 500 नोंदी; मीडिया प्रति फाइल 50 MB, एकूण 250 MB. पर्याय बंद केल्यावर इतिहास मिटतो. नवीन डाउनलोड नाहीत.</string>
+    <string name="UltraTelHistoryInfo">केवळ सामान्य संदेश या डिव्हाइसवर एन्क्रिप्ट केले जातात. 30 दिवस किंवा 500 नोंदी; मीडिया प्रति फाइल 50 MB, एकूण 250 MB. पर्याय बंद केल्यावर इतिहास मिटतो. फाइल उपलब्ध असताना केवळ विनंतीवर डाउनलोड.</string>
     <string name="UltraTelHistoryMedia">डाउनलोड केलेले मीडिया जतन करा</string>
 </resources>

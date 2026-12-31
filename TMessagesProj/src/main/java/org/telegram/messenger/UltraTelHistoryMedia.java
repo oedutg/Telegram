@@ -1,9 +1,11 @@
 package org.telegram.messenger;
 
 import android.util.AtomicFile;
+import android.util.Base64;
 import android.webkit.MimeTypeMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.SerializedData;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -17,6 +19,7 @@ import javax.crypto.spec.GCMParameterSpec;
 /** Copies only complete, already downloaded ordinary attachments from Telegram cache directories. */
 final class UltraTelHistoryMedia {
     static final long FILE_LIMIT=50L*1024*1024, TOTAL_LIMIT=250L*1024*1024;
+    private static final int REFERENCE_LIMIT=16*1024;
     static final class Candidate {
         final String name,mime,identity;
         final File source;
@@ -38,9 +41,10 @@ final class UltraTelHistoryMedia {
         String r=root.getCanonicalPath(), f=file.getCanonicalPath();
         return r.length()>1 && f.startsWith(r+File.separator);
     }
-    private static File fullFile(File source,long expected) {
+    private static File fullFile(File source,long expected) { return completeFile(source,expected,FILE_LIMIT); }
+    private static File completeFile(File source,long expected,long maxBytes) {
         try {
-            if(source==null || expected<=0 || expected>FILE_LIMIT || !source.isFile() ||
+            if(source==null || expected<=0 || expected>maxBytes || !source.isFile() ||
                 !source.canRead() || source.length()!=expected)return null;
             for(int kind:new int[]{FileLoader.MEDIA_DIR_CACHE,FileLoader.MEDIA_DIR_IMAGE,
                 FileLoader.MEDIA_DIR_VIDEO,FileLoader.MEDIA_DIR_AUDIO,FileLoader.MEDIA_DIR_DOCUMENT}) {
@@ -50,18 +54,21 @@ final class UltraTelHistoryMedia {
         return null;
     }
     private static File locate(int account,TLObject attach,long id,int dc,int type,long size) {
-        if(size<=0 || size>FILE_LIMIT)return null;
+        return locate(account,attach,id,dc,type,size,FILE_LIMIT);
+    }
+    private static File locate(int account,TLObject attach,long id,int dc,int type,long size,long maxBytes) {
+        if(size<=0 || size>maxBytes)return null;
         // The native getPathToMessage() can use the selected account's file database.
         // Here lookup is explicitly constrained to the account that owns the update.
         try {
             String mapped=FileLoader.getInstance(account).getFileDatabase().getPath(id,dc,type,true);
-            File found=fullFile(mapped!=null?new File(mapped):null,size);
+            File found=completeFile(mapped!=null?new File(mapped):null,size,maxBytes);
             if(found!=null)return found;
             String leaf=FileLoader.getAttachFileName(attach);
             if(leaf==null || leaf.isEmpty() || !new File(leaf).getName().equals(leaf))return null;
-            found=fullFile(new File(FileLoader.getDirectory(type),leaf),size);
+            found=completeFile(new File(FileLoader.getDirectory(type),leaf),size,maxBytes);
             if(found!=null)return found;
-            return fullFile(new File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE),leaf),size);
+            return completeFile(new File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE),leaf),size,maxBytes);
         }catch(Exception ignored){return null;}
     }
     static Candidate candidate(int account,TLRPC.Message m) {
@@ -91,6 +98,72 @@ final class UltraTelHistoryMedia {
         }
         return null;
     }
+    /** Keep only the original ordinary media TL reference, not the containing message.
+     * It is encrypted in the history metadata and cannot be refreshed from a deleted message.
+     */
+    static String reference(TLRPC.Message m) {
+        if(m.media==null || m.media.ttl_seconds!=0 || identity(m).isEmpty())return "";
+        if(m.media instanceof TLRPC.TL_messageMediaDocument &&
+           (m.media.document==null || m.media.document.key!=null || m.media.document.file_reference==null || m.media.document.file_reference.length==0))return "";
+        if(m.media instanceof TLRPC.TL_messageMediaPhoto &&
+           (m.media.photo==null || m.media.photo.file_reference==null || m.media.photo.file_reference.length==0))return "";
+        if(m.media.getObjectSize()>REFERENCE_LIMIT)return "";
+        SerializedData data=new SerializedData();
+        try{
+            m.media.serializeToStream(data);
+            byte[] bytes=data.toByteArray();
+            return bytes.length>0 && bytes.length<=REFERENCE_LIMIT?Base64.encodeToString(bytes,Base64.NO_WRAP):"";
+        }catch(Exception ignored){return "";}finally{data.cleanup();}
+    }
+    static final class RefResult {
+        final File file;
+        final String pendingName;
+        RefResult(File file,String pendingName){this.file=file;this.pendingName=pendingName;}
+    }
+    /** User-initiated native cache download. Null parent means a stale reference fails normally. */
+    static RefResult openReference(int account,String encoded,boolean allowDownload) {
+        if(encoded==null || encoded.isEmpty() || encoded.length()>REFERENCE_LIMIT*2)return new RefResult(null,null);
+        SerializedData sd=null;
+        try {
+            byte[] bytes=Base64.decode(encoded,Base64.NO_WRAP);
+            if(bytes.length==0 || bytes.length>REFERENCE_LIMIT)return new RefResult(null,null);
+            sd=new SerializedData(bytes);
+            TLRPC.MessageMedia media=TLRPC.MessageMedia.TLdeserialize(sd,sd.readInt32(false),false);
+            if(media==null || media.ttl_seconds!=0)return new RefResult(null,null);
+            FileLoader loader=FileLoader.getInstance(account);
+            if(media instanceof TLRPC.TL_messageMediaDocument && media.document!=null){
+                TLRPC.Document doc=media.document;
+                if(doc.key!=null || doc.file_reference==null || doc.file_reference.length==0 || doc.size<=0 || !safeMime(doc.mime_type))return new RefResult(null,null);
+                int type=MessageObject.isVoiceDocument(doc)?FileLoader.MEDIA_DIR_AUDIO:
+                    MessageObject.isVideoDocument(doc)?FileLoader.MEDIA_DIR_VIDEO:FileLoader.MEDIA_DIR_DOCUMENT;
+                File cached=locate(account,doc,doc.id,doc.dc_id,type,doc.size,Long.MAX_VALUE);
+                if(cached!=null)return new RefResult(cached,null);
+                if(!allowDownload)return new RefResult(null,null);
+                String filename=FileLoader.getAttachFileName(doc);
+                if(filename==null || filename.isEmpty())return new RefResult(null,null);
+                // No missing-message lookup, access-hash substitution or forced reference refresh.
+                if(!loader.isLoadingFile(filename))loader.loadFile(doc,null,FileLoader.PRIORITY_NORMAL,1);
+                return new RefResult(null,filename);
+            }
+            if(media instanceof TLRPC.TL_messageMediaPhoto && media.photo!=null){
+                TLRPC.Photo photo=media.photo;
+                if(photo.file_reference==null || photo.file_reference.length==0)return new RefResult(null,null);
+                TLRPC.PhotoSize size=FileLoader.getClosestPhotoSizeWithSize(photo.sizes,AndroidUtilities.getPhotoSize(true),false,null,true);
+                if(size==null || size.location==null || size.location.key!=null || size.size<=0)return new RefResult(null,null);
+                File cached=locate(account,size,size.location.volume_id,size.location.dc_id+(size.location.local_id<<16),
+                    FileLoader.MEDIA_DIR_IMAGE,size.size,Long.MAX_VALUE);
+                if(cached!=null)return new RefResult(cached,null);
+                if(!allowDownload)return new RefResult(null,null);
+                String filename=FileLoader.getAttachFileName(size);
+                ImageLocation image=ImageLocation.getForPhoto(size,photo);
+                if(filename==null || filename.isEmpty() || image==null)return new RefResult(null,null);
+                if(!loader.isLoadingFile(filename))loader.loadFile(image,null,"jpg",FileLoader.PRIORITY_NORMAL,1);
+                return new RefResult(null,filename);
+            }
+        }catch(Exception ignored){}finally{if(sd!=null)sd.cleanup();}
+        return new RefResult(null,null);
+    }
+
     private static File directory(int account,long user) {
         return new File(ApplicationLoader.applicationContext.getNoBackupFilesDir(),
             UltraTelMessageHistory.keyName(account,user)+"_media");
@@ -168,10 +241,12 @@ final class UltraTelHistoryMedia {
             ext.matches("apk|apks|xapk|dex|exe|msi|bat|cmd|sh|js|jar|html|htm|svg"))return "bin";
         return ext;
     }
+    private static boolean safeMime(String mime) {
+        return mime!=null && !mime.equals("application/vnd.android.package-archive") && !mime.equals("text/html") &&
+            !mime.equals("image/svg+xml") && !mime.contains("javascript") && !mime.contains("executable");
+    }
     static File open(int account,long user,String id,String name,String mime,long size) {
-        if(!validId(id) || size<=0 || size>FILE_LIMIT || mime==null ||
-            mime.equals("application/vnd.android.package-archive") || mime.equals("text/html") || mime.equals("image/svg+xml") ||
-            mime.contains("javascript") || mime.contains("executable"))return null;
+        if(!validId(id) || size<=0 || size>FILE_LIMIT || !safeMime(mime))return null;
         clearPreview(account,user);
         File dir=previewDir(account,user);
         if(!dir.isDirectory() && !dir.mkdirs())return null;

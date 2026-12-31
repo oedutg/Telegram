@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Paikallinen viestihistoria</string>
     <string name="UltraTelHistoryDeleted">Poistetut viestit</string>
     <string name="UltraTelHistoryEdited">Viestien muokkaukset</string>
-    <string name="UltraTelHistoryInfo">Vain tavalliset viestit, salattuna tässä laitteessa. Enintään 30 päivää tai 500 merkintää; media 50 MB tiedostoa kohden ja yhteensä 250 MB. Poistaminen käytöstä tyhjentää historian. Ei uusia latauksia.</string>
+    <string name="UltraTelHistoryInfo">Vain tavalliset viestit, salattuna tässä laitteessa. Enintään 30 päivää tai 500 merkintää; media 50 MB tiedostoa kohden ja yhteensä 250 MB. Poistaminen käytöstä tyhjentää historian. Lataa vain pyydettäessä, jos tiedosto on saatavilla.</string>
     <string name="UltraTelHistoryMedia">Tallenna ladattu media</string>
 </resources>

@@ -17,6 +17,7 @@ assert 'UltraTelMessageHistory.forgetOnLogout(currentAccount);\n        getUserC
 assert controller.count('UltraTelMessageHistory.beforeServerDelete(')==1
 assert controller.count('UltraTelMessageHistory.beforeServerEdit(')==1
 for marker in ('m.ttl!=0','m.ttl_period!=0','m.noforwards','MessageObject.isEphemeral(m)',
+               'dialogId<=0','m.uid>0','dialogId>=0','dialogId<=0 || (mask(account,user)&EDITED)==0',
                'm.media instanceof TLRPC.TL_messageMediaEmpty','DialogObject.isEncryptedDialog(dialogId)',
                'm.media.ttl_seconds!=0','MessageObject.isSecretMedia(m)','m.media.document.key==null',
                'd.ttl_period=0','isPeerNoForwards(dialogId)','user!=null && !user.bot','dialogId==777000',
@@ -32,9 +33,16 @@ for marker in ('getInstance(account).getFileDatabase().getPath','source.length()
                'FILE_LIMIT=50L*1024*1024','TOTAL_LIMIT=250L*1024*1024','AES/GCM/NoPadding',
                'getNoBackupFilesDir()','getCacheDir()','cipher.doFinal()','total!=size+16','clearPreview'):
     assert marker in media, marker
-for forbidden in ('sendRequest(', 'loadFile(', 'HttpURLConnection', 'getExternalStorageDirectory', 'document.localPath', 'attachPath'):
+for forbidden in ('sendRequest(', 'HttpURLConnection', 'getExternalStorageDirectory', 'document.localPath', 'attachPath', 'requestReference('):
     assert forbidden not in media, forbidden
-assert 'path="ultratel_history_preview/"' in provider and 'AndroidUtilities.openForView(file,file.getName(),e.mime,getParentActivity(),null,true)' in ui
+assert 'path="ultratel_history_preview/"' in provider and 'AndroidUtilities.openForView(result.file,result.file.getName(),entry.mime,getParentActivity(),null,true)' in ui
+assert media.count('loader.loadFile(')==2
+assert 'loader.loadFile(doc,null,FileLoader.PRIORITY_NORMAL,1)' in media
+assert 'loader.loadFile(image,null,"jpg",FileLoader.PRIORITY_NORMAL,1)' in media
+assert media.count('if(!allowDownload)return new RefResult(null,null);')==2
+assert 'if(e.hasReference())' in history and 'UltraTelHistoryMedia.openReference(account,e.mediaReference,allowDownload)' in history
+assert 'NotificationCenter.fileLoaded' in ui and 'open(e,false)' in ui and 'open(e,true)' in ui
+assert 'R.string.PrivateChats' in ui
 keys={'UltraTelHistoryTitle','UltraTelHistoryDeleted','UltraTelHistoryEdited','UltraTelHistoryInfo','UltraTelHistoryMedia'}
 paths=list((base/'res').glob('values*/ultratel_ghost.xml'))
 assert len(paths)==71
@@ -44,4 +52,4 @@ for path in paths:
     assert len(nodes)==len(names)==17 and keys <= names, path
     for node in nodes:
         assert node.text and 'LOC_ERR' not in node.text, path
-print('Local history source contract OK: opt-in, protected content exclusions, identity, encrypted local media archive, 71 locales.')
+print('Local history source contract OK: opt-in, protected content exclusions, identity, encrypted local media archive, private chats, manual valid references and 71 locales.')

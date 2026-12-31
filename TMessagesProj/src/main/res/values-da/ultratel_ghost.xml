@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Lokal beskedhistorik</string>
     <string name="UltraTelHistoryDeleted">Slettede beskeder</string>
     <string name="UltraTelHistoryEdited">Beskedredigeringer</string>
-    <string name="UltraTelHistoryInfo">Kun almindelige beskeder, krypteret på denne enhed. Op til 30 dage eller 500 poster; medier op til 50 MB pr. fil og 250 MB i alt. Deaktivering rydder historikken. Ingen nye downloads.</string>
+    <string name="UltraTelHistoryInfo">Kun almindelige beskeder, krypteret på denne enhed. Op til 30 dage eller 500 poster; medier op til 50 MB pr. fil og 250 MB i alt. Deaktivering rydder historikken. Download kun efter anmodning, så længe filen er tilgængelig.</string>
     <string name="UltraTelHistoryMedia">Gem downloadede medier</string>
 </resources>

@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Miestna história správ</string>
     <string name="UltraTelHistoryDeleted">Vymazané správy</string>
     <string name="UltraTelHistoryEdited">Úpravy správ</string>
-    <string name="UltraTelHistoryInfo">Iba bežné správy, šifrované v tomto zariadení. Do 30 dní alebo 500 záznamov; médiá do 50 MB na súbor a 250 MB spolu. Vypnutie možnosti vymaže históriu. Bez nového sťahovania.</string>
+    <string name="UltraTelHistoryInfo">Iba bežné správy, šifrované v tomto zariadení. Do 30 dní alebo 500 záznamov; médiá do 50 MB na súbor a 250 MB spolu. Vypnutie možnosti vymaže históriu. Sťahovanie iba na požiadanie, kým je súbor dostupný.</string>
     <string name="UltraTelHistoryMedia">Ukladať stiahnuté médiá</string>
 </resources>

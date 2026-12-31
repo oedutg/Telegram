@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">ローカルメッセージ履歴</string>
     <string name="UltraTelHistoryDeleted">削除されたメッセージ</string>
     <string name="UltraTelHistoryEdited">メッセージ編集履歴</string>
-    <string name="UltraTelHistoryInfo">通常のメッセージのみをこの端末に暗号化して保存します。最大30日または500件、メディアは1ファイル50 MB、合計250 MBまで。オプションをオフにすると履歴を消去します。再ダウンロードは行いません。</string>
+    <string name="UltraTelHistoryInfo">通常のメッセージのみをこの端末に暗号化して保存します。最大30日または500件、メディアは1ファイル50 MB、合計250 MBまで。オプションをオフにすると履歴を消去します。アクセス可能な間のみ、要求時にダウンロードします。</string>
     <string name="UltraTelHistoryMedia">ダウンロード済みメディアを保存</string>
 </resources>

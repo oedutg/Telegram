@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Локальна історія повідомлень</string>
     <string name="UltraTelHistoryDeleted">Видалені повідомлення</string>
     <string name="UltraTelHistoryEdited">Редагування повідомлень</string>
-    <string name="UltraTelHistoryInfo">Лише звичайні повідомлення, зашифровані на цьому пристрої. До 30 днів або 500 записів; медіа до 50 MB на файл і 250 MB загалом. Вимкнення опції очищає історію. Без нових завантажень.</string>
+    <string name="UltraTelHistoryInfo">Лише звичайні повідомлення, зашифровані на цьому пристрої. До 30 днів або 500 записів; медіа до 50 MB на файл і 250 MB загалом. Вимкнення опції очищає історію. Завантаження лише на запит, поки файл доступний.</string>
     <string name="UltraTelHistoryMedia">Зберігати завантажені медіа</string>
 </resources>

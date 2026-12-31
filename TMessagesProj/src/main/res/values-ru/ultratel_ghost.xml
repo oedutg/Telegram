@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Локальная история сообщений</string>
     <string name="UltraTelHistoryDeleted">Удалённые сообщения</string>
     <string name="UltraTelHistoryEdited">Изменения сообщений</string>
-    <string name="UltraTelHistoryInfo">Только обычные сообщения, зашифрованные на этом устройстве. До 30 дней или 500 записей; медиа до 50 MB на файл и 250 MB всего. Отключение очищает историю. Без новых загрузок.</string>
+    <string name="UltraTelHistoryInfo">Только обычные сообщения, зашифрованные на этом устройстве. До 30 дней или 500 записей; медиа до 50 MB на файл и 250 MB всего. Отключение очищает историю. Загрузка только по запросу, пока файл доступен.</string>
     <string name="UltraTelHistoryMedia">Сохранять загруженные медиа</string>
 </resources>

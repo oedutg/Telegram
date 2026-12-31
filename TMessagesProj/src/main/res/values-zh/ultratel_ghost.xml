@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">本地消息记录</string>
     <string name="UltraTelHistoryDeleted">已删除的消息</string>
     <string name="UltraTelHistoryEdited">消息编辑记录</string>
-    <string name="UltraTelHistoryInfo">仅将普通消息加密存储在此设备上。最多 30 天或 500 条；媒体每个文件最多 50 MB，总计 250 MB。关闭选项会清除其记录。不重新下载。</string>
+    <string name="UltraTelHistoryInfo">仅将普通消息加密存储在此设备上。最多 30 天或 500 条；媒体每个文件最多 50 MB，总计 250 MB。关闭选项会清除其记录。仅在请求时下载仍可访问的媒体。</string>
     <string name="UltraTelHistoryMedia">保存已下载的媒体</string>
 </resources>

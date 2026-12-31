@@ -15,6 +15,6 @@
     <string name="UltraTelHistoryTitle">Lịch sử tin nhắn cục bộ</string>
     <string name="UltraTelHistoryDeleted">Tin nhắn đã xóa</string>
     <string name="UltraTelHistoryEdited">Lịch sử chỉnh sửa tin nhắn</string>
-    <string name="UltraTelHistoryInfo">Chỉ tin nhắn thông thường, được mã hóa trên thiết bị này. Tối đa 30 ngày hoặc 500 mục; phương tiện tối đa 50 MB mỗi tệp và 250 MB tổng cộng. Tắt tùy chọn sẽ xóa lịch sử. Không tải xuống mới.</string>
+    <string name="UltraTelHistoryInfo">Chỉ tin nhắn thông thường, được mã hóa trên thiết bị này. Tối đa 30 ngày hoặc 500 mục; phương tiện tối đa 50 MB mỗi tệp và 250 MB tổng cộng. Tắt tùy chọn sẽ xóa lịch sử. Chỉ tải xuống khi được yêu cầu, nếu tệp vẫn còn khả dụng.</string>
     <string name="UltraTelHistoryMedia">Lưu nội dung đã tải xuống</string>
 </resources>
