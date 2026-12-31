@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Ghost modua</string>
-    <string name="UltraTelGhostModeSubtitle">Pribatutasuna eta bidalketa isila</string>
-    <string name="UltraTelGhostPrivacyInfo">Erabili Telegramen pribatutasun ezarpen ofizialak. Mezuak eta istorioak irakurtzeak, idazteak eta sareko egoerak Telegram-en portaera normala jarraitzen dute.</string>
+    <string name="UltraTelGhostModeSubtitle">Irakurri ordainagiriak, istorioak eta jarduera</string>
+    <string name="UltraTelGhostPrivacyInfo">Aukera esperimentalak kontu honi soilik aplikatzen zaizkio. Txat sekretuek eta desagertzen diren hedabideek ohiko portaera mantentzen dute. Baliteke Telegram-ek jarduerak agerian utzi eta konektatutako beste gailu batzuek eraginik ez izatea. Aukera hauek Telegram APIaren baldintzekin gatazkan egon daitezke.</string>
     <string name="UltraTelQuietSend">Isilik bidali beti</string>
     <string name="UltraTelQuietSendInfo">Bidali onartzen diren mezuak eta birbidali soinurik gabe kontu honetako hartzaileei. Desaktibatu txat-ezarpen arruntak berrezartzeko.</string>
+    <string name="UltraTelGhostHideRead">Ez markatu mezuak irakurritako gisa</string>
+    <string name="UltraTelGhostHideStory">Ezkutatu istorioen ikuspegiak</string>
+    <string name="UltraTelGhostHideOnline">Ezkutatu sareko egoera</string>
+    <string name="UltraTelGhostHideTyping">Ezkutatu idazketa eta kargatzeko aurrerapena</string>
+    <string name="UltraTelGhostAutoOffline">Joan automatikoki konexiorik gabe</string>
+    <string name="UltraTelGhostReadInteract">Markatu elkarrekintzan irakurritako gisa</string>
+    <string name="UltraTelGhostReadInteractInfo">Mezu bat bidaltzen duzunean edo erreakzionatzen duzunean, bidali elkarrizketa horren irakurketa-agiri atzeratuak. Bestela, gorde ordainagiriak ezkutuan.</string>
 </resources>

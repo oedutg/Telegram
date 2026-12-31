@@ -334,6 +334,8 @@ public class MessagesController extends BaseController implements NotificationCe
 
     private ArrayList<ReadTask> readTasks = new ArrayList<>();
     private LongSparseArray<ReadTask> readTasksMap = new LongSparseArray<>();
+    // Stage queue only. Keep the latest viewed boundary for each chat/thread.
+    private final java.util.LinkedHashMap<String, ReadTask> ghostDeferredReads = new java.util.LinkedHashMap<>();
     private ArrayList<ReadTask> repliesReadTasks = new ArrayList<>();
     private HashMap<String, ReadTask> threadsReadTasksMap = new HashMap<>();
 
@@ -4569,6 +4571,7 @@ public class MessagesController extends BaseController implements NotificationCe
         Utilities.stageQueue.postRunnable(() -> {
             readTasks.clear();
             readTasksMap.clear();
+            ghostDeferredReads.clear();
             repliesReadTasks.clear();
             threadsReadTasksMap.clear();
             updatesQueueSeq.clear();
@@ -8685,7 +8688,9 @@ public class MessagesController extends BaseController implements NotificationCe
         }
 
         if (getUserConfig().isClientActivated()) {
-            if (!ignoreSetOnline && getConnectionsManager().getPauseTime() == 0 && ApplicationLoader.isScreenOn && !ApplicationLoader.mainInterfacePausedStageQueue) {
+            if (!ignoreSetOnline && !UltraTelGhostConfig.enabled(currentAccount, UltraTelGhostConfig.HIDE_ONLINE)
+                    && !UltraTelGhostConfig.enabled(currentAccount, UltraTelGhostConfig.AUTO_OFFLINE)
+                    && getConnectionsManager().getPauseTime() == 0 && ApplicationLoader.isScreenOn && !ApplicationLoader.mainInterfacePausedStageQueue) {
                 if (ApplicationLoader.mainInterfacePausedStageQueueTime != 0 && Math.abs(ApplicationLoader.mainInterfacePausedStageQueueTime - System.currentTimeMillis()) > 1000) {
                     if (statusSettingState != 1 && (lastStatusUpdateTime == 0 || Math.abs(System.currentTimeMillis() - lastStatusUpdateTime) >= 55000 || offlineSent)) {
                         statusSettingState = 1;
@@ -9556,6 +9561,10 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean sendTyping(long dialogId, long threadMsgId, int action, String emojicon, int classGuid) {
+        if (!DialogObject.isEncryptedDialog(dialogId) && action != 2
+                && UltraTelGhostConfig.enabled(currentAccount, UltraTelGhostConfig.HIDE_TYPING)) {
+            return false;
+        }
         if (action < 0 || action >= sendingTypings.length || dialogId == 0) {
             return false;
         }
@@ -12832,6 +12841,22 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     private void completeReadTask(ReadTask task) {
+        completeReadTask(task, false);
+    }
+
+    private void completeReadTask(ReadTask task, boolean intentionalRead) {
+        if (!intentionalRead && !DialogObject.isEncryptedDialog(task.dialogId)
+                && UltraTelGhostConfig.enabled(currentAccount, UltraTelGhostConfig.HIDE_READ)) {
+            String key = task.dialogId + "_" + task.replyId;
+            ReadTask previous = ghostDeferredReads.get(key);
+            if (previous == null || task.maxId >= previous.maxId) {
+                ghostDeferredReads.put(key, task);
+            }
+            if (ghostDeferredReads.size() > 512) {
+                ghostDeferredReads.remove(ghostDeferredReads.keySet().iterator().next());
+            }
+            return;
+        }
         if (task.replyId != 0 && task.monoForumPeerId == 0) {
             TLMethod_messages_readDiscussion req = new TLMethod_messages_readDiscussion();
             req.msg_id = (int) task.replyId;
@@ -12881,6 +12906,44 @@ public class MessagesController extends BaseController implements NotificationCe
 
                 });
             }
+        }
+    }
+
+    public void onUltraTelGhostInteraction(long dialogId) {
+        if (dialogId == 0 || DialogObject.isEncryptedDialog(dialogId)) return;
+        if (UltraTelGhostConfig.enabled(currentAccount, UltraTelGhostConfig.HIDE_READ)
+                && UltraTelGhostConfig.readOnInteraction(currentAccount)) {
+            // Completion runs on stageQueue. Only flush boundaries in the conversation interacted with.
+            Iterator<Map.Entry<String, ReadTask>> iterator = ghostDeferredReads.entrySet().iterator();
+            while (iterator.hasNext()) {
+                ReadTask task = iterator.next().getValue();
+                if (task.dialogId == dialogId) {
+                    completeReadTask(task, true);
+                    iterator.remove();
+                }
+            }
+            for (int i = readTasks.size() - 1; i >= 0; i--) {
+                ReadTask task = readTasks.get(i);
+                if (task.dialogId == dialogId) {
+                    completeReadTask(task, true);
+                    readTasks.remove(i);
+                    readTasksMap.remove(dialogId);
+                }
+            }
+            for (int i = repliesReadTasks.size() - 1; i >= 0; i--) {
+                ReadTask task = repliesReadTasks.get(i);
+                if (task.dialogId == dialogId) {
+                    completeReadTask(task, true);
+                    repliesReadTasks.remove(i);
+                    threadsReadTasksMap.remove(task.dialogId + "_" + task.replyId);
+                }
+            }
+        }
+        if (UltraTelGhostConfig.enabled(currentAccount, UltraTelGhostConfig.AUTO_OFFLINE)) {
+            // A successful outgoing interaction can make the server expose activity.
+            // Request normal offline status; don't fake a server response.
+            offlineSent = false;
+            if (statusRequest == 0) statusSettingState = 0;
         }
     }
 

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Ghost Mode</string>
-    <string name="UltraTelGhostModeSubtitle">Գաղտնիություն և լուռ ուղարկում</string>
-    <string name="UltraTelGhostPrivacyInfo">Օգտագործեք Telegram-ի գաղտնիության պաշտոնական կարգավորումները: Հաղորդագրություններ և պատմություններ կարդալը, մուտքագրումը և առցանց կարգավիճակը հետևում են Telegram-ի սովորական վարքագծին:</string>
+    <string name="UltraTelGhostModeSubtitle">Կարդացեք ստացականները, պատմությունները և գործունեությունը</string>
+    <string name="UltraTelGhostPrivacyInfo">Փորձարարական տարբերակները կիրառվում են միայն այս հաշվի համար: Գաղտնի չաթերն ու անհետացող լրատվամիջոցները պահպանում են իրենց բնականոն վարքը: Telegram-ը դեռ կարող է բացահայտել գործունեությունը, իսկ մյուս միացված սարքերը չեն ազդում: Այս տարբերակները կարող են հակասել Telegram API-ի պայմաններին:</string>
     <string name="UltraTelQuietSend">Միշտ լուռ ուղարկեք</string>
     <string name="UltraTelQuietSendInfo">Ուղարկեք աջակցվող հաղորդագրություններ և ուղարկեք առանց ձայնի այս հաշվի հասցեատերերի համար: Անջատեք՝ սովորական զրույցի կարգավորումները վերականգնելու համար:</string>
+    <string name="UltraTelGhostHideRead">Մի նշեք հաղորդագրությունները որպես կարդացված</string>
+    <string name="UltraTelGhostHideStory">Թաքցնել պատմության դիտումները</string>
+    <string name="UltraTelGhostHideOnline">Թաքցնել առցանց կարգավիճակը</string>
+    <string name="UltraTelGhostHideTyping">Թաքցնել մուտքագրման և վերբեռնման առաջընթացը</string>
+    <string name="UltraTelGhostAutoOffline">Ավտոմատ անցանց անցանց</string>
+    <string name="UltraTelGhostReadInteract">Նշել որպես կարդացված փոխազդեցության վրա</string>
+    <string name="UltraTelGhostReadInteractInfo">Երբ հաղորդագրություն եք ուղարկում կամ արձագանքում, ուղարկեք այդ խոսակցության հետաձգված ընթերցման անդորրագրերը: Հակառակ դեպքում անդորրագրերը թաքցրեք:</string>
 </resources>

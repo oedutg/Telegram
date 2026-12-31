@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Hali ya Roho</string>
-    <string name="UltraTelGhostModeSubtitle">Faragha na kutuma kimya kimya</string>
-    <string name="UltraTelGhostPrivacyInfo">Tumia mipangilio rasmi ya faragha ya Telegraph. Kusoma ujumbe na hadithi, kuandika na hali ya mtandaoni hufuata tabia ya kawaida ya Telegramu.</string>
+    <string name="UltraTelGhostModeSubtitle">Soma risiti, hadithi na shughuli</string>
+    <string name="UltraTelGhostPrivacyInfo">Chaguo za majaribio zinatumika kwa akaunti hii pekee. Gumzo la siri na midia kutoweka huweka tabia zao za kawaida. Telegramu bado inaweza kuonyesha shughuli na vifaa vingine vilivyounganishwa havijaathiriwa. Chaguo hizi zinaweza kukinzana na masharti ya API ya Telegram.</string>
     <string name="UltraTelQuietSend">Tuma kila wakati kimya</string>
     <string name="UltraTelQuietSendInfo">Tuma ujumbe unaotumika na usambazaji bila sauti kwa wapokeaji kwenye akaunti hii. Zima ili kurejesha mipangilio ya kawaida ya gumzo.</string>
+    <string name="UltraTelGhostHideRead">Usitie alama kuwa ujumbe umesomwa</string>
+    <string name="UltraTelGhostHideStory">Ficha maoni ya hadithi</string>
+    <string name="UltraTelGhostHideOnline">Ficha hali ya mtandaoni</string>
+    <string name="UltraTelGhostHideTyping">Ficha maendeleo ya uchapaji na upakiaji</string>
+    <string name="UltraTelGhostAutoOffline">Nenda nje ya mtandao kiotomatiki</string>
+    <string name="UltraTelGhostReadInteract">Weka alama kuwa imesomwa kwenye mwingiliano</string>
+    <string name="UltraTelGhostReadInteractInfo">Unapotuma ujumbe au kujibu, tuma risiti za usomaji zilizoahirishwa kwa mazungumzo hayo. Vinginevyo ficha risiti.</string>
 </resources>

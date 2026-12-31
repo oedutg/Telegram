@@ -41,6 +41,8 @@ import org.telegram.messenger.FileUploadOperation;
 import org.telegram.messenger.KeepAliveJob;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.DialogObject;
+import org.telegram.messenger.UltraTelGhostConfig;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.SharedConfig;
@@ -373,7 +375,25 @@ public class ConnectionsManager extends BaseController {
         return requestToken;
     }
 
+    private static long ultraTelInteractionPeer(TLMethod<?> object) {
+        TLGen_InputPeer peer = null;
+        if (object instanceof TLRPC.TL_messages_sendMessage) {
+            peer = ((TLRPC.TL_messages_sendMessage) object).peer;
+        } else if (object instanceof TLRPC.TL_messages_sendMedia) {
+            peer = ((TLRPC.TL_messages_sendMedia) object).peer;
+        } else if (object instanceof TLMethod_messages_sendMultiMedia) {
+            peer = ((TLMethod_messages_sendMultiMedia) object).peer;
+        } else if (object instanceof TLMethod_messages_forwardMessages) {
+            peer = ((TLMethod_messages_forwardMessages) object).to_peer;
+        } else if (object instanceof TLMethod_messages_sendReaction) {
+            peer = ((TLMethod_messages_sendReaction) object).peer;
+        }
+        return peer == null ? 0 : DialogObject.getPeerDialogId(peer);
+    }
+
     private void sendRequestInternal(TLMethod<?> object, RequestDelegate onComplete, RequestDelegateTimestamp onCompleteTimestamp, QuickAckDelegate onQuickAck, WriteToSocketDelegate onWriteToSocket, int flags, int datacenterId, int connectionType, boolean immediate, int requestToken) {
+        final long interactionPeer = ultraTelInteractionPeer(object);
+        final long ghostInteractionDialog = interactionPeer != 0 && UltraTelGhostConfig.mask(currentAccount) != 0 ? interactionPeer : 0;
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("send request " + object + " with token = " + requestToken);
         }
@@ -444,6 +464,9 @@ public class ConnectionsManager extends BaseController {
                         SimBindController.getInstance(currentAccount).onLimitedError();
                     }
                     Utilities.stageQueue.postRunnable(() -> {
+                        if (ghostInteractionDialog != 0 && finalError == null && finalResponse != null) {
+                            getMessagesController().onUltraTelGhostInteraction(ghostInteractionDialog);
+                        }
                         if (onComplete != null) {
                             onComplete.run(finalResponse, finalError);
                         } else if (onCompleteTimestamp != null) {

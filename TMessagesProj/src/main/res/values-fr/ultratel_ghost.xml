@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Mode fantôme</string>
-    <string name="UltraTelGhostModeSubtitle">Confidentialité et envoi silencieux</string>
-    <string name="UltraTelGhostPrivacyInfo">Utilisez les paramètres de confidentialité officiels de Telegram. La lecture de messages et d\'histoires, la saisie et le statut en ligne suivent le comportement normal de Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Reçus de lecture, histoires et activités</string>
+    <string name="UltraTelGhostPrivacyInfo">Les options expérimentales s\'appliquent uniquement à ce compte. Les discussions secrètes et les médias en voie de disparition conservent leur comportement normal. Telegram peut toujours révéler une activité et les autres appareils connectés ne sont pas affectés. Ces options peuvent entrer en conflit avec les termes de l\'API Telegram.</string>
     <string name="UltraTelQuietSend">Envoyez toujours en silence</string>
     <string name="UltraTelQuietSendInfo">Envoyez des messages pris en charge et transférez sans son pour les destinataires de ce compte. Désactivez-le pour restaurer les paramètres de discussion habituels.</string>
+    <string name="UltraTelGhostHideRead">Ne pas marquer les messages comme lus</string>
+    <string name="UltraTelGhostHideStory">Masquer les vues de l\'histoire</string>
+    <string name="UltraTelGhostHideOnline">Masquer le statut en ligne</string>
+    <string name="UltraTelGhostHideTyping">Masquer la saisie et télécharger la progression</string>
+    <string name="UltraTelGhostAutoOffline">Se déconnecter automatiquement</string>
+    <string name="UltraTelGhostReadInteract">Marquer comme lu lors de l\'interaction</string>
+    <string name="UltraTelGhostReadInteractInfo">Lorsque vous envoyez un message ou réagissez, envoyez les accusés de lecture différés pour cette conversation. Sinon, gardez les reçus cachés.</string>
 </resources>

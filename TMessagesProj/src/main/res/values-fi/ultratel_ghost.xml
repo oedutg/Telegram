@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Ghost Mode</string>
-    <string name="UltraTelGhostModeSubtitle">Yksityisyys ja hiljainen lähetys</string>
-    <string name="UltraTelGhostPrivacyInfo">Käytä virallisia Telegramin tietosuoja-asetuksia. Viestien ja tarinoiden lukeminen, kirjoittaminen ja online-tila noudattavat normaalia Telegramin toimintaa.</string>
+    <string name="UltraTelGhostModeSubtitle">Lue kuitteja, tarinoita ja toimintaa</string>
+    <string name="UltraTelGhostPrivacyInfo">Kokeiluvaihtoehdot koskevat vain tätä tiliä. Salaiset keskustelut ja katoava media säilyttävät normaalin käyttäytymisensä. Telegram saattaa silti paljastaa toimintaa, eikä se vaikuta muihin kytkettyihin laitteisiin. Nämä vaihtoehdot voivat olla ristiriidassa Telegram API -ehtojen kanssa.</string>
     <string name="UltraTelQuietSend">Lähetä aina hiljaa</string>
     <string name="UltraTelQuietSendInfo">Lähetä tuettuja viestejä ja lähetä edelleen ilman ääntä tämän tilin vastaanottajille. Poista käytöstä palauttaaksesi normaalit chat-asetukset.</string>
+    <string name="UltraTelGhostHideRead">Älä merkitse viestejä luetuiksi</string>
+    <string name="UltraTelGhostHideStory">Piilota tarinanäkymät</string>
+    <string name="UltraTelGhostHideOnline">Piilota online-tila</string>
+    <string name="UltraTelGhostHideTyping">Piilota kirjoittaminen ja lähetyksen edistyminen</string>
+    <string name="UltraTelGhostAutoOffline">Siirry offline-tilaan automaattisesti</string>
+    <string name="UltraTelGhostReadInteract">Merkitse luetuksi vuorovaikutuksessa</string>
+    <string name="UltraTelGhostReadInteractInfo">Kun lähetät viestin tai reagoit, lähetä kyseisen keskustelun viivästetty lukukuittaus. Muuten pidä kuitit piilossa.</string>
 </resources>

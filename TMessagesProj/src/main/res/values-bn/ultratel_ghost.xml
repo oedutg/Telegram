@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">ভূত মোড</string>
-    <string name="UltraTelGhostModeSubtitle">গোপনীয়তা এবং নীরব প্রেরণ</string>
-    <string name="UltraTelGhostPrivacyInfo">অফিসিয়াল টেলিগ্রাম গোপনীয়তা সেটিংস ব্যবহার করুন। বার্তা এবং গল্প পড়া, টাইপ করা এবং অনলাইন স্ট্যাটাস টেলিগ্রামের স্বাভাবিক আচরণ অনুসরণ করে।</string>
+    <string name="UltraTelGhostModeSubtitle">রসিদ, গল্প এবং কার্যকলাপ পড়ুন</string>
+    <string name="UltraTelGhostPrivacyInfo">পরীক্ষামূলক বিকল্পগুলি শুধুমাত্র এই অ্যাকাউন্টে প্রযোজ্য। গোপন চ্যাট এবং অদৃশ্য মিডিয়া তাদের স্বাভাবিক আচরণ বজায় রাখে। টেলিগ্রাম এখনও কার্যকলাপ প্রকাশ করতে পারে এবং অন্যান্য সংযুক্ত ডিভাইসগুলি প্রভাবিত হয় না। এই বিকল্পগুলি টেলিগ্রাম API শর্তাবলীর সাথে বিরোধপূর্ণ হতে পারে।</string>
     <string name="UltraTelQuietSend">সবসময় নীরবে পাঠান</string>
     <string name="UltraTelQuietSendInfo">এই অ্যাকাউন্টে প্রাপকদের জন্য শব্দ ছাড়াই সমর্থিত বার্তা এবং ফরওয়ার্ড পাঠান। নিয়মিত চ্যাট সেটিংস পুনরুদ্ধার করতে বন্ধ করুন।</string>
+    <string name="UltraTelGhostHideRead">পঠিত হিসাবে বার্তা চিহ্নিত করবেন না</string>
+    <string name="UltraTelGhostHideStory">গল্পের দৃশ্য লুকান</string>
+    <string name="UltraTelGhostHideOnline">অনলাইন স্ট্যাটাস লুকান</string>
+    <string name="UltraTelGhostHideTyping">টাইপিং লুকান এবং অগ্রগতি আপলোড করুন</string>
+    <string name="UltraTelGhostAutoOffline">স্বয়ংক্রিয়ভাবে অফলাইনে যান</string>
+    <string name="UltraTelGhostReadInteract">ইন্টারঅ্যাকশনে পঠিত হিসাবে চিহ্নিত করুন</string>
+    <string name="UltraTelGhostReadInteractInfo">আপনি যখন একটি বার্তা পাঠান বা প্রতিক্রিয়া জানান, সেই কথোপকথনের জন্য স্থগিত পড়ার রসিদগুলি পাঠান৷ অন্যথায় রসিদ গোপন রাখুন।</string>
 </resources>

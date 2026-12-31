@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">ゴーストモード</string>
-    <string name="UltraTelGhostModeSubtitle">プライバシーとサイレント送信</string>
-    <string name="UltraTelGhostPrivacyInfo">Telegram の公式プライバシー設定を使用してください。メッセージやストーリーの読み取り、入力、オンライン ステータスは通常の Telegram の動作に従います。</string>
+    <string name="UltraTelGhostModeSubtitle">レシート、ストーリー、アクティビティを読んだ</string>
+    <string name="UltraTelGhostPrivacyInfo">実験的なオプションはこのアカウントにのみ適用されます。秘密のチャットと消えたメディアは通常の動作を保ちます。 Telegram は引き続きアクティビティを明らかにする可能性があり、接続されている他のデバイスは影響を受けません。これらのオプションは、Telegram API の規約と矛盾する可能性があります。</string>
     <string name="UltraTelQuietSend">常にサイレントで送信する</string>
     <string name="UltraTelQuietSendInfo">このアカウントの受信者には、サポートされているメッセージを送信し、音声なしで転送します。通常のチャット設定を復元するにはオフにします。</string>
+    <string name="UltraTelGhostHideRead">メッセージを既読としてマークしない</string>
+    <string name="UltraTelGhostHideStory">ストーリービューを非表示にする</string>
+    <string name="UltraTelGhostHideOnline">オンラインステータスを隠す</string>
+    <string name="UltraTelGhostHideTyping">入力とアップロードの進行状況を非表示にする</string>
+    <string name="UltraTelGhostAutoOffline">自動的にオフラインになる</string>
+    <string name="UltraTelGhostReadInteract">インタラクション時に既読としてマークする</string>
+    <string name="UltraTelGhostReadInteractInfo">メッセージを送信したり、反応したりするときに、その会話の遅延開封確認を送信します。それ以外の場合は、領収書を隠しておいてください。</string>
 </resources>

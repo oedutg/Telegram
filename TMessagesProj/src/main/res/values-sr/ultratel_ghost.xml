@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Гхост Моде</string>
-    <string name="UltraTelGhostModeSubtitle">Приватност и тихо слање</string>
-    <string name="UltraTelGhostPrivacyInfo">Користите званична подешавања приватности Телеграма. Читање порука и прича, куцање и статус на мрежи прате уобичајено понашање Телеграма.</string>
+    <string name="UltraTelGhostModeSubtitle">Прочитајте признанице, приче и активности</string>
+    <string name="UltraTelGhostPrivacyInfo">Експерименталне опције се примењују само на овај налог. Тајни разговори и медији који нестају задржавају своје нормално понашање. Телеграм може и даље откривати активност и остали повезани уређаји су непромењени. Ове опције могу бити у супротности са условима Телеграм АПИ-ја.</string>
     <string name="UltraTelQuietSend">Увек шаљите тихо</string>
     <string name="UltraTelQuietSendInfo">Шаљите подржане поруке и прослеђујете их без звука за примаоце на овом налогу. Искључите да бисте вратили редовна подешавања ћаскања.</string>
+    <string name="UltraTelGhostHideRead">Не означавајте поруке као прочитане</string>
+    <string name="UltraTelGhostHideStory">Сакриј приказе приче</string>
+    <string name="UltraTelGhostHideOnline">Сакриј статус на мрежи</string>
+    <string name="UltraTelGhostHideTyping">Сакријте напредак куцања и отпремања</string>
+    <string name="UltraTelGhostAutoOffline">Аутоматски пређи ван мреже</string>
+    <string name="UltraTelGhostReadInteract">Означи као прочитано у интеракцији</string>
+    <string name="UltraTelGhostReadInteractInfo">Када пошаљете поруку или реагујете, пошаљите одложене потврде о читању за тај разговор. У супротном чувајте рачуне скривеним.</string>
 </resources>

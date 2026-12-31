@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Arvoh rejimi</string>
-    <string name="UltraTelGhostModeSubtitle">Maxfiylik va jim yuborish</string>
-    <string name="UltraTelGhostPrivacyInfo">Rasmiy Telegram maxfiylik sozlamalaridan foydalaning. Xabarlar va hikoyalarni o‘qish, yozish va onlayn holat Telegram’ning oddiy xatti-harakatlariga amal qiladi.</string>
+    <string name="UltraTelGhostModeSubtitle">Kvitansiyalarni, hikoyalarni va faoliyatni o\'qing</string>
+    <string name="UltraTelGhostPrivacyInfo">Tajriba opsiyalari faqat shu hisob uchun amal qiladi. Yashirin suhbatlar va yo\'qolgan ommaviy axborot vositalari o\'zlarining odatiy xatti-harakatlarini saqlab qolishadi. Telegram hali ham faollikni ko\'rsatishi mumkin va boshqa ulangan qurilmalar bunga ta\'sir qilmaydi. Ushbu parametrlar Telegram API shartlariga zid kelishi mumkin.</string>
     <string name="UltraTelQuietSend">Har doim jim yuboring</string>
     <string name="UltraTelQuietSendInfo">Ushbu hisobdagi qabul qiluvchilar uchun ovozsiz qoʻllab-quvvatlanadigan xabarlarni yuboring. Muntazam chat sozlamalarini tiklash uchun o\'chiring.</string>
+    <string name="UltraTelGhostHideRead">Xabarlarni o\'qilgan deb belgilamang</string>
+    <string name="UltraTelGhostHideStory">Hikoya ko\'rinishini yashirish</string>
+    <string name="UltraTelGhostHideOnline">Onlayn holatni yashirish</string>
+    <string name="UltraTelGhostHideTyping">Yozishni yashirish va yuklash jarayoni</string>
+    <string name="UltraTelGhostAutoOffline">Avtomatik ravishda oflayn rejimga o\'tish</string>
+    <string name="UltraTelGhostReadInteract">O\'zaro aloqada o\'qilgan deb belgilang</string>
+    <string name="UltraTelGhostReadInteractInfo">Xabar yuborganingizda yoki munosabat bildirganingizda, o\'sha suhbat uchun kechiktirilgan o\'qish kvitansiyasini yuboring. Aks holda, kvitansiyalarni yashirib qo\'ying.</string>
 </resources>

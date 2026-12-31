@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">ଭୂତ ମୋଡ୍ |</string>
-    <string name="UltraTelGhostModeSubtitle">ଗୋପନୀୟତା ଏବଂ ନିରବ ପଠାଇବା |</string>
-    <string name="UltraTelGhostPrivacyInfo">ଅଫିସିଆଲ୍ ଟେଲିଗ୍ରାମ ଗୋପନୀୟତା ସେଟିଂସମୂହ ବ୍ୟବହାର କରନ୍ତୁ | ବାର୍ତ୍ତା ଏବଂ କାହାଣୀ ପ Reading ିବା, ଟାଇପିଂ ଏବଂ ଅନଲାଇନ୍ ସ୍ଥିତି ସାଧାରଣ ଟେଲିଗ୍ରାମ ଆଚରଣ ଅନୁସରଣ କରେ |</string>
+    <string name="UltraTelGhostModeSubtitle">ରସିଦ, କାହାଣୀ ଏବଂ କାର୍ଯ୍ୟକଳାପ ପ Read ଼ନ୍ତୁ |</string>
+    <string name="UltraTelGhostPrivacyInfo">ପରୀକ୍ଷାମୂଳକ ବିକଳ୍ପଗୁଡ଼ିକ କେବଳ ଏହି ଆକାଉଣ୍ଟରେ ପ୍ରଯୁଜ୍ୟ | ଗୁପ୍ତ ଚାଟ୍ ଏବଂ ଅଦୃଶ୍ୟ ମିଡିଆ ସେମାନଙ୍କର ସାଧାରଣ ଆଚରଣ ରଖେ | ଟେଲିଗ୍ରାମ ତଥାପି କାର୍ଯ୍ୟକଳାପକୁ ପ୍ରକାଶ କରିପାରେ ଏବଂ ଅନ୍ୟ ସଂଯୁକ୍ତ ଉପକରଣଗୁଡ଼ିକ ପ୍ରଭାବିତ ନୁହେଁ | ଏହି ବିକଳ୍ପଗୁଡ଼ିକ ଟେଲିଗ୍ରାମ API ସର୍ତ୍ତାବଳୀ ସହିତ ବିବାଦ ହୋଇପାରେ |</string>
     <string name="UltraTelQuietSend">ସର୍ବଦା ଚୁପଚାପ୍ ପଠାନ୍ତୁ |</string>
     <string name="UltraTelQuietSendInfo">ଏହି ଆକାଉଣ୍ଟରେ ପ୍ରାପ୍ତକର୍ତ୍ତାଙ୍କ ପାଇଁ ଧ୍ୱନି ବିନା ସମର୍ଥିତ ବାର୍ତ୍ତା ଏବଂ ଅଗ୍ରଗାମୀ ପଠାନ୍ତୁ | ନିୟମିତ ଚାଟ୍ ସେଟିଂସମୂହ ପୁନ restore ସ୍ଥାପନ କରିବାକୁ ବନ୍ଦ କରନ୍ତୁ |</string>
+    <string name="UltraTelGhostHideRead">ବାର୍ତ୍ତାଗୁଡ଼ିକୁ ପ read ଼ା ଭାବରେ ଚିହ୍ନିତ କରନ୍ତୁ ନାହିଁ |</string>
+    <string name="UltraTelGhostHideStory">କାହାଣୀ ଦୃଶ୍ୟ ଲୁଚାନ୍ତୁ |</string>
+    <string name="UltraTelGhostHideOnline">ଅନଲାଇନ୍ ସ୍ଥିତି ଲୁଚାନ୍ତୁ |</string>
+    <string name="UltraTelGhostHideTyping">ଟାଇପିଂ ଲୁଚାନ୍ତୁ ଏବଂ ଅଗ୍ରଗତି ଅପଲୋଡ୍ କରନ୍ତୁ |</string>
+    <string name="UltraTelGhostAutoOffline">ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅଫଲାଇନରେ ଯାଆନ୍ତୁ |</string>
+    <string name="UltraTelGhostReadInteract">ପାରସ୍ପରିକ କ୍ରିୟା ଉପରେ ପ read ଼ନ୍ତୁ |</string>
+    <string name="UltraTelGhostReadInteractInfo">ଯେତେବେଳେ ଆପଣ ଏକ ବାର୍ତ୍ତା ପଠାନ୍ତି କିମ୍ବା ପ୍ରତିକ୍ରିୟା କରନ୍ତି, ସେହି ବାର୍ତ୍ତାଳାପ ପାଇଁ ବିଳମ୍ବିତ ପଠନ ରସିଦ ପଠାନ୍ତୁ | ନଚେତ୍ ରସିଦ ଲୁଚାନ୍ତୁ |</string>
 </resources>

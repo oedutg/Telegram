@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Modo pantasma</string>
-    <string name="UltraTelGhostModeSubtitle">Privacidade e envío silencioso</string>
-    <string name="UltraTelGhostPrivacyInfo">Usa a configuración de privacidade oficial de Telegram. A lectura de mensaxes e historias, a escritura e o estado en liña seguen o comportamento normal de Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Ler recibos, contos e actividade</string>
+    <string name="UltraTelGhostPrivacyInfo">As opcións experimentais só aplícanse a esta conta. Os chats secretos e os medios que desaparecen manteñen o seu comportamento normal. Telegram aínda pode revelar actividade e outros dispositivos conectados non se vexan afectados. Estas opcións poden entrar en conflito cos termos da API de Telegram.</string>
     <string name="UltraTelQuietSend">Envía sempre en silencio</string>
     <string name="UltraTelQuietSendInfo">Envía mensaxes e reenvíos compatibles sen son para os destinatarios desta conta. Desactiva para restaurar a configuración normal do chat.</string>
+    <string name="UltraTelGhostHideRead">Non marque mensaxes como lidas</string>
+    <string name="UltraTelGhostHideStory">Ocultar as vistas da historia</string>
+    <string name="UltraTelGhostHideOnline">Ocultar o estado en liña</string>
+    <string name="UltraTelGhostHideTyping">Oculta o progreso da escritura e da carga</string>
+    <string name="UltraTelGhostAutoOffline">Desconectar automaticamente</string>
+    <string name="UltraTelGhostReadInteract">Marcar como lido na interacción</string>
+    <string name="UltraTelGhostReadInteractInfo">Cando envías unha mensaxe ou reaccionas, envía as confirmacións de lectura aprazadas para esa conversación. En caso contrario, mantén ocultos os recibos.</string>
 </resources>

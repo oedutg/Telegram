@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Szellem mód</string>
-    <string name="UltraTelGhostModeSubtitle">Adatvédelem és csendes küldés</string>
-    <string name="UltraTelGhostPrivacyInfo">Használja a Telegram hivatalos adatvédelmi beállításait. Az üzenetek és történetek olvasása, a gépelés és az online állapot a Telegram szokásos viselkedését követi.</string>
+    <string name="UltraTelGhostModeSubtitle">Olvassa el a nyugtákat, történeteket és tevékenységeket</string>
+    <string name="UltraTelGhostPrivacyInfo">A kísérleti lehetőségek csak erre a fiókra vonatkoznak. A titkos csevegés és az eltűnő média megtartja normális viselkedését. A Telegram továbbra is felfedheti a tevékenységet, és a többi csatlakoztatott eszköz nincs hatással. Ezek a beállítások ütközhetnek a Telegram API feltételeivel.</string>
     <string name="UltraTelQuietSend">Mindig csendben küldje el</string>
     <string name="UltraTelQuietSendInfo">Támogatott üzenetek küldése és hang nélküli továbbítása a fiók címzettjeinek. Kapcsolja ki a normál csevegési beállítások visszaállításához.</string>
+    <string name="UltraTelGhostHideRead">Ne jelölje meg az üzeneteket olvasottként</string>
+    <string name="UltraTelGhostHideStory">Történetnézetek elrejtése</string>
+    <string name="UltraTelGhostHideOnline">Online állapot elrejtése</string>
+    <string name="UltraTelGhostHideTyping">A gépelés elrejtése és a feltöltés folyamata</string>
+    <string name="UltraTelGhostAutoOffline">Automatikus offline mód</string>
+    <string name="UltraTelGhostReadInteract">Megjelölés olvasottként az interakció során</string>
+    <string name="UltraTelGhostReadInteractInfo">Amikor üzenetet küld vagy reagál, küldje el az adott beszélgetésre vonatkozó halasztott olvasási nyugtákat. Ellenkező esetben rejtse el a nyugtákat.</string>
 </resources>

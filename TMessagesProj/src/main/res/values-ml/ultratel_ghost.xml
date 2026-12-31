@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">ഗോസ്റ്റ് മോഡ്</string>
-    <string name="UltraTelGhostModeSubtitle">സ്വകാര്യതയും നിശബ്ദ അയയ്‌ക്കലും</string>
-    <string name="UltraTelGhostPrivacyInfo">ഔദ്യോഗിക ടെലിഗ്രാം സ്വകാര്യതാ ക്രമീകരണങ്ങൾ ഉപയോഗിക്കുക. സന്ദേശങ്ങളും സ്റ്റോറികളും വായിക്കുന്നതും ടൈപ്പിംഗും ഓൺലൈൻ സ്റ്റാറ്റസും സാധാരണ ടെലിഗ്രാം സ്വഭാവം പിന്തുടരുന്നു.</string>
+    <string name="UltraTelGhostModeSubtitle">രസീതുകളും സ്റ്റോറികളും പ്രവർത്തനങ്ങളും വായിക്കുക</string>
+    <string name="UltraTelGhostPrivacyInfo">പരീക്ഷണാത്മക ഓപ്ഷനുകൾ ഈ അക്കൗണ്ടിന് മാത്രം ബാധകമാണ്. രഹസ്യ ചാറ്റുകളും അപ്രത്യക്ഷമാകുന്ന മാധ്യമങ്ങളും അവരുടെ സാധാരണ സ്വഭാവം നിലനിർത്തുന്നു. ടെലിഗ്രാം തുടർന്നും പ്രവർത്തനം വെളിപ്പെടുത്തിയേക്കാം, മറ്റ് കണക്റ്റുചെയ്‌ത ഉപകരണങ്ങളെ ബാധിക്കില്ല. ഈ ഓപ്‌ഷനുകൾ ടെലിഗ്രാം API നിബന്ധനകളുമായി വൈരുദ്ധ്യമുണ്ടാകാം.</string>
     <string name="UltraTelQuietSend">എപ്പോഴും നിശബ്ദമായി അയയ്ക്കുക</string>
     <string name="UltraTelQuietSendInfo">ഈ അക്കൗണ്ടിലെ സ്വീകർത്താക്കൾക്ക് ശബ്ദമില്ലാതെ പിന്തുണയ്‌ക്കുന്ന സന്ദേശങ്ങളും ഫോർവേഡുകളും അയയ്‌ക്കുക. പതിവ് ചാറ്റ് ക്രമീകരണങ്ങൾ പുനഃസ്ഥാപിക്കാൻ ഓഫാക്കുക.</string>
+    <string name="UltraTelGhostHideRead">സന്ദേശങ്ങൾ വായിച്ചതായി അടയാളപ്പെടുത്തരുത്</string>
+    <string name="UltraTelGhostHideStory">സ്റ്റോറി കാഴ്‌ചകൾ മറയ്‌ക്കുക</string>
+    <string name="UltraTelGhostHideOnline">ഓൺലൈൻ സ്റ്റാറ്റസ് മറയ്ക്കുക</string>
+    <string name="UltraTelGhostHideTyping">ടൈപ്പിംഗും അപ്‌ലോഡ് പുരോഗതിയും മറയ്ക്കുക</string>
+    <string name="UltraTelGhostAutoOffline">സ്വയമേവ ഓഫ്‌ലൈനിലേക്ക് പോകുക</string>
+    <string name="UltraTelGhostReadInteract">ആശയവിനിമയത്തിൽ വായിച്ചതായി അടയാളപ്പെടുത്തുക</string>
+    <string name="UltraTelGhostReadInteractInfo">നിങ്ങൾ ഒരു സന്ദേശം അയയ്‌ക്കുമ്പോഴോ പ്രതികരിക്കുമ്പോഴോ, ആ സംഭാഷണത്തിനായി മാറ്റിവെച്ച റീഡ് രസീതുകൾ അയയ്‌ക്കുക. അല്ലാത്തപക്ഷം രസീതുകൾ മറച്ചുവെക്കുക.</string>
 </resources>

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Ghost Mode</string>
-    <string name="UltraTelGhostModeSubtitle">Pagkapribado at tahimik na pagpapadala</string>
-    <string name="UltraTelGhostPrivacyInfo">Gamitin ang opisyal na mga setting ng privacy ng Telegram. Ang pagbabasa ng mga mensahe at kwento, pag-type at online na katayuan ay sumusunod sa normal na pag-uugali ng Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Magbasa ng mga resibo, kwento at aktibidad</string>
+    <string name="UltraTelGhostPrivacyInfo">Nalalapat lang ang mga opsyong pang-eksperimento sa account na ito. Pinapanatili ng mga lihim na chat at nawawalang media ang kanilang normal na pag-uugali. Maaaring ihayag pa rin ng Telegram ang aktibidad at hindi maaapektuhan ang iba pang konektadong device. Maaaring sumalungat ang mga opsyong ito sa mga tuntunin ng Telegram API.</string>
     <string name="UltraTelQuietSend">Laging magpadala ng tahimik</string>
     <string name="UltraTelQuietSendInfo">Magpadala ng mga suportadong mensahe at pasulong nang walang tunog para sa mga tatanggap sa account na ito. I-off para ibalik ang mga regular na setting ng chat.</string>
+    <string name="UltraTelGhostHideRead">Huwag markahan ang mga mensahe bilang nabasa na</string>
+    <string name="UltraTelGhostHideStory">Itago ang mga view ng kwento</string>
+    <string name="UltraTelGhostHideOnline">Itago ang online na status</string>
+    <string name="UltraTelGhostHideTyping">Itago ang pag-type at pag-usad ng pag-upload</string>
+    <string name="UltraTelGhostAutoOffline">Awtomatikong mag-offline</string>
+    <string name="UltraTelGhostReadInteract">Markahan bilang nabasa sa pakikipag-ugnayan</string>
+    <string name="UltraTelGhostReadInteractInfo">Kapag nagpadala ka ng mensahe o nag-react, ipadala ang mga ipinagpaliban na read receipts para sa pag-uusap na iyon. Kung hindi, panatilihing nakatago ang mga resibo.</string>
 </resources>

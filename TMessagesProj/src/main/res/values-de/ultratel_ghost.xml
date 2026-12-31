@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Ghost-Modus</string>
-    <string name="UltraTelGhostModeSubtitle">Privatsphäre und stilles Senden</string>
-    <string name="UltraTelGhostPrivacyInfo">Verwenden Sie die offiziellen Datenschutzeinstellungen von Telegram. Das Lesen von Nachrichten und Geschichten, das Tippen und der Online-Status folgen dem normalen Telegram-Verhalten.</string>
+    <string name="UltraTelGhostModeSubtitle">Lesen Sie Quittungen, Geschichten und Aktivitäten</string>
+    <string name="UltraTelGhostPrivacyInfo">Experimentelle Optionen gelten nur für dieses Konto. Geheime Chats und verschwindende Medien behalten ihr normales Verhalten bei. Telegram zeigt möglicherweise weiterhin Aktivitäten an und andere verbundene Geräte sind davon nicht betroffen. Diese Optionen können im Widerspruch zu den Telegram-API-Bedingungen stehen.</string>
     <string name="UltraTelQuietSend">Senden Sie immer still</string>
     <string name="UltraTelQuietSendInfo">Senden Sie unterstützte Nachrichten und Weiterleitungen ohne Ton für Empfänger in diesem Konto. Deaktivieren Sie diese Option, um die normalen Chat-Einstellungen wiederherzustellen.</string>
+    <string name="UltraTelGhostHideRead">Markieren Sie Nachrichten nicht als gelesen</string>
+    <string name="UltraTelGhostHideStory">Story-Ansichten ausblenden</string>
+    <string name="UltraTelGhostHideOnline">Online-Status ausblenden</string>
+    <string name="UltraTelGhostHideTyping">Tipp- und Upload-Fortschritt ausblenden</string>
+    <string name="UltraTelGhostAutoOffline">Automatisch offline gehen</string>
+    <string name="UltraTelGhostReadInteract">Bei Interaktion als gelesen markieren</string>
+    <string name="UltraTelGhostReadInteractInfo">Wenn Sie eine Nachricht senden oder reagieren, senden Sie die verzögerten Lesebestätigungen für diese Konversation. Andernfalls bewahren Sie die Quittungen verborgen auf.</string>
 </resources>

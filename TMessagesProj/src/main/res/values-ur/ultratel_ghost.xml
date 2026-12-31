@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">گھوسٹ موڈ</string>
-    <string name="UltraTelGhostModeSubtitle">رازداری اور خاموش بھیجنا</string>
-    <string name="UltraTelGhostPrivacyInfo">سرکاری ٹیلیگرام کی رازداری کی ترتیبات استعمال کریں۔ پیغامات اور کہانیاں پڑھنا، ٹائپنگ اور آن لائن سٹیٹس ٹیلی گرام کے معمول کے رویے کی پیروی کرتے ہیں۔</string>
+    <string name="UltraTelGhostModeSubtitle">رسیدیں، کہانیاں اور سرگرمی پڑھیں</string>
+    <string name="UltraTelGhostPrivacyInfo">تجرباتی اختیارات صرف اس اکاؤنٹ پر لاگو ہوتے ہیں۔ خفیہ چیٹس اور غائب ہونے والا میڈیا اپنا معمول کا رویہ برقرار رکھتا ہے۔ ٹیلیگرام اب بھی سرگرمی کو ظاہر کر سکتا ہے اور دیگر منسلک آلات غیر متاثر ہیں۔ یہ اختیارات ٹیلیگرام API کی شرائط سے متصادم ہو سکتے ہیں۔</string>
     <string name="UltraTelQuietSend">ہمیشہ خاموشی سے بھیجیں۔</string>
     <string name="UltraTelQuietSendInfo">اس اکاؤنٹ پر وصول کنندگان کے لیے آواز کے بغیر معاون پیغامات اور فارورڈز بھیجیں۔ چیٹ کی باقاعدہ ترتیبات کو بحال کرنے کے لیے آف کریں۔</string>
+    <string name="UltraTelGhostHideRead">پیغامات کو پڑھا ہوا نشان زد نہ کریں۔</string>
+    <string name="UltraTelGhostHideStory">کہانی کے نظارے چھپائیں۔</string>
+    <string name="UltraTelGhostHideOnline">آن لائن اسٹیٹس چھپائیں۔</string>
+    <string name="UltraTelGhostHideTyping">ٹائپنگ چھپائیں اور پیشرفت اپ لوڈ کریں۔</string>
+    <string name="UltraTelGhostAutoOffline">خودکار طور پر آف لائن ہوجائیں</string>
+    <string name="UltraTelGhostReadInteract">تعامل پر پڑھا ہوا نشان زد کریں۔</string>
+    <string name="UltraTelGhostReadInteractInfo">جب آپ کوئی پیغام بھیجتے ہیں یا ردعمل ظاہر کرتے ہیں، تو اس گفتگو کے لیے موخر شدہ پڑھنے کی رسیدیں بھیجیں۔ ورنہ رسیدیں پوشیدہ رکھیں۔</string>
 </resources>

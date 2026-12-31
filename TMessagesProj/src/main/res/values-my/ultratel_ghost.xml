@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">သရဲမုဒ်</string>
-    <string name="UltraTelGhostModeSubtitle">ကိုယ်ရေးကိုယ်တာနှင့် အသံတိတ်ပေးပို့ခြင်း။</string>
-    <string name="UltraTelGhostPrivacyInfo">တရားဝင် Telegram သီးသန့်ဆက်တင်များကို အသုံးပြုပါ။ မက်ဆေ့ချ်များနှင့် ဇာတ်လမ်းများကို ဖတ်ခြင်း၊ စာရိုက်ခြင်းနှင့် အွန်လိုင်းအခြေအနေသည် ပုံမှန် Telegram အပြုအမူကို လိုက်နာသည်။</string>
+    <string name="UltraTelGhostModeSubtitle">ပြေစာများ၊ ဇာတ်လမ်းများနှင့် လှုပ်ရှားမှုများကို ဖတ်ပါ။</string>
+    <string name="UltraTelGhostPrivacyInfo">စမ်းသပ်ရွေးချယ်မှုများသည် ဤအကောင့်အတွက်သာ သက်ရောက်မှုရှိသည်။ လျှို့ဝှက်ချက်တင်များနှင့် ပျောက်ကွယ်နေသော မီဒီယာများသည် ၎င်းတို့၏ ပုံမှန်အမူအကျင့်ကို ထိန်းသိမ်းထားသည်။ Telegram သည် လုပ်ဆောင်ချက်ကို ဖော်ပြနိုင်ဆဲဖြစ်ပြီး အခြားချိတ်ဆက်ထားသော စက်များကို ထိခိုက်ခြင်းမရှိပါ။ ဤရွေးချယ်မှုများသည် Telegram API စည်းမျဉ်းများနှင့် ကွဲလွဲနိုင်သည်။</string>
     <string name="UltraTelQuietSend">အမြဲတမ်း တိတ်တိတ်လေး ပို့ပေးပါ။</string>
     <string name="UltraTelQuietSendInfo">ဤအကောင့်ရှိ လက်ခံသူများအတွက် အသံမပါဘဲ ပံ့ပိုးထားသော စာတိုများကို ပေးပို့ပါ။ ပုံမှန်ချတ်ဆက်တင်များကို ပြန်လည်ရယူရန် ပိတ်ပါ။</string>
+    <string name="UltraTelGhostHideRead">မက်ဆေ့ဂျ်များကို ဖတ်ပြီးဟု အမှတ်အသားမပြုပါနှင့်</string>
+    <string name="UltraTelGhostHideStory">ဇာတ်လမ်းအမြင်များကို ဖျောက်ပါ။</string>
+    <string name="UltraTelGhostHideOnline">အွန်လိုင်း အခြေအနေကို ဖျောက်ပါ။</string>
+    <string name="UltraTelGhostHideTyping">စာရိုက်ခြင်းနှင့် အပ်လုဒ်တိုးတက်မှုကို ဖျောက်ပါ။</string>
+    <string name="UltraTelGhostAutoOffline">အလိုအလျောက် အော့ဖ်လိုင်းသွားပါ။</string>
+    <string name="UltraTelGhostReadInteract">အပြန်အလှန်တုံ့ပြန်မှုအပေါ် ဖတ်ရန်အဖြစ် အမှတ်အသားပြုပါ။</string>
+    <string name="UltraTelGhostReadInteractInfo">မက်ဆေ့ချ်ပို့သည့်အခါ သို့မဟုတ် တုံ့ပြန်သည့်အခါ၊ ထိုစကားဝိုင်းအတွက် ရွှေ့ဆိုင်းထားသော ပြေစာများကို ပေးပို့ပါ။ မဟုတ်ပါက ဖြတ်ပိုင်းများကို ဝှက်ထားပါ။</string>
 </resources>

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Kabus rejimi</string>
-    <string name="UltraTelGhostModeSubtitle">Məxfilik və səssiz göndərmə</string>
-    <string name="UltraTelGhostPrivacyInfo">Rəsmi Telegram məxfilik parametrlərindən istifadə edin. Mesajları və hekayələri oxumaq, yazmaq və onlayn status normal Telegram davranışını izləyir.</string>
+    <string name="UltraTelGhostModeSubtitle">Qəbzləri, hekayələri və fəaliyyəti oxuyun</string>
+    <string name="UltraTelGhostPrivacyInfo">Eksperimental seçimlər yalnız bu hesaba aiddir. Gizli söhbətlər və yoxa çıxan media normal davranışlarını saxlayır. Telegram hələ də fəaliyyəti aşkar edə bilər və digər qoşulmuş cihazlar təsirlənmir. Bu seçimlər Telegram API şərtləri ilə ziddiyyət təşkil edə bilər.</string>
     <string name="UltraTelQuietSend">Həmişə səssiz göndərin</string>
     <string name="UltraTelQuietSendInfo">Bu hesabdakı alıcılar üçün dəstəklənən mesajları və yönləndiriciləri səssiz göndərin. Adi söhbət parametrlərini bərpa etmək üçün söndürün.</string>
+    <string name="UltraTelGhostHideRead">Mesajları oxunmuş kimi qeyd etməyin</string>
+    <string name="UltraTelGhostHideStory">Hekayə baxışlarını gizlədin</string>
+    <string name="UltraTelGhostHideOnline">Onlayn statusu gizlədin</string>
+    <string name="UltraTelGhostHideTyping">Yazmağı gizlədin və tərəqqi yükləyin</string>
+    <string name="UltraTelGhostAutoOffline">Avtomatik olaraq oflayn keçin</string>
+    <string name="UltraTelGhostReadInteract">Qarşılıqlı əlaqə zamanı oxunmuş kimi qeyd edin</string>
+    <string name="UltraTelGhostReadInteractInfo">Mesaj göndərdikdə və ya reaksiya verdikdə, həmin söhbət üçün təxirə salınmış oxunuş qəbzlərini göndərin. Əks halda qəbzləri gizli saxlayın.</string>
 </resources>

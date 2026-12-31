@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">โหมดผี</string>
-    <string name="UltraTelGhostModeSubtitle">ความเป็นส่วนตัวและการส่งแบบเงียบ</string>
-    <string name="UltraTelGhostPrivacyInfo">ใช้การตั้งค่าความเป็นส่วนตัวของ Telegram อย่างเป็นทางการ การอ่านข้อความและเรื่องราว การพิมพ์ และสถานะออนไลน์เป็นไปตามพฤติกรรมของ Telegram ปกติ</string>
+    <string name="UltraTelGhostModeSubtitle">อ่านใบเสร็จรับเงินเรื่องราวและกิจกรรม</string>
+    <string name="UltraTelGhostPrivacyInfo">ตัวเลือกการทดลองใช้กับบัญชีนี้เท่านั้น การแชทลับและสื่อที่หายไปจะรักษาพฤติกรรมตามปกติ โทรเลขอาจยังคงเปิดเผยกิจกรรมและอุปกรณ์ที่เชื่อมต่ออื่นๆ จะไม่ได้รับผลกระทบ ตัวเลือกเหล่านี้อาจขัดแย้งกับข้อกำหนดของ Telegram API</string>
     <string name="UltraTelQuietSend">ส่งอย่างเงียบๆเสมอ</string>
     <string name="UltraTelQuietSendInfo">ส่งข้อความที่รองรับและส่งต่อโดยไม่มีเสียงสำหรับผู้รับในบัญชีนี้ ปิดเพื่อคืนค่าการตั้งค่าการแชทปกติ</string>
+    <string name="UltraTelGhostHideRead">อย่าทำเครื่องหมายข้อความว่าอ่านแล้ว</string>
+    <string name="UltraTelGhostHideStory">ซ่อนมุมมองเรื่องราว</string>
+    <string name="UltraTelGhostHideOnline">ซ่อนสถานะออนไลน์</string>
+    <string name="UltraTelGhostHideTyping">ซ่อนความคืบหน้าในการพิมพ์และอัปโหลด</string>
+    <string name="UltraTelGhostAutoOffline">ออฟไลน์โดยอัตโนมัติ</string>
+    <string name="UltraTelGhostReadInteract">ทำเครื่องหมายว่าอ่านแล้วในการโต้ตอบ</string>
+    <string name="UltraTelGhostReadInteractInfo">เมื่อคุณส่งข้อความหรือโต้ตอบ ให้ส่งใบตอบรับการอ่านที่เลื่อนออกไปสำหรับการสนทนานั้น มิฉะนั้นให้ซ่อนใบเสร็จรับเงินไว้</string>
 </resources>

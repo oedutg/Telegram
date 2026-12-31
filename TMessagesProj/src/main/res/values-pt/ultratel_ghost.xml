@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Modo Fantasma</string>
-    <string name="UltraTelGhostModeSubtitle">Privacidade e envio silencioso</string>
-    <string name="UltraTelGhostPrivacyInfo">Utilize as definições oficiais de privacidade do Telegram. As confirmações de leitura de mensagens e Stories, a escrita e o estado online funcionam normalmente.</string>
-    <string name="UltraTelQuietSend">Enviar sempre sem som</string>
-    <string name="UltraTelQuietSendInfo">Envia mensagens compatíveis e reencaminhamentos sem som para os destinatários desta conta. Desative para regressar às definições normais de cada conversa.</string>
+    <string name="UltraTelGhostModeSubtitle">Leitura, Stories e atividade</string>
+    <string name="UltraTelGhostPrivacyInfo">Opções experimentais para esta conta. Chats secretos e mídias temporárias mantêm o funcionamento normal. O Telegram ainda pode revelar atividade e outros dispositivos conectados não são afetados. Estas opções podem contrariar os termos da API.</string>
+    <string name="UltraTelQuietSend">Sempre enviar sem som</string>
+    <string name="UltraTelQuietSendInfo">Envia mensagens compatíveis e encaminhamentos sem som para os destinatários desta conta. Desative para voltar às configurações normais de cada chat.</string>
+    <string name="UltraTelGhostHideRead">Não marcar mensagens como lidas</string>
+    <string name="UltraTelGhostHideStory">Ocultar visualização de Stories</string>
+    <string name="UltraTelGhostHideOnline">Ocultar online</string>
+    <string name="UltraTelGhostHideTyping">Ocultar escrita e envio</string>
+    <string name="UltraTelGhostAutoOffline">Ficar offline automaticamente</string>
+    <string name="UltraTelGhostReadInteract">Ler ao interagir</string>
+    <string name="UltraTelGhostReadInteractInfo">Ao enviar uma mensagem ou reagir, enviar as confirmações de leitura pendentes daquela conversa. Caso contrário, manter as confirmações ocultas.</string>
 </resources>

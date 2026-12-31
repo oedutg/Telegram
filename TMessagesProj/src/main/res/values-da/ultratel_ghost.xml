@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Spøgelsestilstand</string>
-    <string name="UltraTelGhostModeSubtitle">Privatliv og lydløs afsendelse</string>
-    <string name="UltraTelGhostPrivacyInfo">Brug de officielle Telegram-privatlivsindstillinger. Læsning af beskeder og historier, skrivning og onlinestatus følger normal Telegram-adfærd.</string>
+    <string name="UltraTelGhostModeSubtitle">Læs kvitteringer, historier og aktivitet</string>
+    <string name="UltraTelGhostPrivacyInfo">Eksperimentelle muligheder gælder kun for denne konto. Hemmelige chats og forsvindende medier bevarer deres normale adfærd. Telegram kan stadig afsløre aktivitet, og andre tilsluttede enheder er upåvirkede. Disse muligheder kan være i konflikt med Telegram API-vilkårene.</string>
     <string name="UltraTelQuietSend">Send altid lydløst</string>
     <string name="UltraTelQuietSendInfo">Send understøttede beskeder og videresend uden lyd til modtagere på denne konto. Sluk for at gendanne almindelige chatindstillinger.</string>
+    <string name="UltraTelGhostHideRead">Markér ikke beskeder som læst</string>
+    <string name="UltraTelGhostHideStory">Skjul historievisninger</string>
+    <string name="UltraTelGhostHideOnline">Skjul online status</string>
+    <string name="UltraTelGhostHideTyping">Skjul indtastning og upload fremskridt</string>
+    <string name="UltraTelGhostAutoOffline">Gå automatisk offline</string>
+    <string name="UltraTelGhostReadInteract">Markér som læst ved interaktion</string>
+    <string name="UltraTelGhostReadInteractInfo">Når du sender en besked eller reagerer, skal du sende de udskudte læsekvitteringer for den samtale. Ellers skal du holde kvitteringer skjult.</string>
 </resources>

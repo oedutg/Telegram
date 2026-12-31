@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Mode fantasma</string>
-    <string name="UltraTelGhostModeSubtitle">Privadesa i enviament silenciós</string>
-    <string name="UltraTelGhostPrivacyInfo">Utilitzeu la configuració de privadesa oficial de Telegram. La lectura de missatges i històries, l\'escriptura i l\'estat en línia segueixen el comportament normal de Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Llegir rebuts, contes i activitat</string>
+    <string name="UltraTelGhostPrivacyInfo">Les opcions experimentals només s\'apliquen a aquest compte. Els xats secrets i els mitjans de comunicació que desapareixen mantenen el seu comportament normal. Telegram encara pot revelar l\'activitat i altres dispositius connectats no es veuran afectats. Aquestes opcions poden entrar en conflicte amb els termes de l\'API de Telegram.</string>
     <string name="UltraTelQuietSend">Envieu sempre en silenci</string>
     <string name="UltraTelQuietSendInfo">Envia missatges compatibles i reenvia sense so als destinataris d\'aquest compte. Desactiva per restaurar la configuració habitual del xat.</string>
+    <string name="UltraTelGhostHideRead">No marqueu els missatges com a llegits</string>
+    <string name="UltraTelGhostHideStory">Amaga les visualitzacions de la història</string>
+    <string name="UltraTelGhostHideOnline">Amaga l\'estat en línia</string>
+    <string name="UltraTelGhostHideTyping">Amaga l\'escriptura i el progrés de càrrega</string>
+    <string name="UltraTelGhostAutoOffline">Anar fora de línia automàticament</string>
+    <string name="UltraTelGhostReadInteract">Marqueu com a llegit a la interacció</string>
+    <string name="UltraTelGhostReadInteractInfo">Quan envieu un missatge o reaccioneu, envieu els comprovants de lectura ajornat d\'aquesta conversa. En cas contrari, manteniu els rebuts ocults.</string>
 </resources>

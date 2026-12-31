@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">भूत विधा</string>
-    <string name="UltraTelGhostModeSubtitle">गोपनीयता और मौन भेजना</string>
-    <string name="UltraTelGhostPrivacyInfo">आधिकारिक टेलीग्राम गोपनीयता सेटिंग्स का उपयोग करें। संदेश और कहानियां पढ़ना, टाइपिंग और ऑनलाइन स्टेटस सामान्य टेलीग्राम व्यवहार का पालन करते हैं।</string>
+    <string name="UltraTelGhostModeSubtitle">रसीदें, कहानियाँ और गतिविधि पढ़ें</string>
+    <string name="UltraTelGhostPrivacyInfo">प्रायोगिक विकल्प केवल इस खाते पर लागू होते हैं। गुप्त चैट और गायब मीडिया अपना सामान्य व्यवहार बनाए रखते हैं। टेलीग्राम अभी भी गतिविधि प्रकट कर सकता है और अन्य कनेक्टेड डिवाइस अप्रभावित हैं। ये विकल्प टेलीग्राम एपीआई शर्तों के साथ विरोधाभासी हो सकते हैं।</string>
     <string name="UltraTelQuietSend">हमेशा चुपचाप भेजें</string>
     <string name="UltraTelQuietSendInfo">इस खाते पर प्राप्तकर्ताओं के लिए ध्वनि के बिना समर्थित संदेश और अग्रेषित भेजें। नियमित चैट सेटिंग पुनर्स्थापित करने के लिए बंद करें।</string>
+    <string name="UltraTelGhostHideRead">संदेशों को पठित के रूप में चिह्नित न करें</string>
+    <string name="UltraTelGhostHideStory">कहानी दृश्य छिपाएँ</string>
+    <string name="UltraTelGhostHideOnline">ऑनलाइन स्थिति छिपाएँ</string>
+    <string name="UltraTelGhostHideTyping">टाइपिंग छिपाएँ और प्रगति अपलोड करें</string>
+    <string name="UltraTelGhostAutoOffline">स्वचालित रूप से ऑफ़लाइन हो जाएं</string>
+    <string name="UltraTelGhostReadInteract">इंटरैक्शन पर पढ़ा गया के रूप में चिह्नित करें</string>
+    <string name="UltraTelGhostReadInteractInfo">जब आप कोई संदेश भेजते हैं या प्रतिक्रिया देते हैं, तो उस वार्तालाप के लिए स्थगित पठन रसीदें भेजें। अन्यथा रसीदें छिपाकर रखें।</string>
 </resources>

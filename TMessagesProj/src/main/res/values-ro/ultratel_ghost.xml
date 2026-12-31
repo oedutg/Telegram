@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Modul fantomă</string>
-    <string name="UltraTelGhostModeSubtitle">Confidențialitate și trimitere silențioasă</string>
-    <string name="UltraTelGhostPrivacyInfo">Utilizați setările oficiale de confidențialitate Telegram. Citirea mesajelor și poveștilor, tastarea și starea online urmează comportamentul normal Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Citiți chitanțe, povești și activitate</string>
+    <string name="UltraTelGhostPrivacyInfo">Opțiunile experimentale se aplică numai acestui cont. Chaturile secrete și mass-media care dispar își păstrează comportamentul normal. Telegram poate dezvălui în continuare activitatea și alte dispozitive conectate nu sunt afectate. Aceste opțiuni pot intra în conflict cu termenii Telegram API.</string>
     <string name="UltraTelQuietSend">Trimite întotdeauna în tăcere</string>
     <string name="UltraTelQuietSendInfo">Trimiteți mesaje acceptate și redirecționați fără sunet pentru destinatarii din acest cont. Dezactivați pentru a restabili setările obișnuite de chat.</string>
+    <string name="UltraTelGhostHideRead">Nu marcați mesajele ca citite</string>
+    <string name="UltraTelGhostHideStory">Ascunde vizualizările poveștii</string>
+    <string name="UltraTelGhostHideOnline">Ascunde starea online</string>
+    <string name="UltraTelGhostHideTyping">Ascundeți progresul de tastare și încărcare</string>
+    <string name="UltraTelGhostAutoOffline">Deconectați automat</string>
+    <string name="UltraTelGhostReadInteract">Marcați ca citit la interacțiune</string>
+    <string name="UltraTelGhostReadInteractInfo">Când trimiteți un mesaj sau reacționați, trimiteți confirmarea de citire amânată pentru acea conversație. În caz contrar, păstrați chitanțele ascunse.</string>
 </resources>

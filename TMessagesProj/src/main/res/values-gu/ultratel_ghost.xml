@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">ઘોસ્ટ મોડ</string>
-    <string name="UltraTelGhostModeSubtitle">ગોપનીયતા અને મૌન મોકલવું</string>
-    <string name="UltraTelGhostPrivacyInfo">સત્તાવાર ટેલિગ્રામ ગોપનીયતા સેટિંગ્સનો ઉપયોગ કરો. સંદેશાઓ અને વાર્તાઓ વાંચવી, ટાઈપ કરવું અને ઓનલાઈન સ્ટેટસ સામાન્ય ટેલિગ્રામ વર્તનને અનુસરે છે.</string>
+    <string name="UltraTelGhostModeSubtitle">રસીદો, વાર્તાઓ અને પ્રવૃત્તિ વાંચો</string>
+    <string name="UltraTelGhostPrivacyInfo">પ્રાયોગિક વિકલ્પો ફક્ત આ એકાઉન્ટ પર લાગુ થાય છે. ગુપ્ત ચેટ્સ અને અદ્રશ્ય મીડિયા તેમના સામાન્ય વર્તન રાખે છે. ટેલિગ્રામ હજી પણ પ્રવૃત્તિ જાહેર કરી શકે છે અને અન્ય કનેક્ટેડ ઉપકરણો અપ્રભાવિત છે. આ વિકલ્પો ટેલિગ્રામ API શરતો સાથે વિરોધાભાસી હોઈ શકે છે.</string>
     <string name="UltraTelQuietSend">હંમેશા શાંતિથી મોકલો</string>
     <string name="UltraTelQuietSendInfo">આ એકાઉન્ટ પર પ્રાપ્તકર્તાઓને અવાજ વિના સપોર્ટેડ મેસેજ અને ફોરવર્ડ મોકલો. નિયમિત ચેટ સેટિંગ્સ પુનઃસ્થાપિત કરવા માટે બંધ કરો.</string>
+    <string name="UltraTelGhostHideRead">સંદેશાને વાંચેલા તરીકે ચિહ્નિત કરશો નહીં</string>
+    <string name="UltraTelGhostHideStory">વાર્તા દૃશ્યો છુપાવો</string>
+    <string name="UltraTelGhostHideOnline">ઑનલાઇન સ્થિતિ છુપાવો</string>
+    <string name="UltraTelGhostHideTyping">ટાઇપિંગ છુપાવો અને પ્રગતિ અપલોડ કરો</string>
+    <string name="UltraTelGhostAutoOffline">આપમેળે ઑફલાઇન જાઓ</string>
+    <string name="UltraTelGhostReadInteract">ક્રિયાપ્રતિક્રિયા પર વાંચ્યું તરીકે ચિહ્નિત કરો</string>
+    <string name="UltraTelGhostReadInteractInfo">જ્યારે તમે કોઈ સંદેશ મોકલો અથવા પ્રતિક્રિયા આપો, ત્યારે તે વાતચીત માટે વિલંબિત વાંચેલી રસીદો મોકલો. અન્યથા રસીદો છુપાવી રાખો.</string>
 </resources>

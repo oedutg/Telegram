@@ -39,6 +39,7 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.Timer;
 import org.telegram.messenger.UserConfig;
+import org.telegram.messenger.UltraTelGhostConfig;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.VideoEditedInfo;
@@ -1330,6 +1331,8 @@ public class StoriesController {
             return false;
         }
         final long dialogId = DialogObject.getPeerDialogId(userStories.peer);
+        if (dialogId != UserConfig.getInstance(currentAccount).getClientUserId()
+                && UltraTelGhostConfig.enabled(currentAccount, UltraTelGhostConfig.HIDE_STORY)) return false;
         if (storyItem.justUploaded) {
             storyItem.justUploaded = false;
         }
@@ -3762,6 +3765,8 @@ public class StoriesController {
         }
 
         protected boolean markAsRead(int storyId) {
+            if (dialogId != UserConfig.getInstance(currentAccount).getClientUserId()
+                    && UltraTelGhostConfig.enabled(currentAccount, UltraTelGhostConfig.HIDE_STORY)) return false;
             if (seenStories.contains(storyId)) return false;
             seenStories.add(storyId);
             saveCache();

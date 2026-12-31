@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">მოჩვენების რეჟიმი</string>
-    <string name="UltraTelGhostModeSubtitle">კონფიდენციალურობა და ჩუმად გაგზავნა</string>
-    <string name="UltraTelGhostPrivacyInfo">გამოიყენეთ Telegram-ის კონფიდენციალურობის ოფიციალური პარამეტრები. შეტყობინებების და ისტორიების კითხვა, აკრეფა და ონლაინ სტატუსი მიჰყვება Telegram-ის ნორმალურ ქცევას.</string>
+    <string name="UltraTelGhostModeSubtitle">წაიკითხეთ ქვითრები, მოთხრობები და აქტივობები</string>
+    <string name="UltraTelGhostPrivacyInfo">ექსპერიმენტული ვარიანტები ვრცელდება მხოლოდ ამ ანგარიშზე. საიდუმლო ჩეთები და გაქრობა მედია ინარჩუნებს ნორმალურ ქცევას. Telegram-მა შესაძლოა კვლავ გამოავლინოს აქტივობა და სხვა დაკავშირებული მოწყობილობები არ იმოქმედებს. ეს პარამეტრები შეიძლება ეწინააღმდეგებოდეს Telegram API პირობებს.</string>
     <string name="UltraTelQuietSend">ყოველთვის ჩუმად გაგზავნეთ</string>
     <string name="UltraTelQuietSendInfo">მხარდაჭერილი შეტყობინებების გაგზავნა და გადამისამართება ხმის გარეშე ამ ანგარიშზე მიმღებებისთვის. გამორთეთ ჩვეულებრივი ჩეთის პარამეტრების აღსადგენად.</string>
+    <string name="UltraTelGhostHideRead">არ მონიშნოთ შეტყობინებები წაკითხულად</string>
+    <string name="UltraTelGhostHideStory">სიუჟეტის ხედების დამალვა</string>
+    <string name="UltraTelGhostHideOnline">ონლაინ სტატუსის დამალვა</string>
+    <string name="UltraTelGhostHideTyping">აკრეფის და ატვირთვის პროგრესის დამალვა</string>
+    <string name="UltraTelGhostAutoOffline">ავტომატური გადასვლა ხაზგარეშე</string>
+    <string name="UltraTelGhostReadInteract">მონიშნეთ როგორც წაკითხული ინტერაქციისას</string>
+    <string name="UltraTelGhostReadInteractInfo">როდესაც თქვენ გაგზავნით შეტყობინებას ან რეაგირებთ, გაგზავნეთ გადადებული წაკითხვის ქვითრები ამ საუბრისთვის. წინააღმდეგ შემთხვევაში დამალული ქვითრები.</string>
 </resources>

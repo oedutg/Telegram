@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Ghost-modus</string>
-    <string name="UltraTelGhostModeSubtitle">Privacy en stil verzenden</string>
-    <string name="UltraTelGhostPrivacyInfo">Gebruik de officiële privacy-instellingen van Telegram. Het lezen van berichten en verhalen, typen en onlinestatus volgen normaal Telegram-gedrag.</string>
+    <string name="UltraTelGhostModeSubtitle">Lees bonnen, verhalen en activiteiten</string>
+    <string name="UltraTelGhostPrivacyInfo">Experimentele opties zijn alleen van toepassing op dit account. Geheime chats en verdwijnende media behouden hun normale gedrag. Telegram kan nog steeds activiteit onthullen en andere verbonden apparaten worden niet beïnvloed. Deze opties kunnen in strijd zijn met de API-voorwaarden van Telegram.</string>
     <string name="UltraTelQuietSend">Verstuur altijd stil</string>
     <string name="UltraTelQuietSendInfo">Verzend ondersteunde berichten en doorsturen zonder geluid voor ontvangers op dit account. Schakel uit om de normale chatinstellingen te herstellen.</string>
+    <string name="UltraTelGhostHideRead">Markeer berichten niet als gelezen</string>
+    <string name="UltraTelGhostHideStory">Verhaalweergaven verbergen</string>
+    <string name="UltraTelGhostHideOnline">Onlinestatus verbergen</string>
+    <string name="UltraTelGhostHideTyping">Verberg het typen en upload de voortgang</string>
+    <string name="UltraTelGhostAutoOffline">Ga automatisch offline</string>
+    <string name="UltraTelGhostReadInteract">Markeer als gelezen bij interactie</string>
+    <string name="UltraTelGhostReadInteractInfo">Wanneer u een bericht verzendt of reageert, verzendt u de uitgestelde leesbevestigingen voor dat gesprek. Houd de bonnetjes anders verborgen.</string>
 </resources>

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Ghost ሁነታ</string>
-    <string name="UltraTelGhostModeSubtitle">ግላዊነት እና ዝምታ መላክ</string>
-    <string name="UltraTelGhostPrivacyInfo">ኦፊሴላዊውን የቴሌግራም የግላዊነት መቼቶች ተጠቀም። መልዕክቶችን እና ታሪኮችን ማንበብ፣ መተየብ እና የመስመር ላይ ሁኔታ መደበኛውን የቴሌግራም ባህሪ ይከተላሉ።</string>
+    <string name="UltraTelGhostModeSubtitle">ደረሰኞችን, ታሪኮችን እና እንቅስቃሴዎችን ያንብቡ</string>
+    <string name="UltraTelGhostPrivacyInfo">የሙከራ አማራጮች የሚተገበሩት ለዚህ መለያ ብቻ ነው። ሚስጥራዊ ውይይቶች እና የሚጠፉ ሚዲያዎች መደበኛ ባህሪያቸውን ይጠብቃሉ። ቴሌግራም አሁንም እንቅስቃሴን ሊያሳይ እና ሌሎች የተገናኙ መሣሪያዎች ምንም እንዳልተጎዱ ሊገልጽ ይችላል። እነዚህ አማራጮች ከቴሌግራም ኤፒአይ ውሎች ጋር ሊጋጩ ይችላሉ።</string>
     <string name="UltraTelQuietSend">ሁልጊዜ በጸጥታ ይላኩ</string>
     <string name="UltraTelQuietSendInfo">የሚደገፉ መልዕክቶችን እና አስተላልፍ ያለ ድምፅ ለተቀባዮች በዚህ መለያ ይላኩ። መደበኛ የውይይት ቅንብሮችን ወደነበረበት ለመመለስ ያጥፉ።</string>
+    <string name="UltraTelGhostHideRead">መልዕክቶች እንደተነበቡ ምልክት አታድርጉ</string>
+    <string name="UltraTelGhostHideStory">የታሪክ እይታዎችን ደብቅ</string>
+    <string name="UltraTelGhostHideOnline">የመስመር ላይ ሁኔታን ደብቅ</string>
+    <string name="UltraTelGhostHideTyping">መተየብ እና የሰቀላ ሂደትን ደብቅ</string>
+    <string name="UltraTelGhostAutoOffline">በራስ-ሰር ከመስመር ውጭ ይሂዱ</string>
+    <string name="UltraTelGhostReadInteract">መስተጋብር ላይ እንደተነበበ ምልክት አድርግበት</string>
+    <string name="UltraTelGhostReadInteractInfo">መልእክት ስትልኩ ወይም ምላሽ ስትሰጡ፣ ለዚያ ውይይት የዘገዩትን የተነበቡ ደረሰኞች ይላኩ። አለበለዚያ ደረሰኞች ተደብቀዋል.</string>
 </resources>

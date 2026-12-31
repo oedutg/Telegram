@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Modaliteti Ghost</string>
-    <string name="UltraTelGhostModeSubtitle">Privatësia dhe dërgimi i heshtur</string>
-    <string name="UltraTelGhostPrivacyInfo">Përdorni cilësimet zyrtare të privatësisë së Telegram. Leximi i mesazheve dhe tregimeve, shkrimi dhe statusi në linjë ndjekin sjelljen normale të Telegramit.</string>
+    <string name="UltraTelGhostModeSubtitle">Lexoni faturat, tregimet dhe aktivitetin</string>
+    <string name="UltraTelGhostPrivacyInfo">Opsionet eksperimentale zbatohen vetëm për këtë llogari. Bisedat sekrete dhe mediat në zhdukje mbajnë sjelljen e tyre normale. Telegrami mund të zbulojë ende aktivitet dhe pajisjet e tjera të lidhura nuk preken. Këto opsione mund të bien ndesh me kushtet e Telegram API.</string>
     <string name="UltraTelQuietSend">Gjithmonë dërgoni në heshtje</string>
     <string name="UltraTelQuietSendInfo">Dërgo mesazhe të mbështetura dhe përcjell pa zë për marrësit në këtë llogari. Çaktivizoje për të rivendosur cilësimet e zakonshme të bisedës.</string>
+    <string name="UltraTelGhostHideRead">Mos i shënoni mesazhet si të lexuara</string>
+    <string name="UltraTelGhostHideStory">Fshih pamjet e historisë</string>
+    <string name="UltraTelGhostHideOnline">Fshih statusin në linjë</string>
+    <string name="UltraTelGhostHideTyping">Fshih përparimin e shkrimit dhe ngarkimit</string>
+    <string name="UltraTelGhostAutoOffline">Dil automatikisht jashtë linje</string>
+    <string name="UltraTelGhostReadInteract">Shënoni si të lexuar në ndërveprim</string>
+    <string name="UltraTelGhostReadInteractInfo">Kur dërgoni një mesazh ose reagoni, dërgoni faturat e leximit të shtyrë për atë bisedë. Përndryshe, mbajini të fshehura faturat.</string>
 </resources>

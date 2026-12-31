@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">भूत मोड</string>
-    <string name="UltraTelGhostModeSubtitle">गोपनीयता र मौन पठाउने</string>
-    <string name="UltraTelGhostPrivacyInfo">आधिकारिक टेलिग्राम गोपनीयता सेटिङहरू प्रयोग गर्नुहोस्। सन्देशहरू र कथाहरू पढ्ने, टाइपिङ र अनलाइन स्थिति सामान्य टेलिग्राम व्यवहारलाई पछ्याउनुहोस्।</string>
+    <string name="UltraTelGhostModeSubtitle">रसिदहरू, कथाहरू र गतिविधि पढ्नुहोस्</string>
+    <string name="UltraTelGhostPrivacyInfo">प्रयोगात्मक विकल्पहरू यस खातामा मात्र लागू हुन्छन्। गोप्य कुराकानी र गायब मिडियाले उनीहरूको सामान्य व्यवहार राख्छ। टेलिग्रामले अझै पनि गतिविधि प्रकट गर्न सक्छ र अन्य जडान गरिएका उपकरणहरू अप्रभावित छन्। यी विकल्पहरू Telegram API सर्तहरूसँग बाझ्न सक्छन्।</string>
     <string name="UltraTelQuietSend">सधैं चुपचाप पठाउनुहोस्</string>
     <string name="UltraTelQuietSendInfo">यस खातामा प्राप्तकर्ताहरूको लागि ध्वनि बिना समर्थित सन्देशहरू र फर्वार्डहरू पठाउनुहोस्। नियमित कुराकानी सेटिङहरू पुनर्स्थापना गर्न बन्द गर्नुहोस्।</string>
+    <string name="UltraTelGhostHideRead">सन्देशहरूलाई पढिएको भनी चिन्ह नगर्नुहोस्</string>
+    <string name="UltraTelGhostHideStory">कथा दृश्यहरू लुकाउनुहोस्</string>
+    <string name="UltraTelGhostHideOnline">अनलाइन स्थिति लुकाउनुहोस्</string>
+    <string name="UltraTelGhostHideTyping">टाइपिङ लुकाउनुहोस् र प्रगति अपलोड गर्नुहोस्</string>
+    <string name="UltraTelGhostAutoOffline">स्वतः अफलाइन जानुहोस्</string>
+    <string name="UltraTelGhostReadInteract">अन्तरक्रियामा पढिएको भनी चिन्ह लगाउनुहोस्</string>
+    <string name="UltraTelGhostReadInteractInfo">जब तपाइँ सन्देश पठाउनुहुन्छ वा प्रतिक्रिया गर्नुहुन्छ, त्यो कुराकानीको लागि स्थगित पठन रसिदहरू पठाउनुहोस्। अन्यथा रसिदहरू लुकाउनुहोस्।</string>
 </resources>

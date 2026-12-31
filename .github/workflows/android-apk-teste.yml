@@ -8,6 +8,8 @@ on:
       - feat/ultratel-ghost-settings
     paths:
       - '.github/workflows/android-apk-teste.yml'
+      - 'TMessagesProj/src/main/java/**/UltraTel*.java'
+      - 'TMessagesProj/src/main/res/**/ultratel_ghost.xml'
   workflow_dispatch:
     inputs:
       compile_only:

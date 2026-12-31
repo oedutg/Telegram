@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Vaiduoklių režimas</string>
-    <string name="UltraTelGhostModeSubtitle">Privatumas ir tylus siuntimas</string>
-    <string name="UltraTelGhostPrivacyInfo">Naudokite oficialius „Telegram“ privatumo nustatymus. Pranešimų ir istorijų skaitymas, spausdinimas ir prisijungimo būsena vyksta pagal įprastą „Telegram“ elgesį.</string>
+    <string name="UltraTelGhostModeSubtitle">Skaitykite kvitus, istorijas ir veiklą</string>
+    <string name="UltraTelGhostPrivacyInfo">Eksperimentinės parinktys taikomos tik šiai paskyrai. Slapti pokalbiai ir dingstanti žiniasklaida išlaiko įprastą elgesį. Telegrama vis tiek gali atskleisti veiklą, o kiti prijungti įrenginiai nebus paveikti. These options may conflict with Telegram API terms.</string>
     <string name="UltraTelQuietSend">Visada siųskite tyliai</string>
     <string name="UltraTelQuietSendInfo">Siųskite palaikomus pranešimus ir peradresuokite be garso šios paskyros gavėjams. Išjunkite, kad atkurtumėte įprastus pokalbių nustatymus.</string>
+    <string name="UltraTelGhostHideRead">Nežymėkite pranešimų kaip skaitytų</string>
+    <string name="UltraTelGhostHideStory">Slėpti istorijos rodinius</string>
+    <string name="UltraTelGhostHideOnline">Slėpti prisijungimo būseną</string>
+    <string name="UltraTelGhostHideTyping">Slėpti įvedimą ir įkėlimo eigą</string>
+    <string name="UltraTelGhostAutoOffline">Automatiškai atsijungti</string>
+    <string name="UltraTelGhostReadInteract">Pažymėti kaip skaitytą sąveikoje</string>
+    <string name="UltraTelGhostReadInteractInfo">Kai siunčiate pranešimą arba reaguojate, išsiųskite to pokalbio atidėto skaitymo kvitus. Kitu atveju kvitus slėpkite.</string>
 </resources>

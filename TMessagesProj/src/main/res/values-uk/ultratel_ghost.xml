@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Режим привидів</string>
-    <string name="UltraTelGhostModeSubtitle">Конфіденційність і тихе надсилання</string>
-    <string name="UltraTelGhostPrivacyInfo">Використовуйте офіційні налаштування конфіденційності Telegram. Читання повідомлень і історій, введення тексту та онлайн-статус відповідають звичайній поведінці Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Прочитайте квитанції, історії та діяльність</string>
+    <string name="UltraTelGhostPrivacyInfo">Експериментальні параметри застосовуються лише до цього облікового запису. Секретні чати та зникаючі медіа зберігають свою звичайну поведінку. Telegram все ще може виявляти активність, а інші підключені пристрої не впливають. Ці параметри можуть суперечити умовам Telegram API.</string>
     <string name="UltraTelQuietSend">Завжди надсилайте мовчки</string>
     <string name="UltraTelQuietSendInfo">Надсилати підтримувані повідомлення та пересилати без звуку для одержувачів у цьому обліковому записі. Вимкніть, щоб відновити стандартні налаштування чату.</string>
+    <string name="UltraTelGhostHideRead">Не позначайте повідомлення як прочитані</string>
+    <string name="UltraTelGhostHideStory">Приховати перегляди історії</string>
+    <string name="UltraTelGhostHideOnline">Приховати онлайн-статус</string>
+    <string name="UltraTelGhostHideTyping">Приховати процес введення та завантаження</string>
+    <string name="UltraTelGhostAutoOffline">Автоматичний вихід в автономний режим</string>
+    <string name="UltraTelGhostReadInteract">Позначити як прочитане під час взаємодії</string>
+    <string name="UltraTelGhostReadInteractInfo">Коли ви надсилаєте повідомлення або реагуєте, надсилайте сповіщення про відкладене прочитання для цієї розмови. В іншому випадку тримайте квитанції прихованими.</string>
 </resources>

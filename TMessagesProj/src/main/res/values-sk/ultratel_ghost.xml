@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Režim duchov</string>
-    <string name="UltraTelGhostModeSubtitle">Súkromie a tiché odosielanie</string>
-    <string name="UltraTelGhostPrivacyInfo">Použite oficiálne nastavenia ochrany osobných údajov Telegramu. Čítanie správ a príbehov, písanie a online stav sa riadi bežným správaním telegramu.</string>
+    <string name="UltraTelGhostModeSubtitle">Prečítajte si účtenky, príbehy a aktivity</string>
+    <string name="UltraTelGhostPrivacyInfo">Experimentálne možnosti sa vzťahujú iba na tento účet. Tajné chaty a miznúce médiá si zachovávajú svoje bežné správanie. Telegram môže stále odhaliť aktivitu a ostatné pripojené zariadenia nie sú ovplyvnené. Tieto možnosti môžu byť v rozpore s podmienkami rozhrania Telegram API.</string>
     <string name="UltraTelQuietSend">Vždy posielajte potichu</string>
     <string name="UltraTelQuietSendInfo">Odosielajte podporované správy a posielajte ďalej bez zvuku príjemcom v tomto účte. Vypnutím obnovíte bežné nastavenia četu.</string>
+    <string name="UltraTelGhostHideRead">Neoznačujte správy ako prečítané</string>
+    <string name="UltraTelGhostHideStory">Skryť zobrazenia príbehu</string>
+    <string name="UltraTelGhostHideOnline">Skryť online stav</string>
+    <string name="UltraTelGhostHideTyping">Skryť priebeh písania a nahrávania</string>
+    <string name="UltraTelGhostAutoOffline">Automaticky prejsť do režimu offline</string>
+    <string name="UltraTelGhostReadInteract">Označiť ako prečítané pri interakcii</string>
+    <string name="UltraTelGhostReadInteractInfo">Keď odošlete správu alebo zareagujete, odošlite odložené potvrdenia o prečítaní danej konverzácie. V opačnom prípade uchovávajte účtenky skryté.</string>
 </resources>

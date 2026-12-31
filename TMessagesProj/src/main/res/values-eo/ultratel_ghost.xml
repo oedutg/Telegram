@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Fantoma Reĝimo</string>
-    <string name="UltraTelGhostModeSubtitle">Privateco kaj silenta sendo</string>
-    <string name="UltraTelGhostPrivacyInfo">Uzu la oficialajn privatecajn agordojn de Telegram. Legado de mesaĝoj kaj rakontoj, tajpado kaj reta stato sekvas normalan konduton de Telegramo.</string>
+    <string name="UltraTelGhostModeSubtitle">Legu kvitancojn, rakontojn kaj agadon</string>
+    <string name="UltraTelGhostPrivacyInfo">Eksperimentaj opcioj validas nur por ĉi tiu konto. Sekretaj babilejoj kaj malaperantaj amaskomunikiloj konservas sian normalan konduton. Telegramo ankoraŭ povas malkaŝi aktivecon kaj aliaj konektitaj aparatoj estas netuŝitaj. Ĉi tiuj opcioj povas konflikti kun Telegram-API-kondiĉoj.</string>
     <string name="UltraTelQuietSend">Sendu ĉiam silente</string>
     <string name="UltraTelQuietSendInfo">Sendu subtenatajn mesaĝojn kaj plusendojn sen sono por ricevantoj en ĉi tiu konto. Malŝaltu por restarigi regulajn babilejajn agordojn.</string>
+    <string name="UltraTelGhostHideRead">Ne marku mesaĝojn kiel legitajn</string>
+    <string name="UltraTelGhostHideStory">Kaŝi rakontovidojn</string>
+    <string name="UltraTelGhostHideOnline">Kaŝi enretan staton</string>
+    <string name="UltraTelGhostHideTyping">Kaŝi la progreson de tajpado kaj alŝuto</string>
+    <string name="UltraTelGhostAutoOffline">Aŭtomate malkonektas</string>
+    <string name="UltraTelGhostReadInteract">Marku kiel legita pri interago</string>
+    <string name="UltraTelGhostReadInteractInfo">Kiam vi sendas mesaĝon aŭ reagas, sendu la prokrastitajn legkvitanojn por tiu konversacio. Alie konservu kvitancojn kaŝitaj.</string>
 </resources>

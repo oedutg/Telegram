@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Način duhov</string>
-    <string name="UltraTelGhostModeSubtitle">Zasebnost in tiho pošiljanje</string>
-    <string name="UltraTelGhostPrivacyInfo">Uporabite uradne nastavitve zasebnosti Telegrama. Branje sporočil in zgodb, tipkanje in spletni status sledijo običajnemu vedenju Telegrama.</string>
+    <string name="UltraTelGhostModeSubtitle">Preberite potrdila, zgodbe in dejavnost</string>
+    <string name="UltraTelGhostPrivacyInfo">Poskusne možnosti veljajo samo za ta račun. Skrivni klepeti in izginjajoči mediji ohranjajo svoje običajno vedenje. Telegram lahko še vedno razkrije dejavnost, druge povezane naprave pa to ne vpliva. Te možnosti so lahko v nasprotju s pogoji API-ja Telegram.</string>
     <string name="UltraTelQuietSend">Vedno pošiljaj tiho</string>
     <string name="UltraTelQuietSendInfo">Pošiljanje podprtih sporočil in posredovanje brez zvoka za prejemnike v tem računu. Izklopite, če želite obnoviti običajne nastavitve klepeta.</string>
+    <string name="UltraTelGhostHideRead">Ne označuj sporočil kot prebranih</string>
+    <string name="UltraTelGhostHideStory">Skrij poglede zgodbe</string>
+    <string name="UltraTelGhostHideOnline">Skrij spletno stanje</string>
+    <string name="UltraTelGhostHideTyping">Skrij tipkanje in napredek nalaganja</string>
+    <string name="UltraTelGhostAutoOffline">Samodejno prekini brez povezave</string>
+    <string name="UltraTelGhostReadInteract">Označi kot prebrano na interakciji</string>
+    <string name="UltraTelGhostReadInteractInfo">Ko pošljete sporočilo ali se odzovete, pošljite odložena potrdila o branju za ta pogovor. V nasprotnem primeru hranite račune skrite.</string>
 </resources>

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Ghost Mode</string>
-    <string name="UltraTelGhostModeSubtitle">Privatnost i tiho slanje</string>
-    <string name="UltraTelGhostPrivacyInfo">Koristite službene postavke privatnosti Telegrama. Čitanje poruka i priča, tipkanje i online status prate uobičajeno ponašanje Telegrama.</string>
+    <string name="UltraTelGhostModeSubtitle">Čitajte potvrde, priče i aktivnosti</string>
+    <string name="UltraTelGhostPrivacyInfo">Eksperimentalne opcije primjenjuju se samo na ovaj račun. Tajni razgovori i mediji koji nestaju zadržavaju svoje normalno ponašanje. Telegram i dalje može otkriti aktivnost, a drugi povezani uređaji to ne utječe. Ove opcije mogu biti u sukobu s uvjetima Telegram API-ja.</string>
     <string name="UltraTelQuietSend">Uvijek šaljite tiho</string>
     <string name="UltraTelQuietSendInfo">Slanje podržanih poruka i prosljeđivanje bez zvuka za primatelje na ovom računu. Isključite za vraćanje uobičajenih postavki chata.</string>
+    <string name="UltraTelGhostHideRead">Nemojte označavati poruke kao pročitane</string>
+    <string name="UltraTelGhostHideStory">Sakrij prikaze priče</string>
+    <string name="UltraTelGhostHideOnline">Sakrij online status</string>
+    <string name="UltraTelGhostHideTyping">Sakrij napredovanje upisivanja i prijenosa</string>
+    <string name="UltraTelGhostAutoOffline">Automatski idi izvan mreže</string>
+    <string name="UltraTelGhostReadInteract">Označi kao pročitano na interakciji</string>
+    <string name="UltraTelGhostReadInteractInfo">Kada pošaljete poruku ili reagirate, pošaljite odgođene potvrde čitanja za taj razgovor. U suprotnom čuvajte račune skrivene.</string>
 </resources>

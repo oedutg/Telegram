@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Arwah tertibi</string>
-    <string name="UltraTelGhostModeSubtitle">Gizlinlik we sessiz ibermek</string>
-    <string name="UltraTelGhostPrivacyInfo">Resmi Telegram gizlinlik sazlamalaryny ulanyň. Habarlary we hekaýalary okamak, ýazmak we onlaýn ýagdaý adaty Telegram häsiýetine eýerýär.</string>
+    <string name="UltraTelGhostModeSubtitle">Girdejileri, hekaýalary we işjeňligi okaň</string>
+    <string name="UltraTelGhostPrivacyInfo">Synag opsiýalary diňe şu hasaby ulanýar. Gizlin söhbetdeşlikler we ýitip barýan metbugat adaty hereketlerini saklaýar. Telegram henizem işjeňligi we beýleki birikdirilen enjamlaryň täsiriniň ýokdugyny ýüze çykaryp biler. Bu opsiýalar Telegram API şertlerine garşy bolup biler.</string>
     <string name="UltraTelQuietSend">Elmydama sessiz iberiň</string>
     <string name="UltraTelQuietSendInfo">Bu hasaby alýanlar üçin goldanýan habarlary we öňe iberiň. Adaty söhbetdeşlik sazlamalaryny dikeltmek üçin öçüriň.</string>
+    <string name="UltraTelGhostHideRead">Habarlary okalan diýip bellemäň</string>
+    <string name="UltraTelGhostHideStory">Hekaýa görnüşlerini gizläň</string>
+    <string name="UltraTelGhostHideOnline">Onlaýn ýagdaýy gizläň</string>
+    <string name="UltraTelGhostHideTyping">Typazmagy gizläň we ösüşi ýükläň</string>
+    <string name="UltraTelGhostAutoOffline">Awtomatiki usulda işlemeýär</string>
+    <string name="UltraTelGhostReadInteract">Özara täsir edişinde okaň</string>
+    <string name="UltraTelGhostReadInteractInfo">Habar ibereniňizde ýa-da reaksiýa bereniňizde, şol söhbetdeşlik üçin yza süýşürilen kwitansiýalary iberiň. Otherwiseogsam kwitansiýalary gizläň.</string>
 </resources>

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">幽靈模式</string>
-    <string name="UltraTelGhostModeSubtitle">隱私和靜默發送</string>
-    <string name="UltraTelGhostPrivacyInfo">使用官方 Telegram 隱私設定。閱讀訊息和故事、打字和線上狀態遵循正常的 Telegram 行為。</string>
+    <string name="UltraTelGhostModeSubtitle">閱讀收據、故事和活動</string>
+    <string name="UltraTelGhostPrivacyInfo">實驗選項僅適用於該帳戶。秘密聊天和消失的媒體仍然保持正常的行為。 Telegram 仍可能顯示活動，且其他連接的裝置不受影響。這些選項可能與 Telegram API 條款衝突。</string>
     <string name="UltraTelQuietSend">總是默默發送</string>
     <string name="UltraTelQuietSendInfo">向此帳戶上的收件者發送支援的訊息並無聲轉發。關閉以恢復常規聊天設定。</string>
+    <string name="UltraTelGhostHideRead">不要將訊息標記為已讀</string>
+    <string name="UltraTelGhostHideStory">隱藏故事視圖</string>
+    <string name="UltraTelGhostHideOnline">隱藏線上狀態</string>
+    <string name="UltraTelGhostHideTyping">隱藏輸入和上傳進度</string>
+    <string name="UltraTelGhostAutoOffline">自動離線</string>
+    <string name="UltraTelGhostReadInteract">互動時標記為已讀</string>
+    <string name="UltraTelGhostReadInteractInfo">當您發送訊息或做出反應時，發送該對話的延遲閱讀回執。否則請將收據隱藏起來。</string>
 </resources>

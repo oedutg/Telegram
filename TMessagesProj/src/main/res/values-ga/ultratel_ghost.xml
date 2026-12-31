@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Mod Ghost</string>
-    <string name="UltraTelGhostModeSubtitle">Príobháideacht agus seoladh ciúin</string>
-    <string name="UltraTelGhostPrivacyInfo">Bain úsáid as socruithe príobháideachais oifigiúla Telegram. Leanann teachtaireachtaí agus scéalta léitheoireachta, clóscríobh agus stádas ar líne gnáth-iompraíocht Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Léigh admhálacha, scéalta agus gníomhaíocht</string>
+    <string name="UltraTelGhostPrivacyInfo">Baineann roghanna turgnamhacha leis an gcuntas seo amháin. Coinníonn comhráite rúnda agus meáin imithe a ngnáth-iompraíocht. Féadfaidh Telegram gníomhaíocht a nochtadh go fóill agus níl aon tionchar ar ghléasanna nasctha eile. Seans go mbeidh na roghanna seo ag teacht salach ar théarmaí API Telegram.</string>
     <string name="UltraTelQuietSend">Seol go ciúin i gcónaí</string>
     <string name="UltraTelQuietSendInfo">Seol teachtaireachtaí tacaithe agus seolta ar aghaidh gan fuaim d\'fhaighteoirí ar an gcuntas seo. Múch chun socruithe comhrá rialta a chur ar ais.</string>
+    <string name="UltraTelGhostHideRead">Ná marcáil teachtaireachtaí mar léite</string>
+    <string name="UltraTelGhostHideStory">Folaigh tuairimí an scéil</string>
+    <string name="UltraTelGhostHideOnline">Folaigh stádas ar líne</string>
+    <string name="UltraTelGhostHideTyping">Folaigh clóscríobh agus dul chun cinn uaslódála</string>
+    <string name="UltraTelGhostAutoOffline">Téigh as líne go huathoibríoch</string>
+    <string name="UltraTelGhostReadInteract">Marcáil mar léite ar idirghníomhaíocht</string>
+    <string name="UltraTelGhostReadInteractInfo">Nuair a sheolann tú teachtaireacht nó nuair a imoibríonn tú, seol na hadmhálacha léite iarchurtha don chomhrá sin. Seachas sin coinnigh admhálacha i bhfolach.</string>
 </resources>

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">حالت روح</string>
-    <string name="UltraTelGhostModeSubtitle">حریم خصوصی و ارسال بی صدا</string>
-    <string name="UltraTelGhostPrivacyInfo">از تنظیمات رسمی حریم خصوصی تلگرام استفاده کنید. خواندن پیام‌ها و استوری‌ها، تایپ کردن و وضعیت آنلاین از رفتار عادی تلگرام پیروی می‌کند.</string>
+    <string name="UltraTelGhostModeSubtitle">رسیدها، داستان ها و فعالیت ها را بخوانید</string>
+    <string name="UltraTelGhostPrivacyInfo">گزینه های آزمایشی فقط برای این حساب اعمال می شود. چت های مخفی و رسانه های ناپدید شده رفتار عادی خود را حفظ می کنند. ممکن است تلگرام همچنان فعالیت خود را نشان دهد و سایر دستگاه‌های متصل تحت تأثیر قرار نگیرند. این گزینه ها ممکن است با شرایط API تلگرام مغایرت داشته باشد.</string>
     <string name="UltraTelQuietSend">همیشه بی صدا ارسال کنید</string>
     <string name="UltraTelQuietSendInfo">پیام های پشتیبانی شده و فوروارد بدون صدا را برای گیرندگان در این حساب ارسال کنید. برای بازیابی تنظیمات چت معمولی، آن را خاموش کنید.</string>
+    <string name="UltraTelGhostHideRead">پیام ها را به عنوان خوانده شده علامت گذاری نکنید</string>
+    <string name="UltraTelGhostHideStory">پنهان کردن نماهای داستان</string>
+    <string name="UltraTelGhostHideOnline">مخفی کردن وضعیت آنلاین</string>
+    <string name="UltraTelGhostHideTyping">مخفی کردن پیشرفت تایپ و آپلود</string>
+    <string name="UltraTelGhostAutoOffline">به صورت خودکار آفلاین شوید</string>
+    <string name="UltraTelGhostReadInteract">علامت گذاری به عنوان خوانده شده در تعامل</string>
+    <string name="UltraTelGhostReadInteractInfo">وقتی پیامی ارسال می‌کنید یا واکنشی نشان می‌دهید، رسیدهای خواندن معوق را برای آن مکالمه ارسال کنید. در غیر این صورت رسیدها را مخفی نگه دارید.</string>
 </resources>

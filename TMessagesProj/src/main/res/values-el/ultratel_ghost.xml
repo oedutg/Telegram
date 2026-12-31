@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Λειτουργία φάντασμα</string>
-    <string name="UltraTelGhostModeSubtitle">Απόρρητο και αθόρυβη αποστολή</string>
-    <string name="UltraTelGhostPrivacyInfo">Χρησιμοποιήστε τις επίσημες ρυθμίσεις απορρήτου του Telegram. Η ανάγνωση μηνυμάτων και ιστοριών, η πληκτρολόγηση και η online κατάσταση ακολουθούν την κανονική συμπεριφορά του Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Διαβάστε αποδείξεις, ιστορίες και δραστηριότητες</string>
+    <string name="UltraTelGhostPrivacyInfo">Οι πειραματικές επιλογές ισχύουν μόνο για αυτόν τον λογαριασμό. Οι μυστικές συνομιλίες και τα μέσα που εξαφανίζονται διατηρούν την κανονική τους συμπεριφορά. Το Telegram μπορεί να εξακολουθεί να αποκαλύπτει δραστηριότητα και άλλες συνδεδεμένες συσκευές δεν επηρεάζονται. Αυτές οι επιλογές ενδέχεται να έρχονται σε αντίθεση με τους όρους του Telegram API.</string>
     <string name="UltraTelQuietSend">Πάντα να στέλνετε σιωπηλά</string>
     <string name="UltraTelQuietSendInfo">Αποστολή υποστηριζόμενων μηνυμάτων και προώθηση χωρίς ήχο για παραλήπτες σε αυτόν τον λογαριασμό. Απενεργοποιήστε για να επαναφέρετε τις κανονικές ρυθμίσεις συνομιλίας.</string>
+    <string name="UltraTelGhostHideRead">Μην επισημαίνετε μηνύματα ως αναγνωσμένα</string>
+    <string name="UltraTelGhostHideStory">Απόκρυψη προβολών ιστορίας</string>
+    <string name="UltraTelGhostHideOnline">Απόκρυψη της κατάστασης σύνδεσης</string>
+    <string name="UltraTelGhostHideTyping">Απόκρυψη προόδου πληκτρολόγησης και μεταφόρτωσης</string>
+    <string name="UltraTelGhostAutoOffline">Αυτόματη έξοδος εκτός σύνδεσης</string>
+    <string name="UltraTelGhostReadInteract">Επισήμανση ως αναγνωσμένου στην αλληλεπίδραση</string>
+    <string name="UltraTelGhostReadInteractInfo">Όταν στέλνετε ένα μήνυμα ή αντιδράτε, στείλτε τις αναβαλλόμενες αποδείξεις ανάγνωσης για αυτήν τη συνομιλία. Διαφορετικά κρατήστε τις αποδείξεις κρυφές.</string>
 </resources>

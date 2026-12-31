@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">מצב רפאים</string>
-    <string name="UltraTelGhostModeSubtitle">פרטיות ושליחה שקטה</string>
-    <string name="UltraTelGhostPrivacyInfo">השתמש בהגדרות הפרטיות הרשמיות של Telegram. קריאת הודעות וסיפורים, הקלדה וסטטוס מקוון עוקבים אחר התנהגות טלגרם רגילה.</string>
+    <string name="UltraTelGhostModeSubtitle">קרא קבלות, סיפורים ופעילות</string>
+    <string name="UltraTelGhostPrivacyInfo">אפשרויות ניסוי חלות על חשבון זה בלבד. צ\'אטים סודיים ומדיה נעלמת שומרים על התנהגותם הרגילה. טלגרם עדיין עשויה לחשוף פעילות ומכשירים מחוברים אחרים אינם מושפעים. אפשרויות אלה עלולות להתנגש עם תנאי ה-API של Telegram.</string>
     <string name="UltraTelQuietSend">שלח תמיד בשקט</string>
     <string name="UltraTelQuietSendInfo">שלח הודעות נתמכות והעברה ללא צליל לנמענים בחשבון זה. כבה כדי לשחזר את הגדרות הצ\'אט הרגילות.</string>
+    <string name="UltraTelGhostHideRead">אין לסמן הודעות כנקראו</string>
+    <string name="UltraTelGhostHideStory">הסתר תצוגות סיפור</string>
+    <string name="UltraTelGhostHideOnline">הסתר סטטוס מקוון</string>
+    <string name="UltraTelGhostHideTyping">הסתר התקדמות ההקלדה והעלאה</string>
+    <string name="UltraTelGhostAutoOffline">יציאה אוטומטית למצב לא מקוון</string>
+    <string name="UltraTelGhostReadInteract">סמן כנקראה באינטראקציה</string>
+    <string name="UltraTelGhostReadInteractInfo">כאשר אתה שולח הודעה או מגיב, שלח את אישורי הקריאה הדחויים עבור אותה שיחה. אחרת יש להסתיר קבלות.</string>
 </resources>

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Tryb ducha</string>
-    <string name="UltraTelGhostModeSubtitle">Prywatność i ciche wysyłanie</string>
-    <string name="UltraTelGhostPrivacyInfo">Skorzystaj z oficjalnych ustawień prywatności Telegramu. Czytanie wiadomości i historii, pisanie i status online są zgodne z normalnym zachowaniem Telegramu.</string>
+    <string name="UltraTelGhostModeSubtitle">Przeczytaj rachunki, historie i aktywność</string>
+    <string name="UltraTelGhostPrivacyInfo">Opcje eksperymentalne mają zastosowanie tylko do tego konta. Tajne czaty i znikające media zachowują swoje normalne zachowanie. Telegram może nadal ujawniać aktywność, a inne podłączone urządzenia pozostają nienaruszone. Opcje te mogą kolidować z warunkami API Telegramu.</string>
     <string name="UltraTelQuietSend">Zawsze wysyłaj po cichu</string>
     <string name="UltraTelQuietSendInfo">Wysyłaj obsługiwane wiadomości i przesyłaj dalej bez dźwięku do odbiorców na tym koncie. Wyłącz, aby przywrócić zwykłe ustawienia czatu.</string>
+    <string name="UltraTelGhostHideRead">Nie oznaczaj wiadomości jako przeczytanych</string>
+    <string name="UltraTelGhostHideStory">Ukryj widoki historii</string>
+    <string name="UltraTelGhostHideOnline">Ukryj status online</string>
+    <string name="UltraTelGhostHideTyping">Ukryj postęp pisania i przesyłania</string>
+    <string name="UltraTelGhostAutoOffline">Automatycznie przejdź do trybu offline</string>
+    <string name="UltraTelGhostReadInteract">Oznacz jako przeczytane podczas interakcji</string>
+    <string name="UltraTelGhostReadInteractInfo">Wysyłając wiadomość lub reagując, wyślij potwierdzenia odroczonego przeczytania tej rozmowy. W przeciwnym razie ukryj rachunki.</string>
 </resources>

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Spookmodus</string>
-    <string name="UltraTelGhostModeSubtitle">Privaatheid en stille versending</string>
-    <string name="UltraTelGhostPrivacyInfo">Gebruik die amptelike Telegram-privaatheidinstellings. Lees boodskappe en stories, tik en aanlynstatus volg normale Telegram-gedrag.</string>
+    <string name="UltraTelGhostModeSubtitle">Lees kwitansies, stories en aktiwiteit</string>
+    <string name="UltraTelGhostPrivacyInfo">Eksperimentele opsies is slegs van toepassing op hierdie rekening. Geheime geselsies en verdwynende media behou hul normale gedrag. Telegram kan steeds aktiwiteit openbaar en ander gekoppelde toestelle word nie geraak nie. Hierdie opsies kan bots met Telegram API-bepalings.</string>
     <string name="UltraTelQuietSend">Stuur altyd stilweg</string>
     <string name="UltraTelQuietSendInfo">Stuur ondersteunde boodskappe en stuur aan sonder klank vir ontvangers op hierdie rekening. Skakel af om gereelde kletsinstellings te herstel.</string>
+    <string name="UltraTelGhostHideRead">Moenie boodskappe as gelees merk nie</string>
+    <string name="UltraTelGhostHideStory">Versteek storie-aansigte</string>
+    <string name="UltraTelGhostHideOnline">Versteek aanlyn status</string>
+    <string name="UltraTelGhostHideTyping">Versteek tik- en oplaaivordering</string>
+    <string name="UltraTelGhostAutoOffline">Gaan outomaties vanlyn</string>
+    <string name="UltraTelGhostReadInteract">Merk as gelees oor interaksie</string>
+    <string name="UltraTelGhostReadInteractInfo">Wanneer jy \'n boodskap stuur of reageer, stuur die uitgestelde leeskwitansies vir daardie gesprek. Andersins hou kwitansies versteek.</string>
 </resources>

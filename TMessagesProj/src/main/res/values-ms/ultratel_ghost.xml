@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Mod Hantu</string>
-    <string name="UltraTelGhostModeSubtitle">Privasi dan penghantaran senyap</string>
-    <string name="UltraTelGhostPrivacyInfo">Gunakan tetapan privasi Telegram rasmi. Membaca mesej dan cerita, menaip dan status dalam talian mengikut tingkah laku Telegram biasa.</string>
+    <string name="UltraTelGhostModeSubtitle">Baca resit, cerita dan aktiviti</string>
+    <string name="UltraTelGhostPrivacyInfo">Pilihan percubaan digunakan pada akaun ini sahaja. Sembang rahsia dan media yang hilang mengekalkan tingkah laku biasa mereka. Telegram mungkin masih mendedahkan aktiviti dan peranti lain yang disambungkan tidak terjejas. Pilihan ini mungkin bercanggah dengan syarat API Telegram.</string>
     <string name="UltraTelQuietSend">Sentiasa menghantar secara senyap</string>
     <string name="UltraTelQuietSendInfo">Hantar mesej yang disokong dan ke hadapan tanpa bunyi untuk penerima pada akaun ini. Matikan untuk memulihkan tetapan sembang biasa.</string>
+    <string name="UltraTelGhostHideRead">Jangan tandakan mesej sebagai dibaca</string>
+    <string name="UltraTelGhostHideStory">Sembunyikan paparan cerita</string>
+    <string name="UltraTelGhostHideOnline">Sembunyikan status dalam talian</string>
+    <string name="UltraTelGhostHideTyping">Sembunyikan kemajuan menaip dan muat naik</string>
+    <string name="UltraTelGhostAutoOffline">Pergi ke luar talian secara automatik</string>
+    <string name="UltraTelGhostReadInteract">Tandai sebagai dibaca pada interaksi</string>
+    <string name="UltraTelGhostReadInteractInfo">Apabila anda menghantar mesej atau bertindak balas, hantar resit baca tertunda untuk perbualan itu. Jika tidak simpan resit tersembunyi.</string>
 </resources>

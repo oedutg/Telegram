@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">របៀបខ្មោច</string>
-    <string name="UltraTelGhostModeSubtitle">ភាពឯកជន និងការផ្ញើដោយស្ងៀមស្ងាត់</string>
-    <string name="UltraTelGhostPrivacyInfo">ប្រើការកំណត់ឯកជនភាព Telegram ផ្លូវការ។ ការអានសារ និងរឿង ការវាយបញ្ចូល និងស្ថានភាពលើអ៊ីនធឺណិត ធ្វើតាមឥរិយាបថ Telegram ធម្មតា។</string>
+    <string name="UltraTelGhostModeSubtitle">អានបង្កាន់ដៃ រឿង និងសកម្មភាព</string>
+    <string name="UltraTelGhostPrivacyInfo">ជម្រើសសាកល្បងអនុវត្តចំពោះគណនីនេះតែប៉ុណ្ណោះ។ ការជជែកសម្ងាត់ និងការបាត់ប្រព័ន្ធផ្សព្វផ្សាយរក្សាអាកប្បកិរិយាធម្មតារបស់ពួកគេ។ Telegram នៅតែអាចបង្ហាញសកម្មភាព ហើយឧបករណ៍ដែលបានភ្ជាប់ផ្សេងទៀតមិនរងផលប៉ះពាល់ទេ។ ជម្រើសទាំងនេះអាចផ្ទុយនឹងលក្ខខណ្ឌ Telegram API។</string>
     <string name="UltraTelQuietSend">តែងតែផ្ញើដោយស្ងៀមស្ងាត់</string>
     <string name="UltraTelQuietSendInfo">ផ្ញើសារដែលគាំទ្រ និងបញ្ជូនបន្តដោយគ្មានសំឡេងសម្រាប់អ្នកទទួលនៅលើគណនីនេះ។ បិទដើម្បីស្ដារការកំណត់ការជជែកធម្មតា។</string>
+    <string name="UltraTelGhostHideRead">កុំសម្គាល់សារថាបានអាន</string>
+    <string name="UltraTelGhostHideStory">លាក់ទិដ្ឋភាពរឿង</string>
+    <string name="UltraTelGhostHideOnline">លាក់ស្ថានភាពលើអ៊ីនធឺណិត</string>
+    <string name="UltraTelGhostHideTyping">លាក់​ការ​វាយ​អត្ថបទ និង​ការ​ផ្ទុក​ឡើង​ដំណើរការ</string>
+    <string name="UltraTelGhostAutoOffline">ចេញក្រៅបណ្តាញដោយស្វ័យប្រវត្តិ</string>
+    <string name="UltraTelGhostReadInteract">សម្គាល់ថាអាននៅលើអន្តរកម្ម</string>
+    <string name="UltraTelGhostReadInteractInfo">នៅពេលអ្នកផ្ញើសារ ឬប្រតិកម្ម សូមផ្ញើបង្កាន់ដៃអានដែលបានពន្យារពេលសម្រាប់ការសន្ទនានោះ។ បើមិនដូច្នោះទេត្រូវលាក់បង្កាន់ដៃ។</string>
 </resources>

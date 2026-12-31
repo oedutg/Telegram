@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Spoku režīms</string>
-    <string name="UltraTelGhostModeSubtitle">Privātums un klusa sūtīšana</string>
-    <string name="UltraTelGhostPrivacyInfo">Izmantojiet oficiālos Telegram privātuma iestatījumus. Ziņojumu un stāstu lasīšana, rakstīšana un tiešsaistes statuss atbilst parastajai Telegram darbībai.</string>
+    <string name="UltraTelGhostModeSubtitle">Lasiet kvītis, stāstus un aktivitātes</string>
+    <string name="UltraTelGhostPrivacyInfo">Eksperimentālās opcijas attiecas tikai uz šo kontu. Secret chats and disappearing media keep their normal behavior. Telegram may still reveal activity and other connected devices are unaffected. These options may conflict with Telegram API terms.</string>
     <string name="UltraTelQuietSend">Vienmēr sūtiet klusi</string>
-    <string name="UltraTelQuietSendInfo">Sūtiet atbalstītos ziņojumus un pārsūtiet bez skaņas adresātiem šajā kontā. Izslēdziet, lai atjaunotu parastos tērzēšanas iestatījumus.</string>
+    <string name="UltraTelQuietSendInfo">Send supported messages and forwards without sound for recipients on this account. Izslēdziet, lai atjaunotu parastos tērzēšanas iestatījumus.</string>
+    <string name="UltraTelGhostHideRead">Neatzīmējiet ziņojumus kā izlasītus</string>
+    <string name="UltraTelGhostHideStory">Hide story views</string>
+    <string name="UltraTelGhostHideOnline">Hide online status</string>
+    <string name="UltraTelGhostHideTyping">Slēpt rakstīšanas un augšupielādes norisi</string>
+    <string name="UltraTelGhostAutoOffline">Automatically go offline</string>
+    <string name="UltraTelGhostReadInteract">Atzīmēt kā lasītu mijiedarbībā</string>
+    <string name="UltraTelGhostReadInteractInfo">When you send a message or react, send the deferred read receipts for that conversation. Pretējā gadījumā paslēpiet kvītis.</string>
 </resources>

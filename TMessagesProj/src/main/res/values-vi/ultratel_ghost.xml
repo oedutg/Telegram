@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Chế độ ma</string>
-    <string name="UltraTelGhostModeSubtitle">Quyền riêng tư và gửi im lặng</string>
-    <string name="UltraTelGhostPrivacyInfo">Sử dụng cài đặt quyền riêng tư chính thức của Telegram. Đọc tin nhắn và câu chuyện, gõ văn bản và trạng thái trực tuyến tuân theo hành vi Telegram bình thường.</string>
+    <string name="UltraTelGhostModeSubtitle">Đọc biên lai, câu chuyện và hoạt động</string>
+    <string name="UltraTelGhostPrivacyInfo">Các tùy chọn thử nghiệm chỉ áp dụng cho tài khoản này. Các cuộc trò chuyện bí mật và phương tiện truyền thông biến mất vẫn giữ hoạt động bình thường. Telegram vẫn có thể tiết lộ hoạt động và các thiết bị được kết nối khác không bị ảnh hưởng. Các tùy chọn này có thể xung đột với các điều khoản API của Telegram.</string>
     <string name="UltraTelQuietSend">Luôn gửi âm thầm</string>
     <string name="UltraTelQuietSendInfo">Gửi và chuyển tiếp tin nhắn được hỗ trợ mà không có âm thanh cho người nhận trên tài khoản này. Tắt để khôi phục cài đặt trò chuyện thông thường.</string>
+    <string name="UltraTelGhostHideRead">Không đánh dấu tin nhắn là đã đọc</string>
+    <string name="UltraTelGhostHideStory">Ẩn chế độ xem câu chuyện</string>
+    <string name="UltraTelGhostHideOnline">Ẩn trạng thái trực tuyến</string>
+    <string name="UltraTelGhostHideTyping">Ẩn tiến trình nhập và tải lên</string>
+    <string name="UltraTelGhostAutoOffline">Tự động ngoại tuyến</string>
+    <string name="UltraTelGhostReadInteract">Đánh dấu là đã đọc khi tương tác</string>
+    <string name="UltraTelGhostReadInteractInfo">Khi bạn gửi tin nhắn hoặc phản hồi, hãy gửi biên nhận đã đọc hoãn lại cho cuộc trò chuyện đó. Nếu không hãy giấu biên lai.</string>
 </resources>

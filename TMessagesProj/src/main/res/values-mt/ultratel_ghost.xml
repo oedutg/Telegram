@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Modalità Ghost</string>
-    <string name="UltraTelGhostModeSubtitle">Privatezza u jibgħat siekta</string>
-    <string name="UltraTelGhostPrivacyInfo">Uża s-settings uffiċjali tal-privatezza tat-Telegram. Il-qari ta\' messaġġi u stejjer, it-tajpjar u l-istatus onlajn isegwu l-imġieba normali tat-Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Aqra rċevuti, stejjer u attività</string>
+    <string name="UltraTelGhostPrivacyInfo">Għażliet sperimentali japplikaw għal dan il-kont biss. Iċ-chats sigrieti u l-midja li qed jisparixxu jżommu l-imġieba normali tagħhom. Telegram xorta jista\' jiżvela attività u apparat ieħor konness ma jiġix affettwat. Dawn l-għażliet jistgħu jikkonfliġġu mat-termini tal-API Telegram.</string>
     <string name="UltraTelQuietSend">Dejjem ibgħat skiet</string>
     <string name="UltraTelQuietSendInfo">Ibgħat messaġġi appoġġjati u tibgħat mingħajr ħoss għar-riċevituri f\'dan il-kont. Itfi biex tirrestawra s-settings regolari taċ-chat.</string>
+    <string name="UltraTelGhostHideRead">Timmarkax messaġġi bħala moqrija</string>
+    <string name="UltraTelGhostHideStory">Aħbi l-opinjonijiet tal-istorja</string>
+    <string name="UltraTelGhostHideOnline">Aħbi l-istatus onlajn</string>
+    <string name="UltraTelGhostHideTyping">Aħbi l-progress tat-tajpjar u ttella\'</string>
+    <string name="UltraTelGhostAutoOffline">Mur offline awtomatikament</string>
+    <string name="UltraTelGhostReadInteract">Immarka kif moqri fuq l-interazzjoni</string>
+    <string name="UltraTelGhostReadInteractInfo">Meta tibgħat messaġġ jew tirreaġixxi, ibgħat l-irċevuti tal-qari differiti għal dik il-konversazzjoni. Inkella żomm l-irċevuti moħbija.</string>
 </resources>

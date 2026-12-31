@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Ghost режимі</string>
-    <string name="UltraTelGhostModeSubtitle">Құпиялылық және үнсіз жіберу</string>
-    <string name="UltraTelGhostPrivacyInfo">Ресми Telegram құпиялылық параметрлерін пайдаланыңыз. Хабарламалар мен оқиғаларды оқу, теру және желідегі күй Telegramдағы қалыпты әрекетке сәйкес келеді.</string>
+    <string name="UltraTelGhostModeSubtitle">Түбіртектерді, әңгімелерді және әрекетті оқыңыз</string>
+    <string name="UltraTelGhostPrivacyInfo">Эксперименттік опциялар тек осы есептік жазбаға қолданылады. Құпия чаттар мен жоғалып бара жатқан медиа қалыпты мінез-құлқын сақтайды. Telegram әлі де әрекетті көрсете алады және басқа қосылған құрылғылар әсер етпейді. Бұл опциялар Telegram API шарттарына қайшы келуі мүмкін.</string>
     <string name="UltraTelQuietSend">Әрқашан үнсіз жіберіңіз</string>
     <string name="UltraTelQuietSendInfo">Осы есептік жазбадағы алушыларға қолдау көрсетілетін хабарларды және қайта жіберуді дыбыссыз жіберіңіз. Кәдімгі чат параметрлерін қалпына келтіру үшін өшіріңіз.</string>
+    <string name="UltraTelGhostHideRead">Хабарламаларды оқылған деп белгілемеңіз</string>
+    <string name="UltraTelGhostHideStory">Оқиға көріністерін жасыру</string>
+    <string name="UltraTelGhostHideOnline">Желідегі күйді жасыру</string>
+    <string name="UltraTelGhostHideTyping">Теру және жүктеп салу барысын жасыру</string>
+    <string name="UltraTelGhostAutoOffline">Автоматты түрде офлайн режиміне өту</string>
+    <string name="UltraTelGhostReadInteract">Өзара әрекеттесу кезінде оқылған деп белгілеңіз</string>
+    <string name="UltraTelGhostReadInteractInfo">Хабарлама жібергенде немесе жауап бергенде, сол әңгіме үшін кейінге қалдырылған оқылған түбіртектерді жіберіңіз. Әйтпесе, түбіртектерді жасырыңыз.</string>
 </resources>

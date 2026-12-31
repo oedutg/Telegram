@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">وضع الشبح</string>
-    <string name="UltraTelGhostModeSubtitle">الخصوصية والإرسال الصامت</string>
-    <string name="UltraTelGhostPrivacyInfo">استخدم إعدادات خصوصية Telegram الرسمية. تتبع قراءة الرسائل والقصص والكتابة وحالة الاتصال بالإنترنت سلوك Telegram العادي.</string>
+    <string name="UltraTelGhostModeSubtitle">قراءة الإيصالات والقصص والنشاط</string>
+    <string name="UltraTelGhostPrivacyInfo">تنطبق الخيارات التجريبية على هذا الحساب فقط. تحافظ الدردشات السرية والوسائط المختفية على سلوكها الطبيعي. قد يستمر Telegram في الكشف عن النشاط ولا تتأثر الأجهزة المتصلة الأخرى. قد تتعارض هذه الخيارات مع شروط Telegram API.</string>
     <string name="UltraTelQuietSend">أرسل دائمًا بصمت</string>
     <string name="UltraTelQuietSendInfo">إرسال رسائل مدعومة وإعادة توجيهها بدون صوت للمستلمين على هذا الحساب. قم بإيقاف التشغيل لاستعادة إعدادات الدردشة العادية.</string>
+    <string name="UltraTelGhostHideRead">لا تضع علامة على الرسائل كمقروءة</string>
+    <string name="UltraTelGhostHideStory">إخفاء طرق عرض القصة</string>
+    <string name="UltraTelGhostHideOnline">إخفاء حالة الاتصال بالإنترنت</string>
+    <string name="UltraTelGhostHideTyping">إخفاء تقدم الكتابة والتحميل</string>
+    <string name="UltraTelGhostAutoOffline">الانتقال إلى وضع عدم الاتصال تلقائيًا</string>
+    <string name="UltraTelGhostReadInteract">وضع علامة كمقروءة عند التفاعل</string>
+    <string name="UltraTelGhostReadInteractInfo">عندما ترسل رسالة أو تتفاعل، أرسل إيصالات القراءة المؤجلة لتلك المحادثة. وإلا احتفظ بالإيصالات مخفية.</string>
 </resources>

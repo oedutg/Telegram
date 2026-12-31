@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Ҳолати арвоҳ</string>
-    <string name="UltraTelGhostModeSubtitle">Махфият ва ирсоли хомӯш</string>
-    <string name="UltraTelGhostPrivacyInfo">Танзимоти расмии махфияти Telegram-ро истифода баред. Хондани паёмҳо ва ҳикояҳо, чоп кардан ва мақоми онлайн аз рафтори муқаррарии Telegram пайравӣ мекунанд.</string>
+    <string name="UltraTelGhostModeSubtitle">Хондани квитансияҳо, ҳикояҳо ва фаъолият</string>
+    <string name="UltraTelGhostPrivacyInfo">Имконоти озмоишӣ танҳо ба ин ҳисоб татбиқ мешаванд. Чатҳои махфӣ ва расонаҳои нопадидшуда рафтори муқаррарии худро нигоҳ медоранд. Telegram ҳоло ҳам метавонад фаъолиятро ошкор кунад ва дигар дастгоҳҳои пайвастшуда бетаъсир бошанд. Ин интихобҳо метавонанд бо шартҳои API Telegram мухолифат кунанд.</string>
     <string name="UltraTelQuietSend">Ҳамеша хомӯшона фиристед</string>
     <string name="UltraTelQuietSendInfo">Паёмҳои дастгиришаванда ва ирсолро бидуни садо барои қабулкунандагон дар ин ҳисоб фиристед. Барои барқарор кардани танзимоти сӯҳбати муқаррариро хомӯш кунед.</string>
+    <string name="UltraTelGhostHideRead">Паёмҳоро ҳамчун хондашуда қайд накунед</string>
+    <string name="UltraTelGhostHideStory">Намоиши ҳикояҳоро пинҳон кунед</string>
+    <string name="UltraTelGhostHideOnline">Ҳолати онлайнро пинҳон кунед</string>
+    <string name="UltraTelGhostHideTyping">Пинҳон кардани навиштан ва пешрафти боргузорӣ</string>
+    <string name="UltraTelGhostAutoOffline">Ба таври худкор офлайн равед</string>
+    <string name="UltraTelGhostReadInteract">Ҳангоми муошират ҳамчун хондан қайд кунед</string>
+    <string name="UltraTelGhostReadInteractInfo">Вақте ки шумо паём мефиристед ё вокуниш нишон медиҳед, квитансияҳои хондани ба таъхир гузошташударо барои ин сӯҳбат фиристед. Дар акси ҳол, квитансияҳоро пинҳон нигоҳ доред.</string>
 </resources>

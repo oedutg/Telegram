@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Призрачен режим</string>
-    <string name="UltraTelGhostModeSubtitle">Поверителност и тихо изпращане</string>
-    <string name="UltraTelGhostPrivacyInfo">Използвайте официалните настройки за поверителност на Telegram. Четенето на съобщения и истории, писането и онлайн състоянието следват нормалното поведение на Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Прочетете разписки, истории и активност</string>
+    <string name="UltraTelGhostPrivacyInfo">Експерименталните опции се прилагат само за този акаунт. Тайните чатове и изчезващите медии запазват нормалното си поведение. Telegram все още може да разкрие активност и други свързани устройства не са засегнати. Тези опции може да са в конфликт с условията на API на Telegram.</string>
     <string name="UltraTelQuietSend">Винаги изпращайте безшумно</string>
     <string name="UltraTelQuietSendInfo">Изпращане на поддържани съобщения и препращания без звук за получателите в този акаунт. Изключете, за да възстановите обичайните настройки за чат.</string>
+    <string name="UltraTelGhostHideRead">Не маркирайте съобщенията като прочетени</string>
+    <string name="UltraTelGhostHideStory">Скриване на изгледи на истории</string>
+    <string name="UltraTelGhostHideOnline">Скриване на онлайн статус</string>
+    <string name="UltraTelGhostHideTyping">Скриване на въвеждането и прогреса на качване</string>
+    <string name="UltraTelGhostAutoOffline">Автоматично преминаване офлайн</string>
+    <string name="UltraTelGhostReadInteract">Маркирайте като прочетено при взаимодействие</string>
+    <string name="UltraTelGhostReadInteractInfo">Когато изпратите съобщение или реагирате, изпратете разписките за отложено четене за този разговор. В противен случай пазете разписките скрити.</string>
 </resources>

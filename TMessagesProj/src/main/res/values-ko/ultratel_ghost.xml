@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">고스트 모드</string>
-    <string name="UltraTelGhostModeSubtitle">개인정보 보호 및 자동 전송</string>
-    <string name="UltraTelGhostPrivacyInfo">공식 텔레그램 개인정보 보호 설정을 사용하세요. 메시지와 이야기 읽기, 입력 및 온라인 상태는 일반적인 텔레그램 동작을 따릅니다.</string>
+    <string name="UltraTelGhostModeSubtitle">영수증, 스토리, 활동 읽기</string>
+    <string name="UltraTelGhostPrivacyInfo">실험 옵션은 이 계정에만 적용됩니다. 비밀대화 및 사라지는 미디어는 정상적인 동작을 유지합니다. 텔레그램에서는 여전히 활동을 공개할 수 있으며 연결된 다른 장치는 영향을 받지 않습니다. 이러한 옵션은 Telegram API 약관과 충돌할 수 있습니다.</string>
     <string name="UltraTelQuietSend">항상 조용히 보내세요</string>
     <string name="UltraTelQuietSendInfo">이 계정의 수신자에게 지원되는 메시지를 보내고 소리 없이 전달할 수 있습니다. 일반 채팅 설정을 복원하려면 끄세요.</string>
+    <string name="UltraTelGhostHideRead">메시지를 읽은 상태로 표시하지 않음</string>
+    <string name="UltraTelGhostHideStory">스토리 보기 숨기기</string>
+    <string name="UltraTelGhostHideOnline">온라인 상태 숨기기</string>
+    <string name="UltraTelGhostHideTyping">입력 및 업로드 진행률 숨기기</string>
+    <string name="UltraTelGhostAutoOffline">자동으로 오프라인으로 전환</string>
+    <string name="UltraTelGhostReadInteract">상호작용 시 읽음으로 표시</string>
+    <string name="UltraTelGhostReadInteractInfo">메시지를 보내거나 반응할 때 해당 대화에 대한 지연된 읽음 확인을 보냅니다. 그렇지 않으면 영수증을 숨겨두세요.</string>
 </resources>

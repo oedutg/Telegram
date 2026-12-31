@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Режим призрака</string>
-    <string name="UltraTelGhostModeSubtitle">Конфиденциальность и тихая отправка</string>
-    <string name="UltraTelGhostPrivacyInfo">Используйте официальные настройки конфиденциальности Telegram. Чтение сообщений и историй, набор текста и онлайн-статус соответствуют обычному поведению Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Читайте квитанции, истории и активности</string>
+    <string name="UltraTelGhostPrivacyInfo">Экспериментальные параметры применимы только к этому аккаунту. Секретные чаты и исчезающие СМИ продолжают вести себя нормально. Telegram по-прежнему может показывать активность, и другие подключенные устройства не затрагиваются. Эти параметры могут противоречить условиям Telegram API.</string>
     <string name="UltraTelQuietSend">Всегда отправляйте без звука</string>
     <string name="UltraTelQuietSendInfo">Отправляйте поддерживаемые сообщения и пересылайте их без звука получателям в этой учетной записи. Выключите, чтобы восстановить обычные настройки чата.</string>
+    <string name="UltraTelGhostHideRead">Не отмечать сообщения как прочитанные</string>
+    <string name="UltraTelGhostHideStory">Скрыть просмотры историй</string>
+    <string name="UltraTelGhostHideOnline">Скрыть онлайн-статус</string>
+    <string name="UltraTelGhostHideTyping">Скрыть ввод и загрузку прогресса</string>
+    <string name="UltraTelGhostAutoOffline">Автоматически выходить в оффлайн</string>
+    <string name="UltraTelGhostReadInteract">Отметить как прочитанное при взаимодействии</string>
+    <string name="UltraTelGhostReadInteractInfo">Когда вы отправляете сообщение или реагируете, отправляйте отложенные уведомления о прочтении для этого разговора. В противном случае держите квитанции скрытыми.</string>
 </resources>

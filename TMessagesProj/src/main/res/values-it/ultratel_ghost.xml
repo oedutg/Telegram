@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Modalità fantasma</string>
-    <string name="UltraTelGhostModeSubtitle">Privacy e invio silenzioso</string>
-    <string name="UltraTelGhostPrivacyInfo">Utilizza le impostazioni sulla privacy ufficiali di Telegram. La lettura di messaggi e storie, la digitazione e lo stato online seguono il normale comportamento di Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Leggi ricevute, storie e attività</string>
+    <string name="UltraTelGhostPrivacyInfo">Le opzioni sperimentali si applicano solo a questo account. Le chat segrete e i media in via di estinzione mantengono il loro comportamento normale. Telegram potrebbe comunque rivelare attività e gli altri dispositivi connessi non saranno interessati. Queste opzioni potrebbero entrare in conflitto con i termini dell\'API di Telegram.</string>
     <string name="UltraTelQuietSend">Invia sempre in silenzio</string>
     <string name="UltraTelQuietSendInfo">Invia messaggi supportati e inoltra senza audio per i destinatari su questo account. Disattiva per ripristinare le normali impostazioni della chat.</string>
+    <string name="UltraTelGhostHideRead">Non contrassegnare i messaggi come letti</string>
+    <string name="UltraTelGhostHideStory">Nascondi visualizzazioni di storie</string>
+    <string name="UltraTelGhostHideOnline">Nascondi lo stato online</string>
+    <string name="UltraTelGhostHideTyping">Nascondi la digitazione e carica i progressi</string>
+    <string name="UltraTelGhostAutoOffline">Vai offline automaticamente</string>
+    <string name="UltraTelGhostReadInteract">Contrassegna come letto nell\'interazione</string>
+    <string name="UltraTelGhostReadInteractInfo">Quando invii un messaggio o reagisci, invia le conferme di lettura differita per quella conversazione. Altrimenti tieni nascoste le ricevute.</string>
 </resources>

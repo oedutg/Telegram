@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Рэжым прывіда</string>
-    <string name="UltraTelGhostModeSubtitle">Прыватнасць і бясшумная адпраўка</string>
-    <string name="UltraTelGhostPrivacyInfo">Выкарыстоўвайце афіцыйныя налады прыватнасці Telegram. Чытанне паведамленняў і гісторый, набор тэксту і стан у сетцы адпавядаюць звычайным паводзінам Telegram.</string>
+    <string name="UltraTelGhostModeSubtitle">Прачытайце квітанцыі, гісторыі і дзейнасць</string>
+    <string name="UltraTelGhostPrivacyInfo">Эксперыментальныя варыянты прымяняюцца толькі да гэтага ўліковага запісу. Сакрэтныя чаты і знікаючыя медыя захоўваюць свае звычайныя паводзіны. Telegram усё яшчэ можа выяўляць актыўнасць, а іншыя падключаныя прылады не закранаюцца. Гэтыя параметры могуць супярэчыць умовам Telegram API.</string>
     <string name="UltraTelQuietSend">Заўсёды адпраўляйце бясшумна</string>
     <string name="UltraTelQuietSendInfo">Адпраўляць падтрымоўваныя паведамленні і перасылаць без гуку для атрымальнікаў з гэтага ўліковага запісу. Выключыце, каб аднавіць звычайныя налады чата.</string>
+    <string name="UltraTelGhostHideRead">Не пазначаць паведамленні як прачытаныя</string>
+    <string name="UltraTelGhostHideStory">Схаваць прагляды гісторыі</string>
+    <string name="UltraTelGhostHideOnline">Схаваць онлайн-статус</string>
+    <string name="UltraTelGhostHideTyping">Схаваць працэс уводу і загрузкі</string>
+    <string name="UltraTelGhostAutoOffline">Аўтаматычны выхад у аўтаномны рэжым</string>
+    <string name="UltraTelGhostReadInteract">Пазначыць як прачытанае пры ўзаемадзеянні</string>
+    <string name="UltraTelGhostReadInteractInfo">Калі вы адпраўляеце паведамленне або рэагуеце, адпраўляйце адкладзеныя пасведчанні аб прачытанні гэтай размовы. У адваротным выпадку захоўвайце квітанцыі схаванымі.</string>
 </resources>

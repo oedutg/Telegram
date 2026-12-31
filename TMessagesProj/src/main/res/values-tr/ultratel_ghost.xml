@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Hayalet Modu</string>
-    <string name="UltraTelGhostModeSubtitle">Gizlilik ve sessiz gönderme</string>
-    <string name="UltraTelGhostPrivacyInfo">Resmi Telegram gizlilik ayarlarını kullanın. Mesajları ve hikayeleri okumak, yazmak ve çevrimiçi durum normal Telegram davranışını izler.</string>
+    <string name="UltraTelGhostModeSubtitle">Makbuzları, hikayeleri ve etkinlikleri okuyun</string>
+    <string name="UltraTelGhostPrivacyInfo">Deneysel seçenekler yalnızca bu hesap için geçerlidir. Gizli sohbetler ve kaybolan medya normal davranışlarını sürdürüyor. Telegram yine de aktiviteyi ortaya çıkarabilir ve diğer bağlı cihazların etkilenmediğini gösterebilir. Bu seçenekler Telegram API şartlarıyla çelişebilir.</string>
     <string name="UltraTelQuietSend">Her zaman sessizce gönder</string>
     <string name="UltraTelQuietSendInfo">Bu hesaptaki alıcılara desteklenen mesajları ve iletmeleri sessiz olarak gönderin. Normal sohbet ayarlarını geri yüklemek için kapatın.</string>
+    <string name="UltraTelGhostHideRead">Mesajları okundu olarak işaretlemeyin</string>
+    <string name="UltraTelGhostHideStory">Hikaye görünümlerini gizle</string>
+    <string name="UltraTelGhostHideOnline">Çevrimiçi durumu gizle</string>
+    <string name="UltraTelGhostHideTyping">Yazmayı gizle ve ilerleme durumunu yükle</string>
+    <string name="UltraTelGhostAutoOffline">Otomatik olarak çevrimdışı ol</string>
+    <string name="UltraTelGhostReadInteract">Etkileşimde okundu olarak işaretle</string>
+    <string name="UltraTelGhostReadInteractInfo">Bir mesaj gönderdiğinizde veya tepki verdiğinizde, o konuşmaya ilişkin ertelenmiş okundu bilgilerini gönderin. Aksi takdirde makbuzları gizli tutun.</string>
 </resources>

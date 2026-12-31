@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="UltraTelGhostMode">Kummitusrežiim</string>
-    <string name="UltraTelGhostModeSubtitle">Privaatsus ja vaikne saatmine</string>
-    <string name="UltraTelGhostPrivacyInfo">Kasutage ametlikke Telegrami privaatsusseadeid. Sõnumite ja lugude lugemine, tippimine ja võrguolek järgivad Telegrami tavapärast käitumist.</string>
+    <string name="UltraTelGhostModeSubtitle">Lugege kviitungeid, lugusid ja tegevusi</string>
+    <string name="UltraTelGhostPrivacyInfo">Katsevalikud kehtivad ainult sellele kontole. Salavestlused ja kaduv meedia hoiavad oma tavapärast käitumist. Telegram võib siiski avaldada tegevust ja teisi ühendatud seadmeid see ei mõjuta. Need valikud võivad olla vastuolus Telegram API tingimustega.</string>
     <string name="UltraTelQuietSend">Saatke alati vaikselt</string>
     <string name="UltraTelQuietSendInfo">Saatke selle konto adressaatidele toetatud sõnumeid ja edastage neid ilma helita. Tavaliste vestlusseadete taastamiseks lülitage see välja.</string>
+    <string name="UltraTelGhostHideRead">Ärge märkige sõnumeid loetuks</string>
+    <string name="UltraTelGhostHideStory">Peida lugude vaated</string>
+    <string name="UltraTelGhostHideOnline">Peida võrguolek</string>
+    <string name="UltraTelGhostHideTyping">Peida trükkimine ja üleslaadimise edenemine</string>
+    <string name="UltraTelGhostAutoOffline">Mine automaatselt võrguühenduseta</string>
+    <string name="UltraTelGhostReadInteract">Märgi suhtlemisel loetuks</string>
+    <string name="UltraTelGhostReadInteractInfo">Kui saadate sõnumi või reageerite, saatke selle vestluse edasilükatud lugemise kinnitused. Vastasel juhul hoidke kviitungid peidetuna.</string>
 </resources>
