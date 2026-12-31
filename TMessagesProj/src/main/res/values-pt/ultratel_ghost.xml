@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Ficar offline automaticamente</string>
     <string name="UltraTelGhostReadInteract">Ler ao interagir</string>
     <string name="UltraTelGhostReadInteractInfo">Ao enviar uma mensagem ou reagir, enviar as confirmações de leitura pendentes daquela conversa. Caso contrário, manter as confirmações ocultas.</string>
+    <string name="UltraTelHistoryTitle">Histórico local de mensagens</string>
+    <string name="UltraTelHistoryDeleted">Mensagens apagadas</string>
+    <string name="UltraTelHistoryEdited">Edições de mensagens</string>
+    <string name="UltraTelHistoryInfo">Apenas texto normal é guardado, encriptado neste dispositivo. Até 30 dias ou 500 registos. Desativar uma opção limpa o seu histórico.</string>
 </resources>

@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Siirry offline-tilaan automaattisesti</string>
     <string name="UltraTelGhostReadInteract">Merkitse luetuksi vuorovaikutuksessa</string>
     <string name="UltraTelGhostReadInteractInfo">Kun lähetät viestin tai reagoit, lähetä kyseisen keskustelun viivästetty lukukuittaus. Muuten pidä kuitit piilossa.</string>
+    <string name="UltraTelHistoryTitle">Paikallinen viestihistoria</string>
+    <string name="UltraTelHistoryDeleted">Poistetut viestit</string>
+    <string name="UltraTelHistoryEdited">Viestien muokkaukset</string>
+    <string name="UltraTelHistoryInfo">Vain tavallinen teksti tallennetaan salattuna tähän laitteeseen. Enintään 30 päivää tai 500 merkintää. Valinnan poistaminen tyhjentää sen historian.</string>
 </resources>

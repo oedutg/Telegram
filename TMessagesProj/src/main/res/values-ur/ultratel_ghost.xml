@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">خودکار طور پر آف لائن ہوجائیں</string>
     <string name="UltraTelGhostReadInteract">تعامل پر پڑھا ہوا نشان زد کریں۔</string>
     <string name="UltraTelGhostReadInteractInfo">جب آپ کوئی پیغام بھیجتے ہیں یا ردعمل ظاہر کرتے ہیں، تو اس گفتگو کے لیے موخر شدہ پڑھنے کی رسیدیں بھیجیں۔ ورنہ رسیدیں پوشیدہ رکھیں۔</string>
+    <string name="UltraTelHistoryTitle">مقامی پیغام کی تاریخچہ</string>
+    <string name="UltraTelHistoryDeleted">حذف شدہ پیغامات</string>
+    <string name="UltraTelHistoryEdited">پیغامات کی ترامیم</string>
+    <string name="UltraTelHistoryInfo">صرف عام متن اس آلے پر مرموز شکل میں محفوظ ہوتا ہے۔ 30 دن یا 500 اندراجات تک۔ اختیار بند کرنے سے اس کی تاریخچہ مٹ جاتی ہے۔</string>
 </resources>

@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Avtomatik olaraq oflayn keçin</string>
     <string name="UltraTelGhostReadInteract">Qarşılıqlı əlaqə zamanı oxunmuş kimi qeyd edin</string>
     <string name="UltraTelGhostReadInteractInfo">Mesaj göndərdikdə və ya reaksiya verdikdə, həmin söhbət üçün təxirə salınmış oxunuş qəbzlərini göndərin. Əks halda qəbzləri gizli saxlayın.</string>
+    <string name="UltraTelHistoryTitle">Yerli mesaj tarixçəsi</string>
+    <string name="UltraTelHistoryDeleted">Silinmiş mesajlar</string>
+    <string name="UltraTelHistoryEdited">Mesaj düzəlişləri</string>
+    <string name="UltraTelHistoryInfo">Yalnız adi mətn bu cihazda şifrələnmiş şəkildə saxlanılır. 30 gün və ya 500 qeydədək. Seçimi söndürmək tarixçəni silir.</string>
 </resources>

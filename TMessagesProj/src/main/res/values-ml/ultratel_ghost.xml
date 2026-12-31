@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">സ്വയമേവ ഓഫ്‌ലൈനിലേക്ക് പോകുക</string>
     <string name="UltraTelGhostReadInteract">ആശയവിനിമയത്തിൽ വായിച്ചതായി അടയാളപ്പെടുത്തുക</string>
     <string name="UltraTelGhostReadInteractInfo">നിങ്ങൾ ഒരു സന്ദേശം അയയ്‌ക്കുമ്പോഴോ പ്രതികരിക്കുമ്പോഴോ, ആ സംഭാഷണത്തിനായി മാറ്റിവെച്ച റീഡ് രസീതുകൾ അയയ്‌ക്കുക. അല്ലാത്തപക്ഷം രസീതുകൾ മറച്ചുവെക്കുക.</string>
+    <string name="UltraTelHistoryTitle">പ്രാദേശിക സന്ദേശ ചരിത്രം</string>
+    <string name="UltraTelHistoryDeleted">ഇല്ലാതാക്കിയ സന്ദേശങ്ങൾ</string>
+    <string name="UltraTelHistoryEdited">സന്ദേശ തിരുത്തലുകൾ</string>
+    <string name="UltraTelHistoryInfo">സാധാരണ വാചകം മാത്രം ഈ ഉപകരണത്തിൽ എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിക്കും. പരമാവധി 30 ദിവസം അല്ലെങ്കിൽ 500 രേഖകൾ. ഓപ്ഷൻ ഓഫ് ചെയ്താൽ ചരിത്രം മായും.</string>
 </resources>

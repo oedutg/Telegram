@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Mur offline awtomatikament</string>
     <string name="UltraTelGhostReadInteract">Immarka kif moqri fuq l-interazzjoni</string>
     <string name="UltraTelGhostReadInteractInfo">Meta tibgħat messaġġ jew tirreaġixxi, ibgħat l-irċevuti tal-qari differiti għal dik il-konversazzjoni. Inkella żomm l-irċevuti moħbija.</string>
+    <string name="UltraTelHistoryTitle">Storja lokali tal-messaġġi</string>
+    <string name="UltraTelHistoryDeleted">Messaġġi mħassra</string>
+    <string name="UltraTelHistoryEdited">Editjar ta’ messaġġi</string>
+    <string name="UltraTelHistoryInfo">Jinħażen biss test ordinarju, kriptat fuq dan l-apparat. Sa 30 jum jew 500 rekord. It-tifi tal-għażla jħassar l-istorja tagħha.</string>
 </resources>

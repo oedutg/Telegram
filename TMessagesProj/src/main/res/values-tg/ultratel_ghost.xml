@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Ба таври худкор офлайн равед</string>
     <string name="UltraTelGhostReadInteract">Ҳангоми муошират ҳамчун хондан қайд кунед</string>
     <string name="UltraTelGhostReadInteractInfo">Вақте ки шумо паём мефиристед ё вокуниш нишон медиҳед, квитансияҳои хондани ба таъхир гузошташударо барои ин сӯҳбат фиристед. Дар акси ҳол, квитансияҳоро пинҳон нигоҳ доред.</string>
+    <string name="UltraTelHistoryTitle">Таърихи маҳаллии паёмҳо</string>
+    <string name="UltraTelHistoryDeleted">Паёмҳои ҳазфшуда</string>
+    <string name="UltraTelHistoryEdited">Таҳрири паёмҳо</string>
+    <string name="UltraTelHistoryInfo">Танҳо матни оддӣ дар ин дастгоҳ рамзгузорӣ шуда нигоҳ дошта мешавад. То 30 рӯз ё 500 сабт. Хомӯш кардани интихоб таърихашро пок мекунад.</string>
 </resources>

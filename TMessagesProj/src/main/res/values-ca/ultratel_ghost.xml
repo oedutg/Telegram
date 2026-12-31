@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Anar fora de línia automàticament</string>
     <string name="UltraTelGhostReadInteract">Marqueu com a llegit a la interacció</string>
     <string name="UltraTelGhostReadInteractInfo">Quan envieu un missatge o reaccioneu, envieu els comprovants de lectura ajornat d\'aquesta conversa. En cas contrari, manteniu els rebuts ocults.</string>
+    <string name="UltraTelHistoryTitle">Historial local de missatges</string>
+    <string name="UltraTelHistoryDeleted">Missatges suprimits</string>
+    <string name="UltraTelHistoryEdited">Edicions de missatges</string>
+    <string name="UltraTelHistoryInfo">Només es desa text normal, xifrat en aquest dispositiu. Fins a 30 dies o 500 entrades. En desactivar una opció se n’esborra l’historial.</string>
 </resources>

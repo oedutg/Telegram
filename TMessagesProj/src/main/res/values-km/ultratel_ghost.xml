@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">ចេញក្រៅបណ្តាញដោយស្វ័យប្រវត្តិ</string>
     <string name="UltraTelGhostReadInteract">សម្គាល់ថាអាននៅលើអន្តរកម្ម</string>
     <string name="UltraTelGhostReadInteractInfo">នៅពេលអ្នកផ្ញើសារ ឬប្រតិកម្ម សូមផ្ញើបង្កាន់ដៃអានដែលបានពន្យារពេលសម្រាប់ការសន្ទនានោះ។ បើមិនដូច្នោះទេត្រូវលាក់បង្កាន់ដៃ។</string>
+    <string name="UltraTelHistoryTitle">ប្រវត្តិសារក្នុងឧបករណ៍</string>
+    <string name="UltraTelHistoryDeleted">សារដែលបានលុប</string>
+    <string name="UltraTelHistoryEdited">ការកែសារឡើងវិញ</string>
+    <string name="UltraTelHistoryInfo">រក្សាទុកតែអត្ថបទធម្មតាដោយអ៊ិនគ្រីបលើឧបករណ៍នេះ។ រហូតដល់ 30 ថ្ងៃ ឬ 500 កំណត់ត្រា។ ការបិទជម្រើសនឹងលុបប្រវត្តិរបស់វា។</string>
 </resources>

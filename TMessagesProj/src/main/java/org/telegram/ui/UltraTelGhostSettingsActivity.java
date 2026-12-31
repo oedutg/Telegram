@@ -18,7 +18,7 @@ import java.util.ArrayList;
 
 public class UltraTelGhostSettingsActivity extends UniversalFragment {
     private static final int MASTER = 100, READ = 101, STORY = 102, ONLINE = 103,
-            TYPING = 104, OFFLINE = 105, INTERACT = 106, QUIET = 107, LAST_SEEN = 108;
+            TYPING = 104, OFFLINE = 105, INTERACT = 106, QUIET = 107, LAST_SEEN = 108, HISTORY = 109;
 
     @Override
     protected boolean useSimpleActionBar() {
@@ -76,6 +76,7 @@ public class UltraTelGhostSettingsActivity extends UniversalFragment {
         items.add(UItem.asCheck(QUIET, getString(R.string.UltraTelQuietSend)).setChecked(UltraTelQuietSettings.isEnabled(currentAccount)));
         items.add(UItem.asShadow(getString(R.string.UltraTelQuietSendInfo)));
         items.add(UItem.asButton(LAST_SEEN, getString(R.string.PrivacyLastSeen)));
+        items.add(UItem.asButton(HISTORY, getString(R.string.UltraTelHistoryTitle)));
         items.add(UItem.asShadow(null));
     }
 
@@ -95,6 +96,9 @@ public class UltraTelGhostSettingsActivity extends UniversalFragment {
             case LAST_SEEN:
                 presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_LASTSEEN, true));
                 return;
+            case HISTORY:
+                presentFragment(new UltraTelMessageHistoryActivity(currentAccount));
+                return;
             default: return;
         }
         if (feature != 0) UltraTelGhostConfig.setMask(currentAccount, mask ^ feature);
@@ -106,3 +110,4 @@ public class UltraTelGhostSettingsActivity extends UniversalFragment {
         return false;
     }
 }
+

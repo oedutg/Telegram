@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Automatically go offline</string>
     <string name="UltraTelGhostReadInteract">Mark as read on interaction</string>
     <string name="UltraTelGhostReadInteractInfo">When you send a message or react, send the deferred read receipts for that conversation. Otherwise keep receipts hidden.</string>
+    <string name="UltraTelHistoryTitle">Local message history</string>
+    <string name="UltraTelHistoryDeleted">Deleted messages</string>
+    <string name="UltraTelHistoryEdited">Message edits</string>
+    <string name="UltraTelHistoryInfo">Only ordinary text is stored, encrypted on this device. Up to 30 days or 500 entries. Turning off an option clears its history.</string>
 </resources>

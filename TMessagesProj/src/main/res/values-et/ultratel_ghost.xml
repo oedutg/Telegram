@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Mine automaatselt võrguühenduseta</string>
     <string name="UltraTelGhostReadInteract">Märgi suhtlemisel loetuks</string>
     <string name="UltraTelGhostReadInteractInfo">Kui saadate sõnumi või reageerite, saatke selle vestluse edasilükatud lugemise kinnitused. Vastasel juhul hoidke kviitungid peidetuna.</string>
+    <string name="UltraTelHistoryTitle">Kohalik sõnumiajalugu</string>
+    <string name="UltraTelHistoryDeleted">Kustutatud sõnumid</string>
+    <string name="UltraTelHistoryEdited">Sõnumite muudatused</string>
+    <string name="UltraTelHistoryInfo">Ainult tavaline tekst salvestatakse krüpteeritult sellesse seadmesse. Kuni 30 päeva või 500 kirjet. Valiku väljalülitamine kustutab selle ajaloo.</string>
 </resources>

@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Joan automatikoki konexiorik gabe</string>
     <string name="UltraTelGhostReadInteract">Markatu elkarrekintzan irakurritako gisa</string>
     <string name="UltraTelGhostReadInteractInfo">Mezu bat bidaltzen duzunean edo erreakzionatzen duzunean, bidali elkarrizketa horren irakurketa-agiri atzeratuak. Bestela, gorde ordainagiriak ezkutuan.</string>
+    <string name="UltraTelHistoryTitle">Tokiko mezuen historia</string>
+    <string name="UltraTelHistoryDeleted">Ezabatutako mezuak</string>
+    <string name="UltraTelHistoryEdited">Mezuen edizioak</string>
+    <string name="UltraTelHistoryInfo">Testu arrunta bakarrik gordetzen da enkriptatuta gailu honetan. Gehienez 30 egun edo 500 sarrera. Aukera desaktibatzeak historia ezabatzen du.</string>
 </resources>

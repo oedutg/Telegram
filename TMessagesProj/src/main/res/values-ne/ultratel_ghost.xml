@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">स्वतः अफलाइन जानुहोस्</string>
     <string name="UltraTelGhostReadInteract">अन्तरक्रियामा पढिएको भनी चिन्ह लगाउनुहोस्</string>
     <string name="UltraTelGhostReadInteractInfo">जब तपाइँ सन्देश पठाउनुहुन्छ वा प्रतिक्रिया गर्नुहुन्छ, त्यो कुराकानीको लागि स्थगित पठन रसिदहरू पठाउनुहोस्। अन्यथा रसिदहरू लुकाउनुहोस्।</string>
+    <string name="UltraTelHistoryTitle">स्थानीय सन्देश इतिहास</string>
+    <string name="UltraTelHistoryDeleted">मेटाइएका सन्देशहरू</string>
+    <string name="UltraTelHistoryEdited">सन्देश सम्पादन</string>
+    <string name="UltraTelHistoryInfo">यस उपकरणमा सामान्य पाठ मात्र इन्क्रिप्ट गरेर राखिन्छ। 30 दिन वा 500 रेकर्डसम्म। विकल्प बन्द गर्दा त्यसको इतिहास मेटिन्छ।</string>
 </resources>

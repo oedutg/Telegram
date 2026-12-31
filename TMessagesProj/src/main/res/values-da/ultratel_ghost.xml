@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Gå automatisk offline</string>
     <string name="UltraTelGhostReadInteract">Markér som læst ved interaktion</string>
     <string name="UltraTelGhostReadInteractInfo">Når du sender en besked eller reagerer, skal du sende de udskudte læsekvitteringer for den samtale. Ellers skal du holde kvitteringer skjult.</string>
+    <string name="UltraTelHistoryTitle">Lokal beskedhistorik</string>
+    <string name="UltraTelHistoryDeleted">Slettede beskeder</string>
+    <string name="UltraTelHistoryEdited">Beskedredigeringer</string>
+    <string name="UltraTelHistoryInfo">Kun almindelig tekst gemmes krypteret på denne enhed. Op til 30 dage eller 500 poster. Når en mulighed slås fra, ryddes dens historik.</string>
 </resources>

@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Samodejno prekini brez povezave</string>
     <string name="UltraTelGhostReadInteract">Označi kot prebrano na interakciji</string>
     <string name="UltraTelGhostReadInteractInfo">Ko pošljete sporočilo ali se odzovete, pošljite odložena potrdila o branju za ta pogovor. V nasprotnem primeru hranite račune skrite.</string>
+    <string name="UltraTelHistoryTitle">Lokalna zgodovina sporočil</string>
+    <string name="UltraTelHistoryDeleted">Izbrisana sporočila</string>
+    <string name="UltraTelHistoryEdited">Urejanja sporočil</string>
+    <string name="UltraTelHistoryInfo">Samo običajno besedilo se šifrirano hrani v tej napravi. Do 30 dni ali 500 zapisov. Izklop možnosti izbriše njeno zgodovino.</string>
 </resources>

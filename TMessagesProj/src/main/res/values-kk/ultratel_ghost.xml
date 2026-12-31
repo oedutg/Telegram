@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Автоматты түрде офлайн режиміне өту</string>
     <string name="UltraTelGhostReadInteract">Өзара әрекеттесу кезінде оқылған деп белгілеңіз</string>
     <string name="UltraTelGhostReadInteractInfo">Хабарлама жібергенде немесе жауап бергенде, сол әңгіме үшін кейінге қалдырылған оқылған түбіртектерді жіберіңіз. Әйтпесе, түбіртектерді жасырыңыз.</string>
+    <string name="UltraTelHistoryTitle">Жергілікті хабар тарихы</string>
+    <string name="UltraTelHistoryDeleted">Жойылған хабарлар</string>
+    <string name="UltraTelHistoryEdited">Хабар өңдеулері</string>
+    <string name="UltraTelHistoryInfo">Тек кәдімгі мәтін осы құрылғыда шифрланып сақталады. 30 күнге немесе 500 жазбаға дейін. Өшіру тарихын тазартады.</string>
 </resources>

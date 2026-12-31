@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">ସ୍ୱୟଂଚାଳିତ ଭାବରେ ଅଫଲାଇନରେ ଯାଆନ୍ତୁ |</string>
     <string name="UltraTelGhostReadInteract">ପାରସ୍ପରିକ କ୍ରିୟା ଉପରେ ପ read ଼ନ୍ତୁ |</string>
     <string name="UltraTelGhostReadInteractInfo">ଯେତେବେଳେ ଆପଣ ଏକ ବାର୍ତ୍ତା ପଠାନ୍ତି କିମ୍ବା ପ୍ରତିକ୍ରିୟା କରନ୍ତି, ସେହି ବାର୍ତ୍ତାଳାପ ପାଇଁ ବିଳମ୍ବିତ ପଠନ ରସିଦ ପଠାନ୍ତୁ | ନଚେତ୍ ରସିଦ ଲୁଚାନ୍ତୁ |</string>
+    <string name="UltraTelHistoryTitle">ସ୍ଥାନୀୟ ବାର୍ତ୍ତା ଇତିହାସ</string>
+    <string name="UltraTelHistoryDeleted">ବିଲୋପିତ ବାର୍ତ୍ତା</string>
+    <string name="UltraTelHistoryEdited">ବାର୍ତ୍ତା ସମ୍ପାଦନା</string>
+    <string name="UltraTelHistoryInfo">କେବଳ ସାଧାରଣ ପାଠ୍ୟ ଏହି ଡିଭାଇସରେ ଏନକ୍ରିପ୍ଟ କରି ରଖାଯାଏ। 30 ଦିନ କିମ୍ବା 500 ରେକର୍ଡ ପର୍ଯ୍ୟନ୍ତ। ବିକଳ୍ପ ବନ୍ଦ କଲେ ଇତିହାସ ବିଲୋପ ହୁଏ।</string>
 </resources>

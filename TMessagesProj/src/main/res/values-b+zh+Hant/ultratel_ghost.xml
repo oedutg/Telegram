@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">自動離線</string>
     <string name="UltraTelGhostReadInteract">互動時標記為已讀</string>
     <string name="UltraTelGhostReadInteractInfo">當您發送訊息或做出反應時，發送該對話的延遲閱讀回執。否則請將收據隱藏起來。</string>
+    <string name="UltraTelHistoryTitle">本機訊息記錄</string>
+    <string name="UltraTelHistoryDeleted">已刪除的訊息</string>
+    <string name="UltraTelHistoryEdited">訊息編輯記錄</string>
+    <string name="UltraTelHistoryInfo">僅將普通文字加密儲存在此裝置。最多 30 天或 500 筆記錄。關閉選項時會清除其記錄。</string>
 </resources>

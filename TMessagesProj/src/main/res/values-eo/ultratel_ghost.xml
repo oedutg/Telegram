@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Aŭtomate malkonektas</string>
     <string name="UltraTelGhostReadInteract">Marku kiel legita pri interago</string>
     <string name="UltraTelGhostReadInteractInfo">Kiam vi sendas mesaĝon aŭ reagas, sendu la prokrastitajn legkvitanojn por tiu konversacio. Alie konservu kvitancojn kaŝitaj.</string>
+    <string name="UltraTelHistoryTitle">Loka mesaĝhistorio</string>
+    <string name="UltraTelHistoryDeleted">Forigitaj mesaĝoj</string>
+    <string name="UltraTelHistoryEdited">Mesaĝaj redaktoj</string>
+    <string name="UltraTelHistoryInfo">Nur ordinara teksto estas ĉifrite konservata en ĉi tiu aparato. Ĝis 30 tagoj aŭ 500 eroj. Malŝalto forigas la historion.</string>
 </resources>

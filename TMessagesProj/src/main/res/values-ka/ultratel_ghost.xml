@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">ავტომატური გადასვლა ხაზგარეშე</string>
     <string name="UltraTelGhostReadInteract">მონიშნეთ როგორც წაკითხული ინტერაქციისას</string>
     <string name="UltraTelGhostReadInteractInfo">როდესაც თქვენ გაგზავნით შეტყობინებას ან რეაგირებთ, გაგზავნეთ გადადებული წაკითხვის ქვითრები ამ საუბრისთვის. წინააღმდეგ შემთხვევაში დამალული ქვითრები.</string>
+    <string name="UltraTelHistoryTitle">შეტყობინებების ადგილობრივი ისტორია</string>
+    <string name="UltraTelHistoryDeleted">წაშლილი შეტყობინებები</string>
+    <string name="UltraTelHistoryEdited">შეტყობინებების ცვლილებები</string>
+    <string name="UltraTelHistoryInfo">მხოლოდ ჩვეულებრივი ტექსტი ინახება დაშიფრულად ამ მოწყობილობაზე. 30 დღემდე ან 500 ჩანაწერამდე. გამორთვა ისტორიას შლის.</string>
 </resources>

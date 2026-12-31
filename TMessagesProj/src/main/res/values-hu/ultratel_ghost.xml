@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Automatikus offline mód</string>
     <string name="UltraTelGhostReadInteract">Megjelölés olvasottként az interakció során</string>
     <string name="UltraTelGhostReadInteractInfo">Amikor üzenetet küld vagy reagál, küldje el az adott beszélgetésre vonatkozó halasztott olvasási nyugtákat. Ellenkező esetben rejtse el a nyugtákat.</string>
+    <string name="UltraTelHistoryTitle">Helyi üzenetelőzmények</string>
+    <string name="UltraTelHistoryDeleted">Törölt üzenetek</string>
+    <string name="UltraTelHistoryEdited">Üzenetszerkesztések</string>
+    <string name="UltraTelHistoryInfo">Csak a szokásos szöveg tárolódik titkosítva ezen az eszközön. Legfeljebb 30 napig vagy 500 bejegyzésig. A kikapcsolás törli az előzményeket.</string>
 </resources>

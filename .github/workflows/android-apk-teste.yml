@@ -6,6 +6,7 @@ on:
     branches:
       - work/ultratel-13.5.0
       - feat/ultratel-ghost-settings
+      - feat/ultratel-message-history
     paths:
       - '.github/workflows/android-apk-teste.yml'
       - 'TMessagesProj/src/main/java/**/UltraTel*.java'
@@ -53,6 +54,10 @@ jobs:
           submodules: recursive
           fetch-depth: 1
           persist-credentials: false
+
+      - name: Validar contrato do histórico local
+        if: github.ref == 'refs/heads/feat/ultratel-message-history'
+        run: python3 scripts/audit_ultratel_history.py
 
       - name: Configurar Java 17
         uses: actions/setup-java@v4
@@ -222,3 +227,4 @@ jobs:
             --title "UltraTel $ULTRATEL_RELEASE_TAG" \
             --notes "$RELEASE_NOTES" \
             --latest
+

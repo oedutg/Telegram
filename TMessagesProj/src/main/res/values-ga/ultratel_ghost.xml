@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Téigh as líne go huathoibríoch</string>
     <string name="UltraTelGhostReadInteract">Marcáil mar léite ar idirghníomhaíocht</string>
     <string name="UltraTelGhostReadInteractInfo">Nuair a sheolann tú teachtaireacht nó nuair a imoibríonn tú, seol na hadmhálacha léite iarchurtha don chomhrá sin. Seachas sin coinnigh admhálacha i bhfolach.</string>
+    <string name="UltraTelHistoryTitle">Stair áitiúil teachtaireachtaí</string>
+    <string name="UltraTelHistoryDeleted">Teachtaireachtaí scriosta</string>
+    <string name="UltraTelHistoryEdited">Eagarthóireachtaí teachtaireachtaí</string>
+    <string name="UltraTelHistoryInfo">Ní stóráiltear ach gnáth-théacs, criptithe ar an ngléas seo. Suas le 30 lá nó 500 iontráil. Glantar an stair nuair a mhúchtar rogha.</string>
 </resources>

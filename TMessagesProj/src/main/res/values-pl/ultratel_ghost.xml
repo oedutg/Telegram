@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Automatycznie przejdź do trybu offline</string>
     <string name="UltraTelGhostReadInteract">Oznacz jako przeczytane podczas interakcji</string>
     <string name="UltraTelGhostReadInteractInfo">Wysyłając wiadomość lub reagując, wyślij potwierdzenia odroczonego przeczytania tej rozmowy. W przeciwnym razie ukryj rachunki.</string>
+    <string name="UltraTelHistoryTitle">Lokalna historia wiadomości</string>
+    <string name="UltraTelHistoryDeleted">Usunięte wiadomości</string>
+    <string name="UltraTelHistoryEdited">Edycje wiadomości</string>
+    <string name="UltraTelHistoryInfo">Tylko zwykły tekst jest zapisywany w postaci zaszyfrowanej na tym urządzeniu. Do 30 dni lub 500 wpisów. Wyłączenie opcji czyści jej historię.</string>
 </resources>

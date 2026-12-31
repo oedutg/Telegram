@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Automatisch offline gehen</string>
     <string name="UltraTelGhostReadInteract">Bei Interaktion als gelesen markieren</string>
     <string name="UltraTelGhostReadInteractInfo">Wenn Sie eine Nachricht senden oder reagieren, senden Sie die verzögerten Lesebestätigungen für diese Konversation. Andernfalls bewahren Sie die Quittungen verborgen auf.</string>
+    <string name="UltraTelHistoryTitle">Lokaler Nachrichtenverlauf</string>
+    <string name="UltraTelHistoryDeleted">Gelöschte Nachrichten</string>
+    <string name="UltraTelHistoryEdited">Nachrichtenänderungen</string>
+    <string name="UltraTelHistoryInfo">Nur gewöhnlicher Text wird verschlüsselt auf diesem Gerät gespeichert. Bis zu 30 Tage oder 500 Einträge. Deaktivieren löscht den jeweiligen Verlauf.</string>
 </resources>

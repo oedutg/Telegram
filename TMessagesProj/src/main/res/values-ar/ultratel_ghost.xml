@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">الانتقال إلى وضع عدم الاتصال تلقائيًا</string>
     <string name="UltraTelGhostReadInteract">وضع علامة كمقروءة عند التفاعل</string>
     <string name="UltraTelGhostReadInteractInfo">عندما ترسل رسالة أو تتفاعل، أرسل إيصالات القراءة المؤجلة لتلك المحادثة. وإلا احتفظ بالإيصالات مخفية.</string>
+    <string name="UltraTelHistoryTitle">سجل الرسائل المحلي</string>
+    <string name="UltraTelHistoryDeleted">الرسائل المحذوفة</string>
+    <string name="UltraTelHistoryEdited">تعديلات الرسائل</string>
+    <string name="UltraTelHistoryInfo">يُحفظ النص العادي فقط بشكل مشفر على هذا الجهاز. حتى 30 يومًا أو 500 سجل. يؤدي إيقاف الخيار إلى مسح سجله.</string>
 </resources>

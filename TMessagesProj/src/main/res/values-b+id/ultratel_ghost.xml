@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Secara otomatis menjadi offline</string>
     <string name="UltraTelGhostReadInteract">Tandai sebagai telah dibaca pada interaksi</string>
     <string name="UltraTelGhostReadInteractInfo">Saat Anda mengirim pesan atau bereaksi, kirimkan tanda terima telah dibaca yang ditangguhkan untuk percakapan tersebut. Jika tidak, sembunyikan tanda terima.</string>
+    <string name="UltraTelHistoryTitle">Riwayat pesan lokal</string>
+    <string name="UltraTelHistoryDeleted">Pesan terhapus</string>
+    <string name="UltraTelHistoryEdited">Edit pesan</string>
+    <string name="UltraTelHistoryInfo">Hanya teks biasa yang disimpan secara terenkripsi di perangkat ini. Maksimal 30 hari atau 500 entri. Menonaktifkan opsi akan menghapus riwayatnya.</string>
 </resources>

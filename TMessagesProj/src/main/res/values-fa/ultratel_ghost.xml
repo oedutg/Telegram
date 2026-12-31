@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">به صورت خودکار آفلاین شوید</string>
     <string name="UltraTelGhostReadInteract">علامت گذاری به عنوان خوانده شده در تعامل</string>
     <string name="UltraTelGhostReadInteractInfo">وقتی پیامی ارسال می‌کنید یا واکنشی نشان می‌دهید، رسیدهای خواندن معوق را برای آن مکالمه ارسال کنید. در غیر این صورت رسیدها را مخفی نگه دارید.</string>
+    <string name="UltraTelHistoryTitle">تاریخچهٔ محلی پیام‌ها</string>
+    <string name="UltraTelHistoryDeleted">پیام‌های حذف‌شده</string>
+    <string name="UltraTelHistoryEdited">ویرایش پیام‌ها</string>
+    <string name="UltraTelHistoryInfo">فقط متن عادی به‌صورت رمزگذاری‌شده روی این دستگاه ذخیره می‌شود. تا 30 روز یا 500 رکورد. خاموش کردن گزینه تاریخچهٔ آن را پاک می‌کند.</string>
 </resources>

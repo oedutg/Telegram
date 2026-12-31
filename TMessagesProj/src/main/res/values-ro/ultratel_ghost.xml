@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Deconectați automat</string>
     <string name="UltraTelGhostReadInteract">Marcați ca citit la interacțiune</string>
     <string name="UltraTelGhostReadInteractInfo">Când trimiteți un mesaj sau reacționați, trimiteți confirmarea de citire amânată pentru acea conversație. În caz contrar, păstrați chitanțele ascunse.</string>
+    <string name="UltraTelHistoryTitle">Istoricul local al mesajelor</string>
+    <string name="UltraTelHistoryDeleted">Mesaje șterse</string>
+    <string name="UltraTelHistoryEdited">Editări ale mesajelor</string>
+    <string name="UltraTelHistoryInfo">Doar textul obișnuit este stocat criptat pe acest dispozitiv. Până la 30 de zile sau 500 de înregistrări. Dezactivarea unei opțiuni șterge istoricul ei.</string>
 </resources>

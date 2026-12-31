@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Dil automatikisht jashtë linje</string>
     <string name="UltraTelGhostReadInteract">Shënoni si të lexuar në ndërveprim</string>
     <string name="UltraTelGhostReadInteractInfo">Kur dërgoni një mesazh ose reagoni, dërgoni faturat e leximit të shtyrë për atë bisedë. Përndryshe, mbajini të fshehura faturat.</string>
+    <string name="UltraTelHistoryTitle">Historiku lokal i mesazheve</string>
+    <string name="UltraTelHistoryDeleted">Mesazhe të fshira</string>
+    <string name="UltraTelHistoryEdited">Ndryshime mesazhesh</string>
+    <string name="UltraTelHistoryInfo">Ruhet vetëm tekst i zakonshëm, i enkriptuar në këtë pajisje. Deri në 30 ditë ose 500 regjistrime. Çaktivizimi fshin historikun e opsionit.</string>
 </resources>

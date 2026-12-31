@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">自動的にオフラインになる</string>
     <string name="UltraTelGhostReadInteract">インタラクション時に既読としてマークする</string>
     <string name="UltraTelGhostReadInteractInfo">メッセージを送信したり、反応したりするときに、その会話の遅延開封確認を送信します。それ以外の場合は、領収書を隠しておいてください。</string>
+    <string name="UltraTelHistoryTitle">ローカルメッセージ履歴</string>
+    <string name="UltraTelHistoryDeleted">削除されたメッセージ</string>
+    <string name="UltraTelHistoryEdited">メッセージ編集履歴</string>
+    <string name="UltraTelHistoryInfo">通常のテキストのみをこの端末に暗号化して保存します。最大30日または500件。オプションをオフにすると履歴が消去されます。</string>
 </resources>

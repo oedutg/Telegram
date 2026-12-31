@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Ga automatisch offline</string>
     <string name="UltraTelGhostReadInteract">Markeer als gelezen bij interactie</string>
     <string name="UltraTelGhostReadInteractInfo">Wanneer u een bericht verzendt of reageert, verzendt u de uitgestelde leesbevestigingen voor dat gesprek. Houd de bonnetjes anders verborgen.</string>
+    <string name="UltraTelHistoryTitle">Lokale berichtgeschiedenis</string>
+    <string name="UltraTelHistoryDeleted">Verwijderde berichten</string>
+    <string name="UltraTelHistoryEdited">Berichtbewerkingen</string>
+    <string name="UltraTelHistoryInfo">Alleen gewone tekst wordt versleuteld op dit apparaat opgeslagen. Tot 30 dagen of 500 items. Uitschakelen wist de geschiedenis van de optie.</string>
 </resources>

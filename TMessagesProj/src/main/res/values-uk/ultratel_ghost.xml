@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Автоматичний вихід в автономний режим</string>
     <string name="UltraTelGhostReadInteract">Позначити як прочитане під час взаємодії</string>
     <string name="UltraTelGhostReadInteractInfo">Коли ви надсилаєте повідомлення або реагуєте, надсилайте сповіщення про відкладене прочитання для цієї розмови. В іншому випадку тримайте квитанції прихованими.</string>
+    <string name="UltraTelHistoryTitle">Локальна історія повідомлень</string>
+    <string name="UltraTelHistoryDeleted">Видалені повідомлення</string>
+    <string name="UltraTelHistoryEdited">Редагування повідомлень</string>
+    <string name="UltraTelHistoryInfo">Лише звичайний текст зберігається зашифрованим на цьому пристрої. До 30 днів або 500 записів. Вимкнення опції очищає її історію.</string>
 </resources>

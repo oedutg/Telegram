@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Pergi ke luar talian secara automatik</string>
     <string name="UltraTelGhostReadInteract">Tandai sebagai dibaca pada interaksi</string>
     <string name="UltraTelGhostReadInteractInfo">Apabila anda menghantar mesej atau bertindak balas, hantar resit baca tertunda untuk perbualan itu. Jika tidak simpan resit tersembunyi.</string>
+    <string name="UltraTelHistoryTitle">Sejarah mesej setempat</string>
+    <string name="UltraTelHistoryDeleted">Mesej dipadam</string>
+    <string name="UltraTelHistoryEdited">Suntingan mesej</string>
+    <string name="UltraTelHistoryInfo">Hanya teks biasa disimpan secara disulitkan pada peranti ini. Sehingga 30 hari atau 500 rekod. Mematikan pilihan memadam sejarahnya.</string>
 </resources>

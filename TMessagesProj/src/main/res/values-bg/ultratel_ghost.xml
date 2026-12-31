@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Автоматично преминаване офлайн</string>
     <string name="UltraTelGhostReadInteract">Маркирайте като прочетено при взаимодействие</string>
     <string name="UltraTelGhostReadInteractInfo">Когато изпратите съобщение или реагирате, изпратете разписките за отложено четене за този разговор. В противен случай пазете разписките скрити.</string>
+    <string name="UltraTelHistoryTitle">Локална история на съобщенията</string>
+    <string name="UltraTelHistoryDeleted">Изтрити съобщения</string>
+    <string name="UltraTelHistoryEdited">Редакции на съобщения</string>
+    <string name="UltraTelHistoryInfo">Само обикновен текст се съхранява криптирано на това устройство. До 30 дни или 500 записа. Изключването изчиства историята.</string>
 </resources>

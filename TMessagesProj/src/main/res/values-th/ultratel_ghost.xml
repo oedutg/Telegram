@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">ออฟไลน์โดยอัตโนมัติ</string>
     <string name="UltraTelGhostReadInteract">ทำเครื่องหมายว่าอ่านแล้วในการโต้ตอบ</string>
     <string name="UltraTelGhostReadInteractInfo">เมื่อคุณส่งข้อความหรือโต้ตอบ ให้ส่งใบตอบรับการอ่านที่เลื่อนออกไปสำหรับการสนทนานั้น มิฉะนั้นให้ซ่อนใบเสร็จรับเงินไว้</string>
+    <string name="UltraTelHistoryTitle">ประวัติข้อความในเครื่อง</string>
+    <string name="UltraTelHistoryDeleted">ข้อความที่ถูกลบ</string>
+    <string name="UltraTelHistoryEdited">ประวัติการแก้ไขข้อความ</string>
+    <string name="UltraTelHistoryInfo">เก็บเฉพาะข้อความธรรมดาแบบเข้ารหัสไว้ในอุปกรณ์นี้ สูงสุด 30 วันหรือ 500 รายการ การปิดตัวเลือกจะล้างประวัติของตัวเลือกนั้น</string>
 </resources>

@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">자동으로 오프라인으로 전환</string>
     <string name="UltraTelGhostReadInteract">상호작용 시 읽음으로 표시</string>
     <string name="UltraTelGhostReadInteractInfo">메시지를 보내거나 반응할 때 해당 대화에 대한 지연된 읽음 확인을 보냅니다. 그렇지 않으면 영수증을 숨겨두세요.</string>
+    <string name="UltraTelHistoryTitle">기기 내 메시지 기록</string>
+    <string name="UltraTelHistoryDeleted">삭제된 메시지</string>
+    <string name="UltraTelHistoryEdited">메시지 수정 기록</string>
+    <string name="UltraTelHistoryInfo">일반 텍스트만 이 기기에 암호화하여 저장합니다. 최대 30일 또는 500개 기록. 옵션을 끄면 해당 기록이 삭제됩니다.</string>
 </resources>

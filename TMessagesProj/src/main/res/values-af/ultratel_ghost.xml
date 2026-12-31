@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Gaan outomaties vanlyn</string>
     <string name="UltraTelGhostReadInteract">Merk as gelees oor interaksie</string>
     <string name="UltraTelGhostReadInteractInfo">Wanneer jy \'n boodskap stuur of reageer, stuur die uitgestelde leeskwitansies vir daardie gesprek. Andersins hou kwitansies versteek.</string>
+    <string name="UltraTelHistoryTitle">Plaaslike boodskapgeskiedenis</string>
+    <string name="UltraTelHistoryDeleted">Geskrapte boodskappe</string>
+    <string name="UltraTelHistoryEdited">Boodskapwysigings</string>
+    <string name="UltraTelHistoryInfo">Slegs gewone teks word geïnkripteer op hierdie toestel gestoor. Tot 30 dae of 500 inskrywings. Afskakel vee die geskiedenis uit.</string>
 </resources>

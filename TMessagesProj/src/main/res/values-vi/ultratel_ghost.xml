@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Tự động ngoại tuyến</string>
     <string name="UltraTelGhostReadInteract">Đánh dấu là đã đọc khi tương tác</string>
     <string name="UltraTelGhostReadInteractInfo">Khi bạn gửi tin nhắn hoặc phản hồi, hãy gửi biên nhận đã đọc hoãn lại cho cuộc trò chuyện đó. Nếu không hãy giấu biên lai.</string>
+    <string name="UltraTelHistoryTitle">Lịch sử tin nhắn cục bộ</string>
+    <string name="UltraTelHistoryDeleted">Tin nhắn đã xóa</string>
+    <string name="UltraTelHistoryEdited">Lịch sử chỉnh sửa tin nhắn</string>
+    <string name="UltraTelHistoryInfo">Chỉ văn bản thông thường được lưu mã hóa trên thiết bị này. Tối đa 30 ngày hoặc 500 mục. Tắt tùy chọn sẽ xóa lịch sử của tùy chọn đó.</string>
 </resources>

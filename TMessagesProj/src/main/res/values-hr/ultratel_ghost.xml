@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Automatski idi izvan mreže</string>
     <string name="UltraTelGhostReadInteract">Označi kao pročitano na interakciji</string>
     <string name="UltraTelGhostReadInteractInfo">Kada pošaljete poruku ili reagirate, pošaljite odgođene potvrde čitanja za taj razgovor. U suprotnom čuvajte račune skrivene.</string>
+    <string name="UltraTelHistoryTitle">Lokalna povijest poruka</string>
+    <string name="UltraTelHistoryDeleted">Izbrisane poruke</string>
+    <string name="UltraTelHistoryEdited">Uređivanja poruka</string>
+    <string name="UltraTelHistoryInfo">Samo se običan tekst pohranjuje šifrirano na ovom uređaju. Do 30 dana ili 500 zapisa. Isključivanje opcije briše njezinu povijest.</string>
 </resources>

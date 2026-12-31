@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">အလိုအလျောက် အော့ဖ်လိုင်းသွားပါ။</string>
     <string name="UltraTelGhostReadInteract">အပြန်အလှန်တုံ့ပြန်မှုအပေါ် ဖတ်ရန်အဖြစ် အမှတ်အသားပြုပါ။</string>
     <string name="UltraTelGhostReadInteractInfo">မက်ဆေ့ချ်ပို့သည့်အခါ သို့မဟုတ် တုံ့ပြန်သည့်အခါ၊ ထိုစကားဝိုင်းအတွက် ရွှေ့ဆိုင်းထားသော ပြေစာများကို ပေးပို့ပါ။ မဟုတ်ပါက ဖြတ်ပိုင်းများကို ဝှက်ထားပါ။</string>
+    <string name="UltraTelHistoryTitle">စက်တွင်း မက်ဆေ့ချ်မှတ်တမ်း</string>
+    <string name="UltraTelHistoryDeleted">ဖျက်ထားသော မက်ဆေ့ချ်များ</string>
+    <string name="UltraTelHistoryEdited">မက်ဆေ့ချ် ပြင်ဆင်မှုများ</string>
+    <string name="UltraTelHistoryInfo">သာမန်စာသားကိုသာ ဤစက်တွင် ကုဒ်ဝှက်၍ သိမ်းဆည်းသည်။ 30 ရက် သို့မဟုတ် မှတ်တမ်း 500 အထိ။ ရွေးချယ်မှုကို ပိတ်လျှင် မှတ်တမ်းရှင်းမည်။</string>
 </resources>

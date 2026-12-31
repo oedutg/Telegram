@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Går automatiskt offline</string>
     <string name="UltraTelGhostReadInteract">Markera som läst vid interaktion</string>
     <string name="UltraTelGhostReadInteractInfo">När du skickar ett meddelande eller reagerar, skicka de uppskjutna läskvittonna för den konversationen. Håll annars kvitton dolda.</string>
+    <string name="UltraTelHistoryTitle">Lokal meddelandehistorik</string>
+    <string name="UltraTelHistoryDeleted">Raderade meddelanden</string>
+    <string name="UltraTelHistoryEdited">Meddelanderedigeringar</string>
+    <string name="UltraTelHistoryInfo">Endast vanlig text lagras krypterat på den här enheten. Upp till 30 dagar eller 500 poster. När ett alternativ stängs av rensas dess historik.</string>
 </resources>

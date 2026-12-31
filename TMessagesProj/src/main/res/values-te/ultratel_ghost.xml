@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">స్వయంచాలకంగా ఆఫ్‌లైన్‌కి వెళ్లండి</string>
     <string name="UltraTelGhostReadInteract">పరస్పర చర్యలో చదివినట్లుగా గుర్తు పెట్టండి</string>
     <string name="UltraTelGhostReadInteractInfo">మీరు సందేశాన్ని పంపినప్పుడు లేదా ప్రతిస్పందించినప్పుడు, ఆ సంభాషణ కోసం వాయిదా వేసిన రీడ్ రసీదులను పంపండి. లేకుంటే రశీదులను దాచి ఉంచుకోండి.</string>
+    <string name="UltraTelHistoryTitle">స్థానిక సందేశ చరిత్ర</string>
+    <string name="UltraTelHistoryDeleted">తొలగించిన సందేశాలు</string>
+    <string name="UltraTelHistoryEdited">సందేశ సవరణలు</string>
+    <string name="UltraTelHistoryInfo">సాధారణ వచనం మాత్రమే ఈ పరికరంలో ఎన్‌క్రిప్ట్ చేసి నిల్వ చేయబడుతుంది. 30 రోజులు లేదా 500 రికార్డుల వరకు. ఎంపికను ఆపితే దాని చరిత్ర తొలగుతుంది.</string>
 </resources>

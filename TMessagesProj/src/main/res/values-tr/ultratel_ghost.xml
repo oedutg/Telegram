@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Otomatik olarak çevrimdışı ol</string>
     <string name="UltraTelGhostReadInteract">Etkileşimde okundu olarak işaretle</string>
     <string name="UltraTelGhostReadInteractInfo">Bir mesaj gönderdiğinizde veya tepki verdiğinizde, o konuşmaya ilişkin ertelenmiş okundu bilgilerini gönderin. Aksi takdirde makbuzları gizli tutun.</string>
+    <string name="UltraTelHistoryTitle">Yerel mesaj geçmişi</string>
+    <string name="UltraTelHistoryDeleted">Silinen mesajlar</string>
+    <string name="UltraTelHistoryEdited">Mesaj düzenlemeleri</string>
+    <string name="UltraTelHistoryInfo">Yalnızca normal metin bu cihazda şifrelenmiş olarak saklanır. En fazla 30 gün veya 500 kayıt. Seçeneği kapatmak geçmişini temizler.</string>
 </resources>

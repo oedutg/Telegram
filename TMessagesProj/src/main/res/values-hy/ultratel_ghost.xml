@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Ավտոմատ անցանց անցանց</string>
     <string name="UltraTelGhostReadInteract">Նշել որպես կարդացված փոխազդեցության վրա</string>
     <string name="UltraTelGhostReadInteractInfo">Երբ հաղորդագրություն եք ուղարկում կամ արձագանքում, ուղարկեք այդ խոսակցության հետաձգված ընթերցման անդորրագրերը: Հակառակ դեպքում անդորրագրերը թաքցրեք:</string>
+    <string name="UltraTelHistoryTitle">Հաղորդագրությունների տեղային պատմություն</string>
+    <string name="UltraTelHistoryDeleted">Ջնջված հաղորդագրություններ</string>
+    <string name="UltraTelHistoryEdited">Հաղորդագրությունների խմբագրումներ</string>
+    <string name="UltraTelHistoryInfo">Միայն սովորական տեքստն է ծածկագրված պահվում այս սարքում։ Մինչև 30 օր կամ 500 գրառում։ Անջատումը մաքրում է պատմությունը։</string>
 </resources>

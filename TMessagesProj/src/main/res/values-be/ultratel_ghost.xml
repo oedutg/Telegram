@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Аўтаматычны выхад у аўтаномны рэжым</string>
     <string name="UltraTelGhostReadInteract">Пазначыць як прачытанае пры ўзаемадзеянні</string>
     <string name="UltraTelGhostReadInteractInfo">Калі вы адпраўляеце паведамленне або рэагуеце, адпраўляйце адкладзеныя пасведчанні аб прачытанні гэтай размовы. У адваротным выпадку захоўвайце квітанцыі схаванымі.</string>
+    <string name="UltraTelHistoryTitle">Лакальная гісторыя паведамленняў</string>
+    <string name="UltraTelHistoryDeleted">Выдаленыя паведамленні</string>
+    <string name="UltraTelHistoryEdited">Рэдагаванне паведамленняў</string>
+    <string name="UltraTelHistoryInfo">Захоўваецца толькі звычайны тэкст у зашыфраваным выглядзе на гэтай прыладзе. Да 30 дзён або 500 запісаў. Адключэнне ачышчае гісторыю.</string>
 </resources>

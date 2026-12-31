@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">स्वचालित रूप से ऑफ़लाइन हो जाएं</string>
     <string name="UltraTelGhostReadInteract">इंटरैक्शन पर पढ़ा गया के रूप में चिह्नित करें</string>
     <string name="UltraTelGhostReadInteractInfo">जब आप कोई संदेश भेजते हैं या प्रतिक्रिया देते हैं, तो उस वार्तालाप के लिए स्थगित पठन रसीदें भेजें। अन्यथा रसीदें छिपाकर रखें।</string>
+    <string name="UltraTelHistoryTitle">स्थानीय संदेश इतिहास</string>
+    <string name="UltraTelHistoryDeleted">हटाए गए संदेश</string>
+    <string name="UltraTelHistoryEdited">संदेश संपादन</string>
+    <string name="UltraTelHistoryInfo">केवल सामान्य टेक्स्ट इस डिवाइस पर एन्क्रिप्ट करके रखा जाता है। अधिकतम 30 दिन या 500 रिकॉर्ड। विकल्प बंद करने से उसका इतिहास मिट जाता है।</string>
 </resources>

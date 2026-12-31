@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಫ್‌ಲೈನ್‌ಗೆ ಹೋಗಿ</string>
     <string name="UltraTelGhostReadInteract">ಪರಸ್ಪರ ಕ್ರಿಯೆಯಲ್ಲಿ ಓದಿದಂತೆ ಗುರುತಿಸಿ</string>
     <string name="UltraTelGhostReadInteractInfo">ನೀವು ಸಂದೇಶವನ್ನು ಕಳುಹಿಸಿದಾಗ ಅಥವಾ ಪ್ರತಿಕ್ರಿಯಿಸಿದಾಗ, ಆ ಸಂಭಾಷಣೆಗಾಗಿ ಮುಂದೂಡಲ್ಪಟ್ಟ ಓದಿದ ರಸೀದಿಗಳನ್ನು ಕಳುಹಿಸಿ. ಇಲ್ಲದಿದ್ದರೆ ರಸೀದಿಗಳನ್ನು ಮರೆಮಾಡಿ.</string>
+    <string name="UltraTelHistoryTitle">ಸ್ಥಳೀಯ ಸಂದೇಶ ಇತಿಹಾಸ</string>
+    <string name="UltraTelHistoryDeleted">ಅಳಿಸಲಾದ ಸಂದೇಶಗಳು</string>
+    <string name="UltraTelHistoryEdited">ಸಂದೇಶ ಸಂಪಾದನೆಗಳು</string>
+    <string name="UltraTelHistoryInfo">ಸಾಮಾನ್ಯ ಪಠ್ಯವನ್ನು ಮಾತ್ರ ಈ ಸಾಧನದಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಉಳಿಸಲಾಗುತ್ತದೆ. 30 ದಿನ ಅಥವಾ 500 ದಾಖಲೆಗಳವರೆಗೆ. ಆಯ್ಕೆ ಆಫ್ ಮಾಡಿದರೆ ಅದರ ಇತಿಹಾಸ ಅಳಿಯುತ್ತದೆ.</string>
 </resources>

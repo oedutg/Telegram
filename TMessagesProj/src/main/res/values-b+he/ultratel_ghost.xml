@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">יציאה אוטומטית למצב לא מקוון</string>
     <string name="UltraTelGhostReadInteract">סמן כנקראה באינטראקציה</string>
     <string name="UltraTelGhostReadInteractInfo">כאשר אתה שולח הודעה או מגיב, שלח את אישורי הקריאה הדחויים עבור אותה שיחה. אחרת יש להסתיר קבלות.</string>
+    <string name="UltraTelHistoryTitle">היסטוריית הודעות מקומית</string>
+    <string name="UltraTelHistoryDeleted">הודעות שנמחקו</string>
+    <string name="UltraTelHistoryEdited">עריכות הודעות</string>
+    <string name="UltraTelHistoryInfo">רק טקסט רגיל נשמר בהצפנה במכשיר זה. עד 30 ימים או 500 רשומות. כיבוי אפשרות מוחק את ההיסטוריה שלה.</string>
 </resources>

@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Nenda nje ya mtandao kiotomatiki</string>
     <string name="UltraTelGhostReadInteract">Weka alama kuwa imesomwa kwenye mwingiliano</string>
     <string name="UltraTelGhostReadInteractInfo">Unapotuma ujumbe au kujibu, tuma risiti za usomaji zilizoahirishwa kwa mazungumzo hayo. Vinginevyo ficha risiti.</string>
+    <string name="UltraTelHistoryTitle">Historia ya ujumbe kwenye kifaa</string>
+    <string name="UltraTelHistoryDeleted">Ujumbe uliofutwa</string>
+    <string name="UltraTelHistoryEdited">Mabadiliko ya ujumbe</string>
+    <string name="UltraTelHistoryInfo">Maandishi ya kawaida pekee huhifadhiwa kwa usimbaji fiche kwenye kifaa hiki. Hadi siku 30 au rekodi 500. Kuzima chaguo hufuta historia yake.</string>
 </resources>

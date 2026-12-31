@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Vai offline automaticamente</string>
     <string name="UltraTelGhostReadInteract">Contrassegna come letto nell\'interazione</string>
     <string name="UltraTelGhostReadInteractInfo">Quando invii un messaggio o reagisci, invia le conferme di lettura differita per quella conversazione. Altrimenti tieni nascoste le ricevute.</string>
+    <string name="UltraTelHistoryTitle">Cronologia locale dei messaggi</string>
+    <string name="UltraTelHistoryDeleted">Messaggi eliminati</string>
+    <string name="UltraTelHistoryEdited">Modifiche dei messaggi</string>
+    <string name="UltraTelHistoryInfo">Solo il testo normale viene conservato cifrato su questo dispositivo. Fino a 30 giorni o 500 voci. Disattivare un’opzione cancella la sua cronologia.</string>
 </resources>

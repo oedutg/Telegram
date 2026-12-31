@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Automatically go offline</string>
     <string name="UltraTelGhostReadInteract">Atzīmēt kā lasītu mijiedarbībā</string>
     <string name="UltraTelGhostReadInteractInfo">When you send a message or react, send the deferred read receipts for that conversation. Pretējā gadījumā paslēpiet kvītis.</string>
+    <string name="UltraTelHistoryTitle">Vietējā ziņojumu vēsture</string>
+    <string name="UltraTelHistoryDeleted">Izdzēstie ziņojumi</string>
+    <string name="UltraTelHistoryEdited">Ziņojumu labojumi</string>
+    <string name="UltraTelHistoryInfo">Tikai parasts teksts tiek šifrēti glabāts šajā ierīcē. Līdz 30 dienām vai 500 ierakstiem. Izslēdzot opciju, tās vēsture tiek dzēsta.</string>
 </resources>

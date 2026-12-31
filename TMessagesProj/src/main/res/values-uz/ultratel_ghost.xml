@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Avtomatik ravishda oflayn rejimga o\'tish</string>
     <string name="UltraTelGhostReadInteract">O\'zaro aloqada o\'qilgan deb belgilang</string>
     <string name="UltraTelGhostReadInteractInfo">Xabar yuborganingizda yoki munosabat bildirganingizda, o\'sha suhbat uchun kechiktirilgan o\'qish kvitansiyasini yuboring. Aks holda, kvitansiyalarni yashirib qo\'ying.</string>
+    <string name="UltraTelHistoryTitle">Mahalliy xabarlar tarixi</string>
+    <string name="UltraTelHistoryDeleted">Oʻchirilgan xabarlar</string>
+    <string name="UltraTelHistoryEdited">Xabar tahrirlari</string>
+    <string name="UltraTelHistoryInfo">Faqat oddiy matn ushbu qurilmada shifrlangan holda saqlanadi. 30 kun yoki 500 yozuvgacha. Tanlovni oʻchirish tarixini tozalaydi.</string>
 </resources>

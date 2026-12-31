@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">በራስ-ሰር ከመስመር ውጭ ይሂዱ</string>
     <string name="UltraTelGhostReadInteract">መስተጋብር ላይ እንደተነበበ ምልክት አድርግበት</string>
     <string name="UltraTelGhostReadInteractInfo">መልእክት ስትልኩ ወይም ምላሽ ስትሰጡ፣ ለዚያ ውይይት የዘገዩትን የተነበቡ ደረሰኞች ይላኩ። አለበለዚያ ደረሰኞች ተደብቀዋል.</string>
+    <string name="UltraTelHistoryTitle">የአካባቢ መልዕክት ታሪክ</string>
+    <string name="UltraTelHistoryDeleted">የተሰረዙ መልዕክቶች</string>
+    <string name="UltraTelHistoryEdited">የመልዕክት ለውጦች</string>
+    <string name="UltraTelHistoryInfo">መደበኛ ጽሑፍ ብቻ በዚህ መሣሪያ ላይ ተመስጥሮ ይቀመጣል። እስከ 30 ቀናት ወይም 500 ግቤቶች። አማራጩን ማጥፋት ታሪኩን ይሰርዛል።</string>
 </resources>

@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Desconectar automaticamente</string>
     <string name="UltraTelGhostReadInteract">Marcar como lido na interacción</string>
     <string name="UltraTelGhostReadInteractInfo">Cando envías unha mensaxe ou reaccionas, envía as confirmacións de lectura aprazadas para esa conversación. En caso contrario, mantén ocultos os recibos.</string>
+    <string name="UltraTelHistoryTitle">Historial local de mensaxes</string>
+    <string name="UltraTelHistoryDeleted">Mensaxes eliminadas</string>
+    <string name="UltraTelHistoryEdited">Edicións de mensaxes</string>
+    <string name="UltraTelHistoryInfo">Só se garda texto normal, cifrado neste dispositivo. Ata 30 días ou 500 entradas. Ao desactivar unha opción bórrase o seu historial.</string>
 </resources>

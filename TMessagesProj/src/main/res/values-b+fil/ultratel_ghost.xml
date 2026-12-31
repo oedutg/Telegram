@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Awtomatikong mag-offline</string>
     <string name="UltraTelGhostReadInteract">Markahan bilang nabasa sa pakikipag-ugnayan</string>
     <string name="UltraTelGhostReadInteractInfo">Kapag nagpadala ka ng mensahe o nag-react, ipadala ang mga ipinagpaliban na read receipts para sa pag-uusap na iyon. Kung hindi, panatilihing nakatago ang mga resibo.</string>
+    <string name="UltraTelHistoryTitle">Lokal na kasaysayan ng mensahe</string>
+    <string name="UltraTelHistoryDeleted">Mga binurang mensahe</string>
+    <string name="UltraTelHistoryEdited">Mga na-edit na mensahe</string>
+    <string name="UltraTelHistoryInfo">Ordinaryong text lang ang naka-encrypt na iniimbak sa device na ito. Hanggang 30 araw o 500 tala. Buburahin ang kasaysayan kapag in-off ang opsyon.</string>
 </resources>

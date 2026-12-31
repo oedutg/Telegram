@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Automatiškai atsijungti</string>
     <string name="UltraTelGhostReadInteract">Pažymėti kaip skaitytą sąveikoje</string>
     <string name="UltraTelGhostReadInteractInfo">Kai siunčiate pranešimą arba reaguojate, išsiųskite to pokalbio atidėto skaitymo kvitus. Kitu atveju kvitus slėpkite.</string>
+    <string name="UltraTelHistoryTitle">Vietinė žinučių istorija</string>
+    <string name="UltraTelHistoryDeleted">Ištrintos žinutės</string>
+    <string name="UltraTelHistoryEdited">Žinučių pakeitimai</string>
+    <string name="UltraTelHistoryInfo">Tik įprastas tekstas saugomas šifruotai šiame įrenginyje. Iki 30 dienų arba 500 įrašų. Išjungus parinktį jos istorija išvaloma.</string>
 </resources>

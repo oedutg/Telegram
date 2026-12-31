@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Awtomatiki usulda işlemeýär</string>
     <string name="UltraTelGhostReadInteract">Özara täsir edişinde okaň</string>
     <string name="UltraTelGhostReadInteractInfo">Habar ibereniňizde ýa-da reaksiýa bereniňizde, şol söhbetdeşlik üçin yza süýşürilen kwitansiýalary iberiň. Otherwiseogsam kwitansiýalary gizläň.</string>
+    <string name="UltraTelHistoryTitle">Ýerli habar taryhy</string>
+    <string name="UltraTelHistoryDeleted">Öçürilen habarlar</string>
+    <string name="UltraTelHistoryEdited">Habar düzedişleri</string>
+    <string name="UltraTelHistoryInfo">Diňe adaty tekst bu enjamda şifrlenen görnüşde saklanýar. 30 güne ýa-da 500 ýazga çenli. Saýlawy öçürmek taryhyny arassalaýar.</string>
 </resources>

@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">Automaticky přejít do režimu offline</string>
     <string name="UltraTelGhostReadInteract">Označit jako přečtené při interakci</string>
     <string name="UltraTelGhostReadInteractInfo">Když odešlete zprávu nebo zareagujete, odešlete odložené potvrzení o přečtení dané konverzace. Jinak schovejte účtenky.</string>
+    <string name="UltraTelHistoryTitle">Místní historie zpráv</string>
+    <string name="UltraTelHistoryDeleted">Smazané zprávy</string>
+    <string name="UltraTelHistoryEdited">Úpravy zpráv</string>
+    <string name="UltraTelHistoryInfo">Pouze běžný text se ukládá zašifrovaně v tomto zařízení. Až 30 dní nebo 500 záznamů. Vypnutí možnosti vymaže její historii.</string>
 </resources>

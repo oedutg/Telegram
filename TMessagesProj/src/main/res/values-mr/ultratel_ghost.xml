@@ -12,4 +12,8 @@
     <string name="UltraTelGhostAutoOffline">आपोआप ऑफलाइन जा</string>
     <string name="UltraTelGhostReadInteract">परस्परसंवादावर वाचले म्हणून चिन्हांकित करा</string>
     <string name="UltraTelGhostReadInteractInfo">तुम्ही संदेश पाठवता किंवा प्रतिक्रिया देता, तेव्हा त्या संभाषणासाठी स्थगित वाचलेल्या पावत्या पाठवा. अन्यथा पावत्या लपवून ठेवा.</string>
+    <string name="UltraTelHistoryTitle">स्थानिक संदेश इतिहास</string>
+    <string name="UltraTelHistoryDeleted">हटवलेले संदेश</string>
+    <string name="UltraTelHistoryEdited">संदेश संपादने</string>
+    <string name="UltraTelHistoryInfo">केवळ साधा मजकूर या डिव्हाइसवर एन्क्रिप्ट करून साठवला जातो. 30 दिवस किंवा 500 नोंदींपर्यंत. पर्याय बंद केल्यावर त्याचा इतिहास मिटतो.</string>
 </resources>
