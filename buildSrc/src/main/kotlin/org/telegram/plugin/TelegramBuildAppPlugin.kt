@@ -65,19 +65,19 @@ class TelegramBuildAppPlugin : Plugin<Project> {
             ) {
                 stringsXml.from(
                     telegramModule.fileTree("src/main/res/values") {
-                        include("strings.xml", "ultratel_updater.xml", "ultratel_messages.xml")
+                        include("strings.xml", "ultratel_updater.xml", "ultratel_messages.xml", "ultratel_ghost.xml")
                     },
                     project.fileTree("src/main/res/values") {
-                        include("strings.xml", "ultratel_updater.xml", "ultratel_messages.xml")
+                        include("strings.xml", "ultratel_updater.xml", "ultratel_messages.xml", "ultratel_ghost.xml")
                     }
                 )
 
                 localizationFiles.from(
                     telegramModule.fileTree("src/main/res") {
-                        include("values-*/strings.xml", "values-*/ultratel_updater.xml", "values-*/ultratel_messages.xml")
+                        include("values-*/strings.xml", "values-*/ultratel_updater.xml", "values-*/ultratel_messages.xml", "values-*/ultratel_ghost.xml")
                     },
                     project.fileTree("src/main/res") {
-                        include("values-*/strings.xml", "values-*/ultratel_updater.xml", "values-*/ultratel_messages.xml")
+                        include("values-*/strings.xml", "values-*/ultratel_updater.xml", "values-*/ultratel_messages.xml", "values-*/ultratel_ghost.xml")
                     }
                 )
 
