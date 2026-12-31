@@ -40,6 +40,8 @@ public final class UltraTelMessageHistory {
     public static final class Entry {
         public final long dialogId, time;
         public final int messageId, kind, version;
+        public int sentAt;
+        public boolean outgoing;
         public final String chat, text;
         public String mediaName="", mime="", assetId="";
         private String mediaReference="";
@@ -54,6 +56,7 @@ public final class UltraTelMessageHistory {
         Entry(JSONObject o) throws Exception {
             this(o.getLong("dialog"), o.getInt("message"), o.getInt("kind"),
                 o.optInt("version"), o.getLong("time"), o.getString("chat"), o.getString("text"));
+            sentAt=o.optInt("sentAt",0); outgoing=o.optBoolean("outgoing",false);
             mediaName=o.optString("mediaName",""); mime=o.optString("mime","");
             assetId=o.optString("assetId",""); mediaBytes=o.optLong("mediaBytes",0);
             mediaReference=o.optString("reference","");
@@ -61,6 +64,7 @@ public final class UltraTelMessageHistory {
         JSONObject json() throws Exception {
             return new JSONObject().put("dialog",dialogId).put("message",messageId)
                 .put("kind",kind).put("version",version).put("time",time).put("chat",chat).put("text",text)
+                .put("sentAt",sentAt).put("outgoing",outgoing)
                 .put("mediaName",mediaName).put("mime",mime).put("assetId",assetId).put("mediaBytes",mediaBytes).put("reference",mediaReference);
         }
     }
@@ -287,6 +291,7 @@ public final class UltraTelMessageHistory {
                 String chatName=name(account,dialog);
                 if (chatName==null || chatName.trim().isEmpty())continue;
                 Entry entry=new Entry(dialog,mid,kind,old.edit_date!=0 ? old.edit_date : old.date,System.currentTimeMillis(),chatName,old.message==null?"":old.message);
+                entry.sentAt=old.date; entry.outgoing=old.out;
                 UltraTelHistoryMedia.Candidate candidate=enabled(account,MEDIA)?UltraTelHistoryMedia.candidate(account,old):null;
                 if(candidate!=null){
                     entry.mediaName=candidate.name.length()>200?candidate.name.substring(0,200):candidate.name;

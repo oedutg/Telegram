@@ -73,12 +73,29 @@ for marker in ('chatMode==MODE_DEFAULT','dialog_id>0','currentUser.id==dialog_id
     assert marker in local, marker
 for forbidden in ('messages.add(', 'messagesDict[0].put(', 'new MessageObject(', 'sendRequest(', 'markDialogAsRead'):
     assert forbidden not in local, forbidden
-assert 'rowCount = ultraTelLocalCount;' in chat
-assert 'messagesStartRow = ultraTelLocalCount;' in chat
-assert 'return Long.MIN_VALUE+ultraTelHistoryRows.get(position).messageId;' in chat
+assert 'UltraTelHistoryPlacement.anchor(ids,dates,groups,entry.messageId,entry.sentAt' in chat
+assert 'ultraTelDisplayToNative[display]=-1' in chat
+assert 'bindNativeViewHolder(holder,nativePosition(position));' in chat
+assert 'return Long.MIN_VALUE+local.messageId;' in chat
+assert 'entry.sentAt=old.date; entry.outgoing=old.out;' in history
+assert 'if (ultraTelFullUpdate()) return;' in chat
+assert 'nativeMessageIndex(position)' in chat
+assert 'ultraTelLocalCount' not in chat
 assert 'holder.itemView instanceof UltraTelDeletedMessageCell' in chat
 assert 'ultraTelOpenHistoryMedia(e,true)' in chat and 'ultraTelOpenHistoryMedia(entry,false)' in chat
-assert 'R.drawable.msg_delete' in cell and 'R.string.UltraTelHistoryTitle' in cell
+assert 'R.drawable.msg_delete' in cell and 'R.string.UltraTelHistoryDeleted' in cell
+assert 'entry.sentAt*1000L' in cell and 'entry.outgoing?Gravity.RIGHT:Gravity.LEFT' in cell
+assert 'UltraTelHistoryTitle' not in cell
 assert 'attachment.setOnClickListener(null)' in cell
 assert 'new MessageObject(' not in cell and 'sendRequest(' not in cell
-print('UltraTel in-chat deleted archive rows OK: private scope, local-only, icon, explicit media open.')
+print('UltraTel in-chat deleted archive rows OK: chronological position, original time, local-only, icon, explicit media open.')
+# Exercise the real placement function if the runner has a Java compiler.
+import shutil, subprocess, tempfile
+if shutil.which('javac') and shutil.which('java'):
+    with tempfile.TemporaryDirectory() as tmp:
+        src=base/'java/org/telegram/messenger/UltraTelHistoryPlacement.java'
+        test=root/'scripts/UltraTelHistoryPlacementTest.java'
+        subprocess.run(['javac','-d',tmp,str(src),str(test)],check=True)
+        subprocess.run(['java','-cp',tmp,'UltraTelHistoryPlacementTest'],check=True)
+else:
+    print('Java placement test pending: JDK not available in this environment.')
