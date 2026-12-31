@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Hayalet Modu</string>
+    <string name="UltraTelGhostModeSubtitle">Gizlilik ve sessiz gönderme</string>
+    <string name="UltraTelGhostPrivacyInfo">Resmi Telegram gizlilik ayarlarını kullanın. Mesajları ve hikayeleri okumak, yazmak ve çevrimiçi durum normal Telegram davranışını izler.</string>
+    <string name="UltraTelQuietSend">Her zaman sessizce gönder</string>
+    <string name="UltraTelQuietSendInfo">Bu hesaptaki alıcılara desteklenen mesajları ve iletmeleri sessiz olarak gönderin. Normal sohbet ayarlarını geri yüklemek için kapatın.</string>
+</resources>

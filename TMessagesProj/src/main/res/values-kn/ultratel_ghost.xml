@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">ಘೋಸ್ಟ್ ಮೋಡ್</string>
+    <string name="UltraTelGhostModeSubtitle">ಗೌಪ್ಯತೆ ಮತ್ತು ಮೌನ ಕಳುಹಿಸುವಿಕೆ</string>
+    <string name="UltraTelGhostPrivacyInfo">ಅಧಿಕೃತ ಟೆಲಿಗ್ರಾಮ್ ಗೌಪ್ಯತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬಳಸಿ. ಸಂದೇಶಗಳು ಮತ್ತು ಕಥೆಗಳನ್ನು ಓದುವುದು, ಟೈಪಿಂಗ್ ಮತ್ತು ಆನ್‌ಲೈನ್ ಸ್ಥಿತಿ ಸಾಮಾನ್ಯ ಟೆಲಿಗ್ರಾಮ್ ನಡವಳಿಕೆಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ.</string>
+    <string name="UltraTelQuietSend">ಯಾವಾಗಲೂ ಮೌನವಾಗಿ ಕಳುಹಿಸಿ</string>
+    <string name="UltraTelQuietSendInfo">ಈ ಖಾತೆಯಲ್ಲಿ ಸ್ವೀಕರಿಸುವವರಿಗೆ ಧ್ವನಿಯಿಲ್ಲದೆ ಬೆಂಬಲಿತ ಸಂದೇಶಗಳು ಮತ್ತು ಫಾರ್ವರ್ಡ್‌ಗಳನ್ನು ಕಳುಹಿಸಿ. ಸಾಮಾನ್ಯ ಚಾಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಲು ಆಫ್ ಮಾಡಿ.</string>
+</resources>

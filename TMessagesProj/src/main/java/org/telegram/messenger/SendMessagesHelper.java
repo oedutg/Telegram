@@ -2719,7 +2719,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
                     final TLMethod_messages_forwardMessages req = new TLMethod_messages_forwardMessages();
                     req.to_peer = inputPeer;
-                    req.silent = !notify || MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + peer, false);
+                    req.silent = !notify || UltraTelQuietSettings.isSilent(currentAccount, peer);
                     if (replyToTopMsg != null) {
                         req.top_msg_id = replyToTopMsg.getId();
                         req.flags |= 512;
@@ -4383,11 +4383,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         TLRPC.TL_messages_sendMedia request = new TLRPC.TL_messages_sendMedia();
         request.peer = peer;
         if (request.peer instanceof TLGen_InputPeer_inputPeerChannel) {
-            request.silent = MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + -peer.channel_id, false);
+            request.silent = UltraTelQuietSettings.isSilent(currentAccount, -peer.channel_id);
         } else if (request.peer instanceof TLGen_InputPeer_inputPeerChat) {
-            request.silent = MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + -peer.chat_id, false);
+            request.silent = UltraTelQuietSettings.isSilent(currentAccount, -peer.chat_id);
         } else {
-            request.silent = MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + peer.user_id, false);
+            request.silent = UltraTelQuietSettings.isSilent(currentAccount, peer.user_id);
         }
         request.random_id = random_id != 0 ? random_id : getNextRandomId();
         request.message = "";
@@ -4995,7 +4995,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 }
                 getUserConfig().saveConfig(false);
             }
-            newMsg.silent = !notify || MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + peer, false);
+            newMsg.silent = !notify || UltraTelQuietSettings.isSilent(currentAccount, peer);
             if (newMsg.random_id == 0) {
                 newMsg.random_id = getNextRandomId();
             }
@@ -5379,7 +5379,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
             if (BuildVars.LOGS_ENABLED) {
                 if (sendToPeer != null) {
-                    FileLog.d("send message user_id = " + sendToPeer.user_id + " chat_id = " + sendToPeer.chat_id + " channel_id = " + sendToPeer.channel_id + " access_hash = " + sendToPeer.access_hash + " notify = " + notify + " silent = " + MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + peer, false));
+                    FileLog.d("send message user_id = " + sendToPeer.user_id + " chat_id = " + sendToPeer.chat_id + " channel_id = " + sendToPeer.channel_id + " access_hash = " + sendToPeer.access_hash + " notify = " + notify + " silent = " + UltraTelQuietSettings.isSilent(currentAccount, peer));
                 }
             }
 

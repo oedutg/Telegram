@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Рэжым прывіда</string>
+    <string name="UltraTelGhostModeSubtitle">Прыватнасць і бясшумная адпраўка</string>
+    <string name="UltraTelGhostPrivacyInfo">Выкарыстоўвайце афіцыйныя налады прыватнасці Telegram. Чытанне паведамленняў і гісторый, набор тэксту і стан у сетцы адпавядаюць звычайным паводзінам Telegram.</string>
+    <string name="UltraTelQuietSend">Заўсёды адпраўляйце бясшумна</string>
+    <string name="UltraTelQuietSendInfo">Адпраўляць падтрымоўваныя паведамленні і перасылаць без гуку для атрымальнікаў з гэтага ўліковага запісу. Выключыце, каб аднавіць звычайныя налады чата.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Chế độ ma</string>
+    <string name="UltraTelGhostModeSubtitle">Quyền riêng tư và gửi im lặng</string>
+    <string name="UltraTelGhostPrivacyInfo">Sử dụng cài đặt quyền riêng tư chính thức của Telegram. Đọc tin nhắn và câu chuyện, gõ văn bản và trạng thái trực tuyến tuân theo hành vi Telegram bình thường.</string>
+    <string name="UltraTelQuietSend">Luôn gửi âm thầm</string>
+    <string name="UltraTelQuietSendInfo">Gửi và chuyển tiếp tin nhắn được hỗ trợ mà không có âm thanh cho người nhận trên tài khoản này. Tắt để khôi phục cài đặt trò chuyện thông thường.</string>
+</resources>

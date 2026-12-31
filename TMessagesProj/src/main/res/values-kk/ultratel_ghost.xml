@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Ghost режимі</string>
+    <string name="UltraTelGhostModeSubtitle">Құпиялылық және үнсіз жіберу</string>
+    <string name="UltraTelGhostPrivacyInfo">Ресми Telegram құпиялылық параметрлерін пайдаланыңыз. Хабарламалар мен оқиғаларды оқу, теру және желідегі күй Telegramдағы қалыпты әрекетке сәйкес келеді.</string>
+    <string name="UltraTelQuietSend">Әрқашан үнсіз жіберіңіз</string>
+    <string name="UltraTelQuietSendInfo">Осы есептік жазбадағы алушыларға қолдау көрсетілетін хабарларды және қайта жіберуді дыбыссыз жіберіңіз. Кәдімгі чат параметрлерін қалпына келтіру үшін өшіріңіз.</string>
+</resources>

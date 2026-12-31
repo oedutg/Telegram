@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">ઘોસ્ટ મોડ</string>
+    <string name="UltraTelGhostModeSubtitle">ગોપનીયતા અને મૌન મોકલવું</string>
+    <string name="UltraTelGhostPrivacyInfo">સત્તાવાર ટેલિગ્રામ ગોપનીયતા સેટિંગ્સનો ઉપયોગ કરો. સંદેશાઓ અને વાર્તાઓ વાંચવી, ટાઈપ કરવું અને ઓનલાઈન સ્ટેટસ સામાન્ય ટેલિગ્રામ વર્તનને અનુસરે છે.</string>
+    <string name="UltraTelQuietSend">હંમેશા શાંતિથી મોકલો</string>
+    <string name="UltraTelQuietSendInfo">આ એકાઉન્ટ પર પ્રાપ્તકર્તાઓને અવાજ વિના સપોર્ટેડ મેસેજ અને ફોરવર્ડ મોકલો. નિયમિત ચેટ સેટિંગ્સ પુનઃસ્થાપિત કરવા માટે બંધ કરો.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">ゴーストモード</string>
+    <string name="UltraTelGhostModeSubtitle">プライバシーとサイレント送信</string>
+    <string name="UltraTelGhostPrivacyInfo">Telegram の公式プライバシー設定を使用してください。メッセージやストーリーの読み取り、入力、オンライン ステータスは通常の Telegram の動作に従います。</string>
+    <string name="UltraTelQuietSend">常にサイレントで送信する</string>
+    <string name="UltraTelQuietSendInfo">このアカウントの受信者には、サポートされているメッセージを送信し、音声なしで転送します。通常のチャット設定を復元するにはオフにします。</string>
+</resources>

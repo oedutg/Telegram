@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Призрачен режим</string>
+    <string name="UltraTelGhostModeSubtitle">Поверителност и тихо изпращане</string>
+    <string name="UltraTelGhostPrivacyInfo">Използвайте официалните настройки за поверителност на Telegram. Четенето на съобщения и истории, писането и онлайн състоянието следват нормалното поведение на Telegram.</string>
+    <string name="UltraTelQuietSend">Винаги изпращайте безшумно</string>
+    <string name="UltraTelQuietSendInfo">Изпращане на поддържани съобщения и препращания без звук за получателите в този акаунт. Изключете, за да възстановите обичайните настройки за чат.</string>
+</resources>

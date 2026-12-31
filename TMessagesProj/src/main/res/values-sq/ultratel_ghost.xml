@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Modaliteti Ghost</string>
+    <string name="UltraTelGhostModeSubtitle">Privatësia dhe dërgimi i heshtur</string>
+    <string name="UltraTelGhostPrivacyInfo">Përdorni cilësimet zyrtare të privatësisë së Telegram. Leximi i mesazheve dhe tregimeve, shkrimi dhe statusi në linjë ndjekin sjelljen normale të Telegramit.</string>
+    <string name="UltraTelQuietSend">Gjithmonë dërgoni në heshtje</string>
+    <string name="UltraTelQuietSendInfo">Dërgo mesazhe të mbështetura dhe përcjell pa zë për marrësit në këtë llogari. Çaktivizoje për të rivendosur cilësimet e zakonshme të bisedës.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Spøkelsesmodus</string>
+    <string name="UltraTelGhostModeSubtitle">Personvern og stille sending</string>
+    <string name="UltraTelGhostPrivacyInfo">Bruk de offisielle Telegram-personverninnstillingene. Lesing av meldinger og historier, skriving og nettstatus følger normal Telegram-atferd.</string>
+    <string name="UltraTelQuietSend">Send alltid stille</string>
+    <string name="UltraTelQuietSendInfo">Send støttede meldinger og videresend uten lyd for mottakere på denne kontoen. Slå av for å gjenopprette vanlige chat-innstillinger.</string>
+</resources>

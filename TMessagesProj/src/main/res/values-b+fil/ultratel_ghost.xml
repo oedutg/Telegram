@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Ghost Mode</string>
+    <string name="UltraTelGhostModeSubtitle">Pagkapribado at tahimik na pagpapadala</string>
+    <string name="UltraTelGhostPrivacyInfo">Gamitin ang opisyal na mga setting ng privacy ng Telegram. Ang pagbabasa ng mga mensahe at kwento, pag-type at online na katayuan ay sumusunod sa normal na pag-uugali ng Telegram.</string>
+    <string name="UltraTelQuietSend">Laging magpadala ng tahimik</string>
+    <string name="UltraTelQuietSendInfo">Magpadala ng mga suportadong mensahe at pasulong nang walang tunog para sa mga tatanggap sa account na ito. I-off para ibalik ang mga regular na setting ng chat.</string>
+</resources>

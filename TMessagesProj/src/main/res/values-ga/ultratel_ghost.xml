@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Mod Ghost</string>
+    <string name="UltraTelGhostModeSubtitle">Príobháideacht agus seoladh ciúin</string>
+    <string name="UltraTelGhostPrivacyInfo">Bain úsáid as socruithe príobháideachais oifigiúla Telegram. Leanann teachtaireachtaí agus scéalta léitheoireachta, clóscríobh agus stádas ar líne gnáth-iompraíocht Telegram.</string>
+    <string name="UltraTelQuietSend">Seol go ciúin i gcónaí</string>
+    <string name="UltraTelQuietSendInfo">Seol teachtaireachtaí tacaithe agus seolta ar aghaidh gan fuaim d\'fhaighteoirí ar an gcuntas seo. Múch chun socruithe comhrá rialta a chur ar ais.</string>
+</resources>

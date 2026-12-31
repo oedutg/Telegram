@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">ଭୂତ ମୋଡ୍ |</string>
+    <string name="UltraTelGhostModeSubtitle">ଗୋପନୀୟତା ଏବଂ ନିରବ ପଠାଇବା |</string>
+    <string name="UltraTelGhostPrivacyInfo">ଅଫିସିଆଲ୍ ଟେଲିଗ୍ରାମ ଗୋପନୀୟତା ସେଟିଂସମୂହ ବ୍ୟବହାର କରନ୍ତୁ | ବାର୍ତ୍ତା ଏବଂ କାହାଣୀ ପ Reading ିବା, ଟାଇପିଂ ଏବଂ ଅନଲାଇନ୍ ସ୍ଥିତି ସାଧାରଣ ଟେଲିଗ୍ରାମ ଆଚରଣ ଅନୁସରଣ କରେ |</string>
+    <string name="UltraTelQuietSend">ସର୍ବଦା ଚୁପଚାପ୍ ପଠାନ୍ତୁ |</string>
+    <string name="UltraTelQuietSendInfo">ଏହି ଆକାଉଣ୍ଟରେ ପ୍ରାପ୍ତକର୍ତ୍ତାଙ୍କ ପାଇଁ ଧ୍ୱନି ବିନା ସମର୍ଥିତ ବାର୍ତ୍ତା ଏବଂ ଅଗ୍ରଗାମୀ ପଠାନ୍ତୁ | ନିୟମିତ ଚାଟ୍ ସେଟିଂସମୂହ ପୁନ restore ସ୍ଥାପନ କରିବାକୁ ବନ୍ଦ କରନ୍ତୁ |</string>
+</resources>

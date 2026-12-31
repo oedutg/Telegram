@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Arwah tertibi</string>
+    <string name="UltraTelGhostModeSubtitle">Gizlinlik we sessiz ibermek</string>
+    <string name="UltraTelGhostPrivacyInfo">Resmi Telegram gizlinlik sazlamalaryny ulanyň. Habarlary we hekaýalary okamak, ýazmak we onlaýn ýagdaý adaty Telegram häsiýetine eýerýär.</string>
+    <string name="UltraTelQuietSend">Elmydama sessiz iberiň</string>
+    <string name="UltraTelQuietSendInfo">Bu hasaby alýanlar üçin goldanýan habarlary we öňe iberiň. Adaty söhbetdeşlik sazlamalaryny dikeltmek üçin öçüriň.</string>
+</resources>

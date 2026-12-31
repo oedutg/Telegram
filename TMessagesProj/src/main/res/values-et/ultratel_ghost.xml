@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Kummitusrežiim</string>
+    <string name="UltraTelGhostModeSubtitle">Privaatsus ja vaikne saatmine</string>
+    <string name="UltraTelGhostPrivacyInfo">Kasutage ametlikke Telegrami privaatsusseadeid. Sõnumite ja lugude lugemine, tippimine ja võrguolek järgivad Telegrami tavapärast käitumist.</string>
+    <string name="UltraTelQuietSend">Saatke alati vaikselt</string>
+    <string name="UltraTelQuietSendInfo">Saatke selle konto adressaatidele toetatud sõnumeid ja edastage neid ilma helita. Tavaliste vestlusseadete taastamiseks lülitage see välja.</string>
+</resources>

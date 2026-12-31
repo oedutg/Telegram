@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Λειτουργία φάντασμα</string>
+    <string name="UltraTelGhostModeSubtitle">Απόρρητο και αθόρυβη αποστολή</string>
+    <string name="UltraTelGhostPrivacyInfo">Χρησιμοποιήστε τις επίσημες ρυθμίσεις απορρήτου του Telegram. Η ανάγνωση μηνυμάτων και ιστοριών, η πληκτρολόγηση και η online κατάσταση ακολουθούν την κανονική συμπεριφορά του Telegram.</string>
+    <string name="UltraTelQuietSend">Πάντα να στέλνετε σιωπηλά</string>
+    <string name="UltraTelQuietSendInfo">Αποστολή υποστηριζόμενων μηνυμάτων και προώθηση χωρίς ήχο για παραλήπτες σε αυτόν τον λογαριασμό. Απενεργοποιήστε για να επαναφέρετε τις κανονικές ρυθμίσεις συνομιλίας.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">گھوسٹ موڈ</string>
+    <string name="UltraTelGhostModeSubtitle">رازداری اور خاموش بھیجنا</string>
+    <string name="UltraTelGhostPrivacyInfo">سرکاری ٹیلیگرام کی رازداری کی ترتیبات استعمال کریں۔ پیغامات اور کہانیاں پڑھنا، ٹائپنگ اور آن لائن سٹیٹس ٹیلی گرام کے معمول کے رویے کی پیروی کرتے ہیں۔</string>
+    <string name="UltraTelQuietSend">ہمیشہ خاموشی سے بھیجیں۔</string>
+    <string name="UltraTelQuietSendInfo">اس اکاؤنٹ پر وصول کنندگان کے لیے آواز کے بغیر معاون پیغامات اور فارورڈز بھیجیں۔ چیٹ کی باقاعدہ ترتیبات کو بحال کرنے کے لیے آف کریں۔</string>
+</resources>

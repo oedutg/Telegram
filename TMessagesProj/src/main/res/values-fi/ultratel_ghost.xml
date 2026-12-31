@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Ghost Mode</string>
+    <string name="UltraTelGhostModeSubtitle">Yksityisyys ja hiljainen lähetys</string>
+    <string name="UltraTelGhostPrivacyInfo">Käytä virallisia Telegramin tietosuoja-asetuksia. Viestien ja tarinoiden lukeminen, kirjoittaminen ja online-tila noudattavat normaalia Telegramin toimintaa.</string>
+    <string name="UltraTelQuietSend">Lähetä aina hiljaa</string>
+    <string name="UltraTelQuietSendInfo">Lähetä tuettuja viestejä ja lähetä edelleen ilman ääntä tämän tilin vastaanottajille. Poista käytöstä palauttaaksesi normaalit chat-asetukset.</string>
+</resources>

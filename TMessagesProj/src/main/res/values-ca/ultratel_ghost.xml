@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Mode fantasma</string>
+    <string name="UltraTelGhostModeSubtitle">Privadesa i enviament silenciós</string>
+    <string name="UltraTelGhostPrivacyInfo">Utilitzeu la configuració de privadesa oficial de Telegram. La lectura de missatges i històries, l\'escriptura i l\'estat en línia segueixen el comportament normal de Telegram.</string>
+    <string name="UltraTelQuietSend">Envieu sempre en silenci</string>
+    <string name="UltraTelQuietSendInfo">Envia missatges compatibles i reenvia sense so als destinataris d\'aquest compte. Desactiva per restaurar la configuració habitual del xat.</string>
+</resources>

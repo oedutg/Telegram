@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Szellem mód</string>
+    <string name="UltraTelGhostModeSubtitle">Adatvédelem és csendes küldés</string>
+    <string name="UltraTelGhostPrivacyInfo">Használja a Telegram hivatalos adatvédelmi beállításait. Az üzenetek és történetek olvasása, a gépelés és az online állapot a Telegram szokásos viselkedését követi.</string>
+    <string name="UltraTelQuietSend">Mindig csendben küldje el</string>
+    <string name="UltraTelQuietSendInfo">Támogatott üzenetek küldése és hang nélküli továbbítása a fiók címzettjeinek. Kapcsolja ki a normál csevegési beállítások visszaállításához.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Modo Fantasma</string>
+    <string name="UltraTelGhostModeSubtitle">Privacidade e envio silencioso</string>
+    <string name="UltraTelGhostPrivacyInfo">Use as configurações oficiais de privacidade do Telegram. As confirmações de leitura de mensagens e Stories, digitação e status online funcionam normalmente.</string>
+    <string name="UltraTelQuietSend">Sempre enviar sem som</string>
+    <string name="UltraTelQuietSendInfo">Envia mensagens compatíveis e encaminhamentos sem som para os destinatários desta conta. Desative para voltar às configurações normais de cada chat.</string>
+</resources>

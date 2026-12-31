@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Tryb ducha</string>
+    <string name="UltraTelGhostModeSubtitle">Prywatność i ciche wysyłanie</string>
+    <string name="UltraTelGhostPrivacyInfo">Skorzystaj z oficjalnych ustawień prywatności Telegramu. Czytanie wiadomości i historii, pisanie i status online są zgodne z normalnym zachowaniem Telegramu.</string>
+    <string name="UltraTelQuietSend">Zawsze wysyłaj po cichu</string>
+    <string name="UltraTelQuietSendInfo">Wysyłaj obsługiwane wiadomości i przesyłaj dalej bez dźwięku do odbiorców na tym koncie. Wyłącz, aby przywrócić zwykłe ustawienia czatu.</string>
+</resources>

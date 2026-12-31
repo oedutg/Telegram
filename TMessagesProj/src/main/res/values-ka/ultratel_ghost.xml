@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">მოჩვენების რეჟიმი</string>
+    <string name="UltraTelGhostModeSubtitle">კონფიდენციალურობა და ჩუმად გაგზავნა</string>
+    <string name="UltraTelGhostPrivacyInfo">გამოიყენეთ Telegram-ის კონფიდენციალურობის ოფიციალური პარამეტრები. შეტყობინებების და ისტორიების კითხვა, აკრეფა და ონლაინ სტატუსი მიჰყვება Telegram-ის ნორმალურ ქცევას.</string>
+    <string name="UltraTelQuietSend">ყოველთვის ჩუმად გაგზავნეთ</string>
+    <string name="UltraTelQuietSendInfo">მხარდაჭერილი შეტყობინებების გაგზავნა და გადამისამართება ხმის გარეშე ამ ანგარიშზე მიმღებებისთვის. გამორთეთ ჩვეულებრივი ჩეთის პარამეტრების აღსადგენად.</string>
+</resources>

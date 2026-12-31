@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Ghost Mode</string>
+    <string name="UltraTelGhostModeSubtitle">Privatnost i tiho slanje</string>
+    <string name="UltraTelGhostPrivacyInfo">Koristite službene postavke privatnosti Telegrama. Čitanje poruka i priča, tipkanje i online status prate uobičajeno ponašanje Telegrama.</string>
+    <string name="UltraTelQuietSend">Uvijek šaljite tiho</string>
+    <string name="UltraTelQuietSendInfo">Slanje podržanih poruka i prosljeđivanje bez zvuka za primatelje na ovom računu. Isključite za vraćanje uobičajenih postavki chata.</string>
+</resources>

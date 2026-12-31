@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Spoku režīms</string>
+    <string name="UltraTelGhostModeSubtitle">Privātums un klusa sūtīšana</string>
+    <string name="UltraTelGhostPrivacyInfo">Izmantojiet oficiālos Telegram privātuma iestatījumus. Ziņojumu un stāstu lasīšana, rakstīšana un tiešsaistes statuss atbilst parastajai Telegram darbībai.</string>
+    <string name="UltraTelQuietSend">Vienmēr sūtiet klusi</string>
+    <string name="UltraTelQuietSendInfo">Sūtiet atbalstītos ziņojumus un pārsūtiet bez skaņas adresātiem šajā kontā. Izslēdziet, lai atjaunotu parastos tērzēšanas iestatījumus.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Spøgelsestilstand</string>
+    <string name="UltraTelGhostModeSubtitle">Privatliv og lydløs afsendelse</string>
+    <string name="UltraTelGhostPrivacyInfo">Brug de officielle Telegram-privatlivsindstillinger. Læsning af beskeder og historier, skrivning og onlinestatus følger normal Telegram-adfærd.</string>
+    <string name="UltraTelQuietSend">Send altid lydløst</string>
+    <string name="UltraTelQuietSendInfo">Send understøttede beskeder og videresend uden lyd til modtagere på denne konto. Sluk for at gendanne almindelige chatindstillinger.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Ghost modua</string>
+    <string name="UltraTelGhostModeSubtitle">Pribatutasuna eta bidalketa isila</string>
+    <string name="UltraTelGhostPrivacyInfo">Erabili Telegramen pribatutasun ezarpen ofizialak. Mezuak eta istorioak irakurtzeak, idazteak eta sareko egoerak Telegram-en portaera normala jarraitzen dute.</string>
+    <string name="UltraTelQuietSend">Isilik bidali beti</string>
+    <string name="UltraTelQuietSendInfo">Bidali onartzen diren mezuak eta birbidali soinurik gabe kontu honetako hartzaileei. Desaktibatu txat-ezarpen arruntak berrezartzeko.</string>
+</resources>

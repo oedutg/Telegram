@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Fantoma Reĝimo</string>
+    <string name="UltraTelGhostModeSubtitle">Privateco kaj silenta sendo</string>
+    <string name="UltraTelGhostPrivacyInfo">Uzu la oficialajn privatecajn agordojn de Telegram. Legado de mesaĝoj kaj rakontoj, tajpado kaj reta stato sekvas normalan konduton de Telegramo.</string>
+    <string name="UltraTelQuietSend">Sendu ĉiam silente</string>
+    <string name="UltraTelQuietSendInfo">Sendu subtenatajn mesaĝojn kaj plusendojn sen sono por ricevantoj en ĉi tiu konto. Malŝaltu por restarigi regulajn babilejajn agordojn.</string>
+</resources>

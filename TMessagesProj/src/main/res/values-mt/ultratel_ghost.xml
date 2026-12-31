@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Modalità Ghost</string>
+    <string name="UltraTelGhostModeSubtitle">Privatezza u jibgħat siekta</string>
+    <string name="UltraTelGhostPrivacyInfo">Uża s-settings uffiċjali tal-privatezza tat-Telegram. Il-qari ta\' messaġġi u stejjer, it-tajpjar u l-istatus onlajn isegwu l-imġieba normali tat-Telegram.</string>
+    <string name="UltraTelQuietSend">Dejjem ibgħat skiet</string>
+    <string name="UltraTelQuietSendInfo">Ibgħat messaġġi appoġġjati u tibgħat mingħajr ħoss għar-riċevituri f\'dan il-kont. Itfi biex tirrestawra s-settings regolari taċ-chat.</string>
+</resources>

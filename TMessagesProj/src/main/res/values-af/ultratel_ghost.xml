@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Spookmodus</string>
+    <string name="UltraTelGhostModeSubtitle">Privaatheid en stille versending</string>
+    <string name="UltraTelGhostPrivacyInfo">Gebruik die amptelike Telegram-privaatheidinstellings. Lees boodskappe en stories, tik en aanlynstatus volg normale Telegram-gedrag.</string>
+    <string name="UltraTelQuietSend">Stuur altyd stilweg</string>
+    <string name="UltraTelQuietSendInfo">Stuur ondersteunde boodskappe en stuur aan sonder klank vir ontvangers op hierdie rekening. Skakel af om gereelde kletsinstellings te herstel.</string>
+</resources>

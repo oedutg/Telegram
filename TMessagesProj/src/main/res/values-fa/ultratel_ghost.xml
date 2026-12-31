@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">حالت روح</string>
+    <string name="UltraTelGhostModeSubtitle">حریم خصوصی و ارسال بی صدا</string>
+    <string name="UltraTelGhostPrivacyInfo">از تنظیمات رسمی حریم خصوصی تلگرام استفاده کنید. خواندن پیام‌ها و استوری‌ها، تایپ کردن و وضعیت آنلاین از رفتار عادی تلگرام پیروی می‌کند.</string>
+    <string name="UltraTelQuietSend">همیشه بی صدا ارسال کنید</string>
+    <string name="UltraTelQuietSendInfo">پیام های پشتیبانی شده و فوروارد بدون صدا را برای گیرندگان در این حساب ارسال کنید. برای بازیابی تنظیمات چت معمولی، آن را خاموش کنید.</string>
+</resources>

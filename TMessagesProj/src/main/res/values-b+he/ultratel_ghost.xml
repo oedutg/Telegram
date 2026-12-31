@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">מצב רפאים</string>
+    <string name="UltraTelGhostModeSubtitle">פרטיות ושליחה שקטה</string>
+    <string name="UltraTelGhostPrivacyInfo">השתמש בהגדרות הפרטיות הרשמיות של Telegram. קריאת הודעות וסיפורים, הקלדה וסטטוס מקוון עוקבים אחר התנהגות טלגרם רגילה.</string>
+    <string name="UltraTelQuietSend">שלח תמיד בשקט</string>
+    <string name="UltraTelQuietSendInfo">שלח הודעות נתמכות והעברה ללא צליל לנמענים בחשבון זה. כבה כדי לשחזר את הגדרות הצ\'אט הרגילות.</string>
+</resources>

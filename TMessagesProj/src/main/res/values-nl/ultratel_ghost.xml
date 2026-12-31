@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Ghost-modus</string>
+    <string name="UltraTelGhostModeSubtitle">Privacy en stil verzenden</string>
+    <string name="UltraTelGhostPrivacyInfo">Gebruik de officiële privacy-instellingen van Telegram. Het lezen van berichten en verhalen, typen en onlinestatus volgen normaal Telegram-gedrag.</string>
+    <string name="UltraTelQuietSend">Verstuur altijd stil</string>
+    <string name="UltraTelQuietSendInfo">Verzend ondersteunde berichten en doorsturen zonder geluid voor ontvangers op dit account. Schakel uit om de normale chatinstellingen te herstellen.</string>
+</resources>

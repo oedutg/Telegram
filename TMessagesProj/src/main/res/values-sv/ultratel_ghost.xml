@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Spökläge</string>
+    <string name="UltraTelGhostModeSubtitle">Sekretess och tyst sändning</string>
+    <string name="UltraTelGhostPrivacyInfo">Använd de officiella Telegrams sekretessinställningar. Läsning av meddelanden och berättelser, skrivning och onlinestatus följer normalt Telegram-beteende.</string>
+    <string name="UltraTelQuietSend">Skicka alltid tyst</string>
+    <string name="UltraTelQuietSendInfo">Skicka meddelanden som stöds och vidarebefordra utan ljud för mottagare på detta konto. Stäng av för att återställa vanliga chattinställningar.</string>
+</resources>

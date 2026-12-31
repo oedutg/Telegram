@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Arvoh rejimi</string>
+    <string name="UltraTelGhostModeSubtitle">Maxfiylik va jim yuborish</string>
+    <string name="UltraTelGhostPrivacyInfo">Rasmiy Telegram maxfiylik sozlamalaridan foydalaning. Xabarlar va hikoyalarni o‘qish, yozish va onlayn holat Telegram’ning oddiy xatti-harakatlariga amal qiladi.</string>
+    <string name="UltraTelQuietSend">Har doim jim yuboring</string>
+    <string name="UltraTelQuietSendInfo">Ushbu hisobdagi qabul qiluvchilar uchun ovozsiz qoʻllab-quvvatlanadigan xabarlarni yuboring. Muntazam chat sozlamalarini tiklash uchun o\'chiring.</string>
+</resources>

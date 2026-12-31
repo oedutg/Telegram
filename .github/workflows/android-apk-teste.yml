@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - work/ultratel-13.5.0
+      - feat/ultratel-ghost-settings
     paths:
       - '.github/workflows/android-apk-teste.yml'
   workflow_dispatch:

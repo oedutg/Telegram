@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Kabus rejimi</string>
+    <string name="UltraTelGhostModeSubtitle">Məxfilik və səssiz göndərmə</string>
+    <string name="UltraTelGhostPrivacyInfo">Rəsmi Telegram məxfilik parametrlərindən istifadə edin. Mesajları və hekayələri oxumaq, yazmaq və onlayn status normal Telegram davranışını izləyir.</string>
+    <string name="UltraTelQuietSend">Həmişə səssiz göndərin</string>
+    <string name="UltraTelQuietSendInfo">Bu hesabdakı alıcılar üçün dəstəklənən mesajları və yönləndiriciləri səssiz göndərin. Adi söhbət parametrlərini bərpa etmək üçün söndürün.</string>
+</resources>

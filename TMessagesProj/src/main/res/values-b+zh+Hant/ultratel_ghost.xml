@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">幽靈模式</string>
+    <string name="UltraTelGhostModeSubtitle">隱私和靜默發送</string>
+    <string name="UltraTelGhostPrivacyInfo">使用官方 Telegram 隱私設定。閱讀訊息和故事、打字和線上狀態遵循正常的 Telegram 行為。</string>
+    <string name="UltraTelQuietSend">總是默默發送</string>
+    <string name="UltraTelQuietSendInfo">向此帳戶上的收件者發送支援的訊息並無聲轉發。關閉以恢復常規聊天設定。</string>
+</resources>

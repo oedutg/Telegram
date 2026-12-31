@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Modul fantomă</string>
+    <string name="UltraTelGhostModeSubtitle">Confidențialitate și trimitere silențioasă</string>
+    <string name="UltraTelGhostPrivacyInfo">Utilizați setările oficiale de confidențialitate Telegram. Citirea mesajelor și poveștilor, tastarea și starea online urmează comportamentul normal Telegram.</string>
+    <string name="UltraTelQuietSend">Trimite întotdeauna în tăcere</string>
+    <string name="UltraTelQuietSendInfo">Trimiteți mesaje acceptate și redirecționați fără sunet pentru destinatarii din acest cont. Dezactivați pentru a restabili setările obișnuite de chat.</string>
+</resources>

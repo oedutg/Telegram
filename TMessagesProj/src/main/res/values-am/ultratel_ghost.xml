@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Ghost ሁነታ</string>
+    <string name="UltraTelGhostModeSubtitle">ግላዊነት እና ዝምታ መላክ</string>
+    <string name="UltraTelGhostPrivacyInfo">ኦፊሴላዊውን የቴሌግራም የግላዊነት መቼቶች ተጠቀም። መልዕክቶችን እና ታሪኮችን ማንበብ፣ መተየብ እና የመስመር ላይ ሁኔታ መደበኛውን የቴሌግራም ባህሪ ይከተላሉ።</string>
+    <string name="UltraTelQuietSend">ሁልጊዜ በጸጥታ ይላኩ</string>
+    <string name="UltraTelQuietSendInfo">የሚደገፉ መልዕክቶችን እና አስተላልፍ ያለ ድምፅ ለተቀባዮች በዚህ መለያ ይላኩ። መደበኛ የውይይት ቅንብሮችን ወደነበረበት ለመመለስ ያጥፉ።</string>
+</resources>

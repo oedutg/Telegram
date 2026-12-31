@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">고스트 모드</string>
+    <string name="UltraTelGhostModeSubtitle">개인정보 보호 및 자동 전송</string>
+    <string name="UltraTelGhostPrivacyInfo">공식 텔레그램 개인정보 보호 설정을 사용하세요. 메시지와 이야기 읽기, 입력 및 온라인 상태는 일반적인 텔레그램 동작을 따릅니다.</string>
+    <string name="UltraTelQuietSend">항상 조용히 보내세요</string>
+    <string name="UltraTelQuietSendInfo">이 계정의 수신자에게 지원되는 메시지를 보내고 소리 없이 전달할 수 있습니다. 일반 채팅 설정을 복원하려면 끄세요.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Hali ya Roho</string>
+    <string name="UltraTelGhostModeSubtitle">Faragha na kutuma kimya kimya</string>
+    <string name="UltraTelGhostPrivacyInfo">Tumia mipangilio rasmi ya faragha ya Telegraph. Kusoma ujumbe na hadithi, kuandika na hali ya mtandaoni hufuata tabia ya kawaida ya Telegramu.</string>
+    <string name="UltraTelQuietSend">Tuma kila wakati kimya</string>
+    <string name="UltraTelQuietSendInfo">Tuma ujumbe unaotumika na usambazaji bila sauti kwa wapokeaji kwenye akaunti hii. Zima ili kurejesha mipangilio ya kawaida ya gumzo.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Modus Hantu</string>
+    <string name="UltraTelGhostModeSubtitle">Privasi dan pengiriman senyap</string>
+    <string name="UltraTelGhostPrivacyInfo">Gunakan pengaturan privasi Telegram resmi. Membaca pesan dan cerita, mengetik, dan status online mengikuti perilaku normal Telegram.</string>
+    <string name="UltraTelQuietSend">Selalu kirim secara diam-diam</string>
+    <string name="UltraTelQuietSendInfo">Kirim pesan yang didukung dan teruskan tanpa suara untuk penerima di akun ini. Nonaktifkan untuk memulihkan pengaturan obrolan biasa.</string>
+</resources>

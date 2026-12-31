@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">របៀបខ្មោច</string>
+    <string name="UltraTelGhostModeSubtitle">ភាពឯកជន និងការផ្ញើដោយស្ងៀមស្ងាត់</string>
+    <string name="UltraTelGhostPrivacyInfo">ប្រើការកំណត់ឯកជនភាព Telegram ផ្លូវការ។ ការអានសារ និងរឿង ការវាយបញ្ចូល និងស្ថានភាពលើអ៊ីនធឺណិត ធ្វើតាមឥរិយាបថ Telegram ធម្មតា។</string>
+    <string name="UltraTelQuietSend">តែងតែផ្ញើដោយស្ងៀមស្ងាត់</string>
+    <string name="UltraTelQuietSendInfo">ផ្ញើសារដែលគាំទ្រ និងបញ្ជូនបន្តដោយគ្មានសំឡេងសម្រាប់អ្នកទទួលនៅលើគណនីនេះ។ បិទដើម្បីស្ដារការកំណត់ការជជែកធម្មតា។</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">ഗോസ്റ്റ് മോഡ്</string>
+    <string name="UltraTelGhostModeSubtitle">സ്വകാര്യതയും നിശബ്ദ അയയ്‌ക്കലും</string>
+    <string name="UltraTelGhostPrivacyInfo">ഔദ്യോഗിക ടെലിഗ്രാം സ്വകാര്യതാ ക്രമീകരണങ്ങൾ ഉപയോഗിക്കുക. സന്ദേശങ്ങളും സ്റ്റോറികളും വായിക്കുന്നതും ടൈപ്പിംഗും ഓൺലൈൻ സ്റ്റാറ്റസും സാധാരണ ടെലിഗ്രാം സ്വഭാവം പിന്തുടരുന്നു.</string>
+    <string name="UltraTelQuietSend">എപ്പോഴും നിശബ്ദമായി അയയ്ക്കുക</string>
+    <string name="UltraTelQuietSendInfo">ഈ അക്കൗണ്ടിലെ സ്വീകർത്താക്കൾക്ക് ശബ്ദമില്ലാതെ പിന്തുണയ്‌ക്കുന്ന സന്ദേശങ്ങളും ഫോർവേഡുകളും അയയ്‌ക്കുക. പതിവ് ചാറ്റ് ക്രമീകരണങ്ങൾ പുനഃസ്ഥാപിക്കാൻ ഓഫാക്കുക.</string>
+</resources>

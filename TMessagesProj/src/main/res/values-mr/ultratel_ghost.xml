@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">भूत मोड</string>
+    <string name="UltraTelGhostModeSubtitle">गोपनीयता आणि मूक पाठवणे</string>
+    <string name="UltraTelGhostPrivacyInfo">अधिकृत टेलीग्राम गोपनीयता सेटिंग्ज वापरा. संदेश आणि कथा वाचणे, टाइप करणे आणि ऑनलाइन स्थिती सामान्य टेलीग्राम वर्तनाचे अनुसरण करते.</string>
+    <string name="UltraTelQuietSend">नेहमी शांतपणे पाठवा</string>
+    <string name="UltraTelQuietSendInfo">या खात्यावरील प्राप्तकर्त्यांसाठी आवाज न करता समर्थित संदेश आणि फॉरवर्ड पाठवा. नियमित चॅट सेटिंग्ज पुनर्संचयित करण्यासाठी बंद करा.</string>
+</resources>

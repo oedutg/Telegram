@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Ghost Mode</string>
+    <string name="UltraTelGhostModeSubtitle">Privacy and silent sending</string>
+    <string name="UltraTelGhostPrivacyInfo">Use the official Telegram privacy settings. Reading messages and stories, typing and online status follow normal Telegram behavior.</string>
+    <string name="UltraTelQuietSend">Always send silently</string>
+    <string name="UltraTelQuietSendInfo">Send supported messages and forwards without sound for recipients on this account. Turn off to restore regular chat settings.</string>
+</resources>

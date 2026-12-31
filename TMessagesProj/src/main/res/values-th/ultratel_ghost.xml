@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">โหมดผี</string>
+    <string name="UltraTelGhostModeSubtitle">ความเป็นส่วนตัวและการส่งแบบเงียบ</string>
+    <string name="UltraTelGhostPrivacyInfo">ใช้การตั้งค่าความเป็นส่วนตัวของ Telegram อย่างเป็นทางการ การอ่านข้อความและเรื่องราว การพิมพ์ และสถานะออนไลน์เป็นไปตามพฤติกรรมของ Telegram ปกติ</string>
+    <string name="UltraTelQuietSend">ส่งอย่างเงียบๆเสมอ</string>
+    <string name="UltraTelQuietSendInfo">ส่งข้อความที่รองรับและส่งต่อโดยไม่มีเสียงสำหรับผู้รับในบัญชีนี้ ปิดเพื่อคืนค่าการตั้งค่าการแชทปกติ</string>
+</resources>

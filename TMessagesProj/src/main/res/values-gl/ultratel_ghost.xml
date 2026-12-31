@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Modo pantasma</string>
+    <string name="UltraTelGhostModeSubtitle">Privacidade e envío silencioso</string>
+    <string name="UltraTelGhostPrivacyInfo">Usa a configuración de privacidade oficial de Telegram. A lectura de mensaxes e historias, a escritura e o estado en liña seguen o comportamento normal de Telegram.</string>
+    <string name="UltraTelQuietSend">Envía sempre en silencio</string>
+    <string name="UltraTelQuietSendInfo">Envía mensaxes e reenvíos compatibles sen son para os destinatarios desta conta. Desactiva para restaurar a configuración normal do chat.</string>
+</resources>

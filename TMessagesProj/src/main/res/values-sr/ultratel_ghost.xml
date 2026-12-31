@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Гхост Моде</string>
+    <string name="UltraTelGhostModeSubtitle">Приватност и тихо слање</string>
+    <string name="UltraTelGhostPrivacyInfo">Користите званична подешавања приватности Телеграма. Читање порука и прича, куцање и статус на мрежи прате уобичајено понашање Телеграма.</string>
+    <string name="UltraTelQuietSend">Увек шаљите тихо</string>
+    <string name="UltraTelQuietSendInfo">Шаљите подржане поруке и прослеђујете их без звука за примаоце на овом налогу. Искључите да бисте вратили редовна подешавања ћаскања.</string>
+</resources>

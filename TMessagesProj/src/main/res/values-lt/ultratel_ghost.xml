@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Vaiduoklių režimas</string>
+    <string name="UltraTelGhostModeSubtitle">Privatumas ir tylus siuntimas</string>
+    <string name="UltraTelGhostPrivacyInfo">Naudokite oficialius „Telegram“ privatumo nustatymus. Pranešimų ir istorijų skaitymas, spausdinimas ir prisijungimo būsena vyksta pagal įprastą „Telegram“ elgesį.</string>
+    <string name="UltraTelQuietSend">Visada siųskite tyliai</string>
+    <string name="UltraTelQuietSendInfo">Siųskite palaikomus pranešimus ir peradresuokite be garso šios paskyros gavėjams. Išjunkite, kad atkurtumėte įprastus pokalbių nustatymus.</string>
+</resources>

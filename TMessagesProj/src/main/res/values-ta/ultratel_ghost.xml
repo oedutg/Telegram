@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">பேய் முறை</string>
+    <string name="UltraTelGhostModeSubtitle">தனியுரிமை மற்றும் அமைதியான அனுப்புதல்</string>
+    <string name="UltraTelGhostPrivacyInfo">அதிகாரப்பூர்வ டெலிகிராம் தனியுரிமை அமைப்புகளைப் பயன்படுத்தவும். செய்திகள் மற்றும் கதைகளைப் படித்தல், தட்டச்சு செய்தல் மற்றும் ஆன்லைன் நிலை ஆகியவை வழக்கமான டெலிகிராம் நடத்தையைப் பின்பற்றுகின்றன.</string>
+    <string name="UltraTelQuietSend">எப்போதும் அமைதியாக அனுப்புங்கள்</string>
+    <string name="UltraTelQuietSendInfo">இந்தக் கணக்கில் உள்ள பெறுநர்களுக்கு ஒலியின்றி ஆதரிக்கப்படும் செய்திகளையும் முன்னனுப்பையும் அனுப்பவும். வழக்கமான அரட்டை அமைப்புகளை மீட்டமைக்க அணைக்கவும்.</string>
+</resources>

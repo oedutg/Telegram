@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Ҳолати арвоҳ</string>
+    <string name="UltraTelGhostModeSubtitle">Махфият ва ирсоли хомӯш</string>
+    <string name="UltraTelGhostPrivacyInfo">Танзимоти расмии махфияти Telegram-ро истифода баред. Хондани паёмҳо ва ҳикояҳо, чоп кардан ва мақоми онлайн аз рафтори муқаррарии Telegram пайравӣ мекунанд.</string>
+    <string name="UltraTelQuietSend">Ҳамеша хомӯшона фиристед</string>
+    <string name="UltraTelQuietSendInfo">Паёмҳои дастгиришаванда ва ирсолро бидуни садо барои қабулкунандагон дар ин ҳисоб фиристед. Барои барқарор кардани танзимоти сӯҳбати муқаррариро хомӯш кунед.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Ghost Mode</string>
+    <string name="UltraTelGhostModeSubtitle">Գաղտնիություն և լուռ ուղարկում</string>
+    <string name="UltraTelGhostPrivacyInfo">Օգտագործեք Telegram-ի գաղտնիության պաշտոնական կարգավորումները: Հաղորդագրություններ և պատմություններ կարդալը, մուտքագրումը և առցանց կարգավիճակը հետևում են Telegram-ի սովորական վարքագծին:</string>
+    <string name="UltraTelQuietSend">Միշտ լուռ ուղարկեք</string>
+    <string name="UltraTelQuietSendInfo">Ուղարկեք աջակցվող հաղորդագրություններ և ուղարկեք առանց ձայնի այս հաշվի հասցեատերերի համար: Անջատեք՝ սովորական զրույցի կարգավորումները վերականգնելու համար:</string>
+</resources>

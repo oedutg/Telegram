@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">Režim duchů</string>
+    <string name="UltraTelGhostModeSubtitle">Soukromí a tiché odesílání</string>
+    <string name="UltraTelGhostPrivacyInfo">Použijte oficiální nastavení soukromí Telegramu. Čtení zpráv a příběhů, psaní a online stav se řídí normálním chováním telegramu.</string>
+    <string name="UltraTelQuietSend">Vždy posílejte potichu</string>
+    <string name="UltraTelQuietSendInfo">Odesílat podporované zprávy a přeposílat dál bez zvuku pro příjemce tohoto účtu. Vypnutím obnovíte běžná nastavení chatu.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="UltraTelGhostMode">သရဲမုဒ်</string>
+    <string name="UltraTelGhostModeSubtitle">ကိုယ်ရေးကိုယ်တာနှင့် အသံတိတ်ပေးပို့ခြင်း။</string>
+    <string name="UltraTelGhostPrivacyInfo">တရားဝင် Telegram သီးသန့်ဆက်တင်များကို အသုံးပြုပါ။ မက်ဆေ့ချ်များနှင့် ဇာတ်လမ်းများကို ဖတ်ခြင်း၊ စာရိုက်ခြင်းနှင့် အွန်လိုင်းအခြေအနေသည် ပုံမှန် Telegram အပြုအမူကို လိုက်နာသည်။</string>
+    <string name="UltraTelQuietSend">အမြဲတမ်း တိတ်တိတ်လေး ပို့ပေးပါ။</string>
+    <string name="UltraTelQuietSendInfo">ဤအကောင့်ရှိ လက်ခံသူများအတွက် အသံမပါဘဲ ပံ့ပိုးထားသော စာတိုများကို ပေးပို့ပါ။ ပုံမှန်ချတ်ဆက်တင်များကို ပြန်လည်ရယူရန် ပိတ်ပါ။</string>
+</resources>
