@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Místní historie zpráv</string>
     <string name="UltraTelHistoryDeleted">Smazané zprávy</string>
     <string name="UltraTelHistoryEdited">Úpravy zpráv</string>
-    <string name="UltraTelHistoryInfo">Pouze běžný text se ukládá zašifrovaně v tomto zařízení. Až 30 dní nebo 500 záznamů. Vypnutí možnosti vymaže její historii.</string>
+    <string name="UltraTelHistoryInfo">Jen běžné zprávy, zašifrované v tomto zařízení. Až 30 dní nebo 500 záznamů; média do 50 MB na soubor a celkem 250 MB. Vypnutí možnosti vymaže historii. Bez nového stahování.</string>
+    <string name="UltraTelHistoryMedia">Ukládat stažená média</string>
 </resources>

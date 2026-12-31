@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">ប្រវត្តិសារក្នុងឧបករណ៍</string>
     <string name="UltraTelHistoryDeleted">សារដែលបានលុប</string>
     <string name="UltraTelHistoryEdited">ការកែសារឡើងវិញ</string>
-    <string name="UltraTelHistoryInfo">រក្សាទុកតែអត្ថបទធម្មតាដោយអ៊ិនគ្រីបលើឧបករណ៍នេះ។ រហូតដល់ 30 ថ្ងៃ ឬ 500 កំណត់ត្រា។ ការបិទជម្រើសនឹងលុបប្រវត្តិរបស់វា។</string>
+    <string name="UltraTelHistoryInfo">សារធម្មតាប៉ុណ្ណោះ អ៊ិនគ្រីបលើឧបករណ៍នេះ។ រហូតដល់ 30 ថ្ងៃ ឬ 500 កំណត់ត្រា; មេឌៀ 50 MB ក្នុងមួយឯកសារ និងសរុប 250 MB។ បិទជម្រើសនឹងលុបប្រវត្តិ។ មិនទាញយកថ្មីទេ។</string>
+    <string name="UltraTelHistoryMedia">រក្សាទុកមេឌៀដែលបានទាញយក</string>
 </resources>

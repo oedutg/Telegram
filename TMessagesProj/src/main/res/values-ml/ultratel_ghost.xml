@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">പ്രാദേശിക സന്ദേശ ചരിത്രം</string>
     <string name="UltraTelHistoryDeleted">ഇല്ലാതാക്കിയ സന്ദേശങ്ങൾ</string>
     <string name="UltraTelHistoryEdited">സന്ദേശ തിരുത്തലുകൾ</string>
-    <string name="UltraTelHistoryInfo">സാധാരണ വാചകം മാത്രം ഈ ഉപകരണത്തിൽ എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിക്കും. പരമാവധി 30 ദിവസം അല്ലെങ്കിൽ 500 രേഖകൾ. ഓപ്ഷൻ ഓഫ് ചെയ്താൽ ചരിത്രം മായും.</string>
+    <string name="UltraTelHistoryInfo">സാധാരണ സന്ദേശങ്ങൾ മാത്രം ഈ ഉപകരണത്തിൽ എൻക്രിപ്റ്റ് ചെയ്യും. 30 ദിവസമോ 500 രേഖകളോ വരെ; ഓരോ മീഡിയ ഫയലിന് 50 MB, മൊത്തം 250 MB. ഓപ്ഷൻ ഓഫ് ചെയ്താൽ ചരിത്രം മായും. പുതിയ ഡൗൺലോഡുകൾ ഇല്ല.</string>
+    <string name="UltraTelHistoryMedia">ഡൗൺലോഡ് ചെയ്ത മീഡിയ സൂക്ഷിക്കുക</string>
 </resources>

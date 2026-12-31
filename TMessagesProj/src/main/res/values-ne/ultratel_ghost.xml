@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">स्थानीय सन्देश इतिहास</string>
     <string name="UltraTelHistoryDeleted">मेटाइएका सन्देशहरू</string>
     <string name="UltraTelHistoryEdited">सन्देश सम्पादन</string>
-    <string name="UltraTelHistoryInfo">यस उपकरणमा सामान्य पाठ मात्र इन्क्रिप्ट गरेर राखिन्छ। 30 दिन वा 500 रेकर्डसम्म। विकल्प बन्द गर्दा त्यसको इतिहास मेटिन्छ।</string>
+    <string name="UltraTelHistoryInfo">सामान्य सन्देश मात्र यस उपकरणमा इन्क्रिप्ट हुन्छन्। 30 दिन वा 500 रेकर्ड; मिडिया प्रति फाइल 50 MB र जम्मा 250 MB। विकल्प बन्द गर्दा इतिहास मेटिन्छ। नयाँ डाउनलोड हुँदैन।</string>
+    <string name="UltraTelHistoryMedia">डाउनलोड गरिएको मिडिया राख्नुहोस्</string>
 </resources>

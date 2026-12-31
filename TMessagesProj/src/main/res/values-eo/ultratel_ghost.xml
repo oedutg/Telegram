@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Loka mesaĝhistorio</string>
     <string name="UltraTelHistoryDeleted">Forigitaj mesaĝoj</string>
     <string name="UltraTelHistoryEdited">Mesaĝaj redaktoj</string>
-    <string name="UltraTelHistoryInfo">Nur ordinara teksto estas ĉifrite konservata en ĉi tiu aparato. Ĝis 30 tagoj aŭ 500 eroj. Malŝalto forigas la historion.</string>
+    <string name="UltraTelHistoryInfo">Nur ordinaraj mesaĝoj, ĉifrite en ĉi tiu aparato. Ĝis 30 tagoj aŭ 500 eroj; aŭdvidaĵoj ĝis 50 MB por dosiero kaj 250 MB entute. Malŝalto forigas la historion. Sen novaj elŝutoj.</string>
+    <string name="UltraTelHistoryMedia">Konservi elŝutitajn aŭdvidaĵojn</string>
 </resources>

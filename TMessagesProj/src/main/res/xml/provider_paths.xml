@@ -5,4 +5,5 @@
     <files-path name="cache" path="/cache/"/>
     <root-path name="external_files" path="/storage/" />
     <external-files-path name="ultratel_apk" path="Download/" />
+    <cache-path name="ultratel_history_preview" path="ultratel_history_preview/" />
 </paths>

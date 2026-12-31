@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Vietējā ziņojumu vēsture</string>
     <string name="UltraTelHistoryDeleted">Izdzēstie ziņojumi</string>
     <string name="UltraTelHistoryEdited">Ziņojumu labojumi</string>
-    <string name="UltraTelHistoryInfo">Tikai parasts teksts tiek šifrēti glabāts šajā ierīcē. Līdz 30 dienām vai 500 ierakstiem. Izslēdzot opciju, tās vēsture tiek dzēsta.</string>
+    <string name="UltraTelHistoryInfo">Tikai parasti ziņojumi, šifrēti šajā ierīcē. Līdz 30 dienām vai 500 ierakstiem; multivide līdz 50 MB vienam failam un 250 MB kopā. Izslēdzot opciju, vēsture tiek dzēsta. Bez jaunām lejupielādēm.</string>
+    <string name="UltraTelHistoryMedia">Saglabāt lejupielādēto multividi</string>
 </resources>

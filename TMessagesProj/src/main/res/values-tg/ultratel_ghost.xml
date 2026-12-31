@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Таърихи маҳаллии паёмҳо</string>
     <string name="UltraTelHistoryDeleted">Паёмҳои ҳазфшуда</string>
     <string name="UltraTelHistoryEdited">Таҳрири паёмҳо</string>
-    <string name="UltraTelHistoryInfo">Танҳо матни оддӣ дар ин дастгоҳ рамзгузорӣ шуда нигоҳ дошта мешавад. То 30 рӯз ё 500 сабт. Хомӯш кардани интихоб таърихашро пок мекунад.</string>
+    <string name="UltraTelHistoryInfo">Танҳо паёмҳои оддӣ дар ин дастгоҳ рамзгузорӣ мешаванд. То 30 рӯз ё 500 сабт; медиа то 50 MB барои файл ва ҷамъ 250 MB. Хомӯш кардан таърихро пок мекунад. Боргирии нав нест.</string>
+    <string name="UltraTelHistoryMedia">Нигоҳ доштани медиаи боргиришуда</string>
 </resources>

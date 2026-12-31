@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">היסטוריית הודעות מקומית</string>
     <string name="UltraTelHistoryDeleted">הודעות שנמחקו</string>
     <string name="UltraTelHistoryEdited">עריכות הודעות</string>
-    <string name="UltraTelHistoryInfo">רק טקסט רגיל נשמר בהצפנה במכשיר זה. עד 30 ימים או 500 רשומות. כיבוי אפשרות מוחק את ההיסטוריה שלה.</string>
+    <string name="UltraTelHistoryInfo">רק הודעות רגילות, מוצפנות במכשיר זה. עד 30 ימים או 500 רשומות; מדיה עד 50 MB לקובץ ו-250 MB בסך הכול. כיבוי אפשרות מוחק את ההיסטוריה שלה. ללא הורדות חדשות.</string>
+    <string name="UltraTelHistoryMedia">שמירת מדיה שכבר הורדה</string>
 </resources>

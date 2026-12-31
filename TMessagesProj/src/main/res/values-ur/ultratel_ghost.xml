@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">مقامی پیغام کی تاریخچہ</string>
     <string name="UltraTelHistoryDeleted">حذف شدہ پیغامات</string>
     <string name="UltraTelHistoryEdited">پیغامات کی ترامیم</string>
-    <string name="UltraTelHistoryInfo">صرف عام متن اس آلے پر مرموز شکل میں محفوظ ہوتا ہے۔ 30 دن یا 500 اندراجات تک۔ اختیار بند کرنے سے اس کی تاریخچہ مٹ جاتی ہے۔</string>
+    <string name="UltraTelHistoryInfo">صرف عام پیغامات اس آلے پر مرموز شکل میں محفوظ ہوتے ہیں۔ 30 دن یا 500 اندراجات؛ میڈیا فی فائل 50 MB اور کل 250 MB۔ اختیار بند کرنے سے تاریخچہ مٹ جاتی ہے۔ کوئی نیا ڈاؤن لوڈ نہیں۔</string>
+    <string name="UltraTelHistoryMedia">ڈاؤن لوڈ شدہ میڈیا محفوظ کریں</string>
 </resources>

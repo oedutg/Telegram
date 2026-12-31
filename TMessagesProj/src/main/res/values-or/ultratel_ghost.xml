@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">ସ୍ଥାନୀୟ ବାର୍ତ୍ତା ଇତିହାସ</string>
     <string name="UltraTelHistoryDeleted">ବିଲୋପିତ ବାର୍ତ୍ତା</string>
     <string name="UltraTelHistoryEdited">ବାର୍ତ୍ତା ସମ୍ପାଦନା</string>
-    <string name="UltraTelHistoryInfo">କେବଳ ସାଧାରଣ ପାଠ୍ୟ ଏହି ଡିଭାଇସରେ ଏନକ୍ରିପ୍ଟ କରି ରଖାଯାଏ। 30 ଦିନ କିମ୍ବା 500 ରେକର୍ଡ ପର୍ଯ୍ୟନ୍ତ। ବିକଳ୍ପ ବନ୍ଦ କଲେ ଇତିହାସ ବିଲୋପ ହୁଏ।</string>
+    <string name="UltraTelHistoryInfo">କେବଳ ସାଧାରଣ ବାର୍ତ୍ତା ଏହି ଡିଭାଇସରେ ଏନକ୍ରିପ୍ଟ ହୁଏ। 30 ଦିନ କିମ୍ବା 500 ରେକର୍ଡ; ପ୍ରତି ଫାଇଲ 50 MB ଓ ମୋଟ 250 MB ମିଡିଆ। ବିକଳ୍ପ ବନ୍ଦ କଲେ ଇତିହାସ ବିଲୋପ ହୁଏ। ନୂଆ ଡାଉନଲୋଡ୍ ନାହିଁ।</string>
+    <string name="UltraTelHistoryMedia">ଡାଉନଲୋଡ୍ ହୋଇଥିବା ମିଡିଆ ସଞ୍ଚୟ</string>
 </resources>

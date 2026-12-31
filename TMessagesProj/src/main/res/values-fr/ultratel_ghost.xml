@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Historique local des messages</string>
     <string name="UltraTelHistoryDeleted">Messages supprimés</string>
     <string name="UltraTelHistoryEdited">Modifications des messages</string>
-    <string name="UltraTelHistoryInfo">Seul le texte ordinaire est conservé, chiffré sur cet appareil. Jusqu’à 30 jours ou 500 entrées. Désactiver une option efface son historique.</string>
+    <string name="UltraTelHistoryInfo">Uniquement les messages ordinaires, chiffrés sur cet appareil. Jusqu’à 30 jours ou 500 entrées ; médias jusqu’à 50 MB par fichier et 250 MB au total. Désactiver une option efface son historique. Aucun nouveau téléchargement.</string>
+    <string name="UltraTelHistoryMedia">Conserver les médias téléchargés</string>
 </resources>

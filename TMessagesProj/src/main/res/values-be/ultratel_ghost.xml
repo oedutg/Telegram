@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Лакальная гісторыя паведамленняў</string>
     <string name="UltraTelHistoryDeleted">Выдаленыя паведамленні</string>
     <string name="UltraTelHistoryEdited">Рэдагаванне паведамленняў</string>
-    <string name="UltraTelHistoryInfo">Захоўваецца толькі звычайны тэкст у зашыфраваным выглядзе на гэтай прыладзе. Да 30 дзён або 500 запісаў. Адключэнне ачышчае гісторыю.</string>
+    <string name="UltraTelHistoryInfo">Толькі звычайныя паведамленні, зашыфраваныя на прыладзе. Да 30 дзён або 500 запісаў; медыя да 50 MB на файл і 250 MB агулам. Адключэнне ачышчае гісторыю. Без новых спампаванняў.</string>
+    <string name="UltraTelHistoryMedia">Захоўваць спампаваныя медыя</string>
 </resources>

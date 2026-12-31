@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Mahalliy xabarlar tarixi</string>
     <string name="UltraTelHistoryDeleted">Oʻchirilgan xabarlar</string>
     <string name="UltraTelHistoryEdited">Xabar tahrirlari</string>
-    <string name="UltraTelHistoryInfo">Faqat oddiy matn ushbu qurilmada shifrlangan holda saqlanadi. 30 kun yoki 500 yozuvgacha. Tanlovni oʻchirish tarixini tozalaydi.</string>
+    <string name="UltraTelHistoryInfo">Faqat oddiy xabarlar ushbu qurilmada shifrlanadi. 30 kun yoki 500 yozuvgacha; media har faylga 50 MB, jami 250 MB. Tanlovni oʻchirish tarixni tozalaydi. Yangi yuklashlar yoʻq.</string>
+    <string name="UltraTelHistoryMedia">Yuklab olingan mediani saqlash</string>
 </resources>

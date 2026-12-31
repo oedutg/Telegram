@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Historial local de mensaxes</string>
     <string name="UltraTelHistoryDeleted">Mensaxes eliminadas</string>
     <string name="UltraTelHistoryEdited">Edicións de mensaxes</string>
-    <string name="UltraTelHistoryInfo">Só se garda texto normal, cifrado neste dispositivo. Ata 30 días ou 500 entradas. Ao desactivar unha opción bórrase o seu historial.</string>
+    <string name="UltraTelHistoryInfo">Só mensaxes normais, cifradas neste dispositivo. Ata 30 días ou 500 rexistros; multimedia ata 50 MB por ficheiro e 250 MB en total. Desactivar unha opción borra o seu historial. Sen novas descargas.</string>
+    <string name="UltraTelHistoryMedia">Gardar multimedia xa descargada</string>
 </resources>

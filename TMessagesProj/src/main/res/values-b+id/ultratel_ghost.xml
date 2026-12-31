@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Riwayat pesan lokal</string>
     <string name="UltraTelHistoryDeleted">Pesan terhapus</string>
     <string name="UltraTelHistoryEdited">Edit pesan</string>
-    <string name="UltraTelHistoryInfo">Hanya teks biasa yang disimpan secara terenkripsi di perangkat ini. Maksimal 30 hari atau 500 entri. Menonaktifkan opsi akan menghapus riwayatnya.</string>
+    <string name="UltraTelHistoryInfo">Hanya pesan biasa, terenkripsi di perangkat ini. Maksimal 30 hari atau 500 entri; media 50 MB per file dan total 250 MB. Menonaktifkan opsi menghapus riwayatnya. Tidak ada unduhan baru.</string>
+    <string name="UltraTelHistoryMedia">Simpan media yang sudah diunduh</string>
 </resources>

@@ -1,0 +1,202 @@
+package org.telegram.messenger;
+
+import android.util.AtomicFile;
+import android.webkit.MimeTypeMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+import javax.crypto.Cipher;
+import javax.crypto.spec.GCMParameterSpec;
+
+/** Copies only complete, already downloaded ordinary attachments from Telegram cache directories. */
+final class UltraTelHistoryMedia {
+    static final long FILE_LIMIT=50L*1024*1024, TOTAL_LIMIT=250L*1024*1024;
+    static final class Candidate {
+        final String name,mime,identity;
+        final File source;
+        final long bytes;
+        Candidate(String name,String mime,String identity,File source,long bytes) {
+            this.name=name;this.mime=mime;this.identity=identity;this.source=source;this.bytes=bytes;
+        }
+    }
+    private UltraTelHistoryMedia() {}
+    static String identity(TLRPC.Message m) {
+        if (m.media instanceof TLRPC.TL_messageMediaPhoto && m.media.photo!=null)
+            return "p:"+m.media.photo.id;
+        if (m.media instanceof TLRPC.TL_messageMediaDocument && m.media.document!=null)
+            return "d:"+m.media.document.id;
+        return "";
+    }
+    private static boolean inside(File file,File root) throws Exception {
+        if (root==null)return false;
+        String r=root.getCanonicalPath(), f=file.getCanonicalPath();
+        return r.length()>1 && f.startsWith(r+File.separator);
+    }
+    private static File fullFile(File source,long expected) {
+        try {
+            if(source==null || expected<=0 || expected>FILE_LIMIT || !source.isFile() ||
+                !source.canRead() || source.length()!=expected)return null;
+            for(int kind:new int[]{FileLoader.MEDIA_DIR_CACHE,FileLoader.MEDIA_DIR_IMAGE,
+                FileLoader.MEDIA_DIR_VIDEO,FileLoader.MEDIA_DIR_AUDIO,FileLoader.MEDIA_DIR_DOCUMENT}) {
+                if(inside(source,FileLoader.getDirectory(kind)))return source.getCanonicalFile();
+            }
+        }catch(Exception ignored){}
+        return null;
+    }
+    private static File locate(int account,TLObject attach,long id,int dc,int type,long size) {
+        if(size<=0 || size>FILE_LIMIT)return null;
+        // The native getPathToMessage() can use the selected account's file database.
+        // Here lookup is explicitly constrained to the account that owns the update.
+        try {
+            String mapped=FileLoader.getInstance(account).getFileDatabase().getPath(id,dc,type,true);
+            File found=fullFile(mapped!=null?new File(mapped):null,size);
+            if(found!=null)return found;
+            String leaf=FileLoader.getAttachFileName(attach);
+            if(leaf==null || leaf.isEmpty() || !new File(leaf).getName().equals(leaf))return null;
+            found=fullFile(new File(FileLoader.getDirectory(type),leaf),size);
+            if(found!=null)return found;
+            return fullFile(new File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE),leaf),size);
+        }catch(Exception ignored){return null;}
+    }
+    static Candidate candidate(int account,TLRPC.Message m) {
+        if (m.media==null || m.media.ttl_seconds!=0)return null;
+        String identity=identity(m);
+        if(identity.isEmpty())return null;
+        if(m.media instanceof TLRPC.TL_messageMediaDocument) {
+            TLRPC.Document doc=m.media.document;
+            if(doc==null || doc.key!=null || doc.id==0)return null;
+            String mime=doc.mime_type==null||!doc.mime_type.matches("[a-zA-Z0-9.+_-]{1,64}/[a-zA-Z0-9.+_-]{1,96}")?"application/octet-stream":doc.mime_type;
+            String name=FileLoader.getDocumentFileName(doc);
+            if(name==null || name.isEmpty()) name=FileLoader.getAttachFileName(doc);
+            if(name==null || name.isEmpty())return null;
+            int type=MessageObject.isVoiceDocument(doc)?FileLoader.MEDIA_DIR_AUDIO:
+                MessageObject.isVideoDocument(doc)?FileLoader.MEDIA_DIR_VIDEO:FileLoader.MEDIA_DIR_DOCUMENT;
+            return new Candidate(name,mime,identity,locate(account,doc,doc.id,doc.dc_id,type,doc.size),doc.size);
+        }
+        if(m.media instanceof TLRPC.TL_messageMediaPhoto && m.media.photo!=null) {
+            TLRPC.PhotoSize size=FileLoader.getClosestPhotoSizeWithSize(m.media.photo.sizes,
+                AndroidUtilities.getPhotoSize(true),false,null,true);
+            if(size==null || size.location==null || size.location.key!=null || size.size<=0)return null;
+            String name=FileLoader.getAttachFileName(size);
+            if(name==null || name.isEmpty())return null;
+            int type=FileLoader.MEDIA_DIR_IMAGE;
+            return new Candidate(name,"image/jpeg",identity,locate(account,size,size.location.volume_id,
+                size.location.dc_id+(size.location.local_id<<16),type,size.size),size.size);
+        }
+        return null;
+    }
+    private static File directory(int account,long user) {
+        return new File(ApplicationLoader.applicationContext.getNoBackupFilesDir(),
+            UltraTelMessageHistory.keyName(account,user)+"_media");
+    }
+    private static File previewDir(int account,long user) {
+        return new File(new File(ApplicationLoader.applicationContext.getCacheDir(),"ultratel_history_preview"),
+            UltraTelMessageHistory.keyName(account,user));
+    }
+    private static boolean validId(String s) {
+        return s!=null && s.matches("[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}");
+    }
+    private static AtomicFile asset(int account,long user,String id) {
+        if(!validId(id))throw new IllegalArgumentException("bad id");
+        return new AtomicFile(new File(directory(account,user),id+".bin"));
+    }
+    static String capture(int account,long user,Candidate c) {
+        if(c==null || c.source==null || c.bytes<=0 || c.bytes>FILE_LIMIT)return null;
+        String id=UUID.randomUUID().toString();
+        AtomicFile target=asset(account,user,id);
+        FileOutputStream out=null;
+        try {
+            if(fullFile(c.source,c.bytes)==null)return null;
+            if(!directory(account,user).isDirectory()&&!directory(account,user).mkdirs())return null;
+            Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding");
+            cipher.init(Cipher.ENCRYPT_MODE,UltraTelMessageHistory.key(account,user,true));
+            byte[] iv=cipher.getIV();
+            if(iv.length!=12)return null;
+            out=target.startWrite();
+            out.write(1);out.write(iv);
+            try(FileInputStream in=new FileInputStream(c.source)) {
+                byte[] buf=new byte[65536]; int n; long total=0;
+                while((n=in.read(buf))!=-1) {
+                    total+=n;
+                    if(total>c.bytes || total>FILE_LIMIT)throw new IllegalStateException("size changed");
+                    byte[] part=cipher.update(buf,0,n);
+                    if(part!=null)out.write(part);
+                }
+                if(total!=c.bytes)throw new IllegalStateException("partial file");
+                out.write(cipher.doFinal());
+            }
+            target.finishWrite(out);
+            return id;
+        }catch(Exception ignored){
+            if(out!=null)target.failWrite(out);
+            target.delete();
+            return null;
+        }
+    }
+    static void remove(int account,long user,String id) {
+        if(validId(id))asset(account,user,id).delete();
+    }
+    static void prune(int account,long user,Set<String> retained) {
+        File[] files=directory(account,user).listFiles();
+        if(files==null)return;
+        Set<String> allowed=new HashSet<>();
+        for(String id:retained)if(validId(id)){allowed.add(id+".bin");allowed.add(id+".bin.bak");allowed.add(id+".bin.new");}
+        for(File f:files)if(f.isFile()&&!allowed.contains(f.getName()))f.delete();
+    }
+    static void clearPreview(int account,long user) {
+        File dir=previewDir(account,user);
+        File[] files=dir.listFiles();
+        if(files!=null)for(File f:files)if(f.isFile())f.delete();
+        dir.delete();
+    }
+    static void erase(int account,long user) {
+        prune(account,user,new HashSet<>());
+        directory(account,user).delete();
+        clearPreview(account,user);
+    }
+    private static String extension(String name,String mime) {
+        int i=name==null?-1:name.lastIndexOf('.');
+        String ext=i>=0?name.substring(i+1).toLowerCase(java.util.Locale.ROOT):"";
+        if(!ext.matches("[a-z0-9]{1,8}"))ext=MimeTypeMap.getSingleton().getExtensionFromMimeType(mime);
+        if(ext==null || !ext.matches("[a-z0-9]{1,8}") ||
+            ext.matches("apk|apks|xapk|dex|exe|msi|bat|cmd|sh|js|jar|html|htm|svg"))return "bin";
+        return ext;
+    }
+    static File open(int account,long user,String id,String name,String mime,long size) {
+        if(!validId(id) || size<=0 || size>FILE_LIMIT || mime==null ||
+            mime.equals("application/vnd.android.package-archive") || mime.equals("text/html") || mime.equals("image/svg+xml") ||
+            mime.contains("javascript") || mime.contains("executable"))return null;
+        clearPreview(account,user);
+        File dir=previewDir(account,user);
+        if(!dir.isDirectory() && !dir.mkdirs())return null;
+        File out=new File(dir,UUID.randomUUID().toString()+"."+extension(name,mime));
+        try(FileInputStream in=asset(account,user,id).openRead();FileOutputStream result=new FileOutputStream(out)){
+            if(in.read()!=1)throw new IllegalStateException("bad version");
+            byte[] iv=new byte[12];
+            int offset=0,n;
+            while(offset<iv.length&&(n=in.read(iv,offset,iv.length-offset))>0)offset+=n;
+            if(offset!=iv.length)throw new IllegalStateException("invalid iv");
+            Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding");
+            cipher.init(Cipher.DECRYPT_MODE,UltraTelMessageHistory.key(account,user,false),new GCMParameterSpec(128,iv));
+            byte[] buf=new byte[65536];long total=0, written=0;
+            while((n=in.read(buf))!=-1){
+                total+=n;
+                if(total>size+16)throw new IllegalStateException("invalid length");
+                byte[] part=cipher.update(buf,0,n);
+                if(part!=null){written+=part.length;result.write(part);}
+            }
+            byte[] finalBytes=cipher.doFinal();written+=finalBytes.length;result.write(finalBytes);
+            if(total!=size+16 || written!=size)throw new IllegalStateException("invalid length");
+            return out; // available only after GCM authentication succeeds
+        }catch(Exception ignored){
+            out.delete();
+            return null;
+        }
+    }
+}

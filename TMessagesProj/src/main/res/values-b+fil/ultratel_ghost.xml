@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Lokal na kasaysayan ng mensahe</string>
     <string name="UltraTelHistoryDeleted">Mga binurang mensahe</string>
     <string name="UltraTelHistoryEdited">Mga na-edit na mensahe</string>
-    <string name="UltraTelHistoryInfo">Ordinaryong text lang ang naka-encrypt na iniimbak sa device na ito. Hanggang 30 araw o 500 tala. Buburahin ang kasaysayan kapag in-off ang opsyon.</string>
+    <string name="UltraTelHistoryInfo">Ordinaryong mensahe lang, naka-encrypt sa device na ito. Hanggang 30 araw o 500 tala; media hanggang 50 MB bawat file at 250 MB lahat. Kapag in-off ang opsyon, mabubura ang kasaysayan. Walang bagong download.</string>
+    <string name="UltraTelHistoryMedia">I-save ang na-download na media</string>
 </resources>

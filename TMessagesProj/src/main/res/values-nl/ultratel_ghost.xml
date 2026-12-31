@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Lokale berichtgeschiedenis</string>
     <string name="UltraTelHistoryDeleted">Verwijderde berichten</string>
     <string name="UltraTelHistoryEdited">Berichtbewerkingen</string>
-    <string name="UltraTelHistoryInfo">Alleen gewone tekst wordt versleuteld op dit apparaat opgeslagen. Tot 30 dagen of 500 items. Uitschakelen wist de geschiedenis van de optie.</string>
+    <string name="UltraTelHistoryInfo">Alleen gewone berichten, versleuteld op dit apparaat. Tot 30 dagen of 500 items; media tot 50 MB per bestand en 250 MB totaal. Uitschakelen wist de geschiedenis. Geen nieuwe downloads.</string>
+    <string name="UltraTelHistoryMedia">Gedownloade media bewaren</string>
 </resources>

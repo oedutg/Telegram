@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Lokalna historia wiadomości</string>
     <string name="UltraTelHistoryDeleted">Usunięte wiadomości</string>
     <string name="UltraTelHistoryEdited">Edycje wiadomości</string>
-    <string name="UltraTelHistoryInfo">Tylko zwykły tekst jest zapisywany w postaci zaszyfrowanej na tym urządzeniu. Do 30 dni lub 500 wpisów. Wyłączenie opcji czyści jej historię.</string>
+    <string name="UltraTelHistoryInfo">Tylko zwykłe wiadomości, zaszyfrowane na tym urządzeniu. Do 30 dni lub 500 wpisów; multimedia do 50 MB na plik i 250 MB łącznie. Wyłączenie opcji czyści historię. Bez nowych pobrań.</string>
+    <string name="UltraTelHistoryMedia">Zapisuj pobrane multimedia</string>
 </resources>

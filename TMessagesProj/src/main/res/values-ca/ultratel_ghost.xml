@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Historial local de missatges</string>
     <string name="UltraTelHistoryDeleted">Missatges suprimits</string>
     <string name="UltraTelHistoryEdited">Edicions de missatges</string>
-    <string name="UltraTelHistoryInfo">Només es desa text normal, xifrat en aquest dispositiu. Fins a 30 dies o 500 entrades. En desactivar una opció se n’esborra l’historial.</string>
+    <string name="UltraTelHistoryInfo">Només missatges normals, xifrats en aquest dispositiu. Fins a 30 dies o 500 entrades; multimèdia de fins a 50 MB per fitxer i 250 MB en total. Desactivar una opció n’esborra l’historial. Sense descàrregues noves.</string>
+    <string name="UltraTelHistoryMedia">Desa els fitxers multimèdia descarregats</string>
 </resources>

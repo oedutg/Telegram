@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Cronologia locale dei messaggi</string>
     <string name="UltraTelHistoryDeleted">Messaggi eliminati</string>
     <string name="UltraTelHistoryEdited">Modifiche dei messaggi</string>
-    <string name="UltraTelHistoryInfo">Solo il testo normale viene conservato cifrato su questo dispositivo. Fino a 30 giorni o 500 voci. Disattivare un’opzione cancella la sua cronologia.</string>
+    <string name="UltraTelHistoryInfo">Solo messaggi normali, cifrati su questo dispositivo. Fino a 30 giorni o 500 voci; media fino a 50 MB per file e 250 MB in totale. Disattivare un’opzione cancella la cronologia. Nessun nuovo download.</string>
+    <string name="UltraTelHistoryMedia">Salva i media già scaricati</string>
 </resources>

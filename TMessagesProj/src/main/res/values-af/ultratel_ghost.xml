@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Plaaslike boodskapgeskiedenis</string>
     <string name="UltraTelHistoryDeleted">Geskrapte boodskappe</string>
     <string name="UltraTelHistoryEdited">Boodskapwysigings</string>
-    <string name="UltraTelHistoryInfo">Slegs gewone teks word geïnkripteer op hierdie toestel gestoor. Tot 30 dae of 500 inskrywings. Afskakel vee die geskiedenis uit.</string>
+    <string name="UltraTelHistoryInfo">Slegs gewone boodskappe, geïnkripteer op hierdie toestel. Tot 30 dae of 500 inskrywings; media tot 50 MB per lêer en 250 MB totaal. Afskakel vee die geskiedenis uit. Geen nuwe aflaaie nie.</string>
+    <string name="UltraTelHistoryMedia">Stoor afgelaaide media</string>
 </resources>

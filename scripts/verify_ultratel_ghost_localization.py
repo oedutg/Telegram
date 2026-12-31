@@ -63,7 +63,7 @@ def expected_strings(path):
 def verify(apk, resources):
     sources = sorted(resources.glob("values*/ultratel_ghost.xml"))
     base = expected_strings(resources / "values/ultratel_ghost.xml")
-    if len(sources) < 71 or len(base) != 16:
+    if len(sources) < 71 or len(base) != 17:
         raise AssertionError(f"incomplete ghost translation set: {len(sources)} locales, {len(base)} keys")
     errors = []
     with ZipFile(apk) as archive:

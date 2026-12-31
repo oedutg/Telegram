@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Yerli mesaj tarixçəsi</string>
     <string name="UltraTelHistoryDeleted">Silinmiş mesajlar</string>
     <string name="UltraTelHistoryEdited">Mesaj düzəlişləri</string>
-    <string name="UltraTelHistoryInfo">Yalnız adi mətn bu cihazda şifrələnmiş şəkildə saxlanılır. 30 gün və ya 500 qeydədək. Seçimi söndürmək tarixçəni silir.</string>
+    <string name="UltraTelHistoryInfo">Yalnız adi mesajlar bu cihazda şifrələnir. 30 gün və ya 500 qeydədək; hər media faylı 50 MB, ümumilikdə 250 MB. Seçimi söndürmək tarixçəni silir. Yeni endirmə yoxdur.</string>
+    <string name="UltraTelHistoryMedia">Endirilmiş medianı saxla</string>
 </resources>

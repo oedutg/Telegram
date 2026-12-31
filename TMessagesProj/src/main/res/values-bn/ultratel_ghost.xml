@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">স্থানীয় বার্তার ইতিহাস</string>
     <string name="UltraTelHistoryDeleted">মুছে ফেলা বার্তা</string>
     <string name="UltraTelHistoryEdited">বার্তা সম্পাদনার ইতিহাস</string>
-    <string name="UltraTelHistoryInfo">শুধু সাধারণ লেখা এই ডিভাইসে এনক্রিপ্ট করে রাখা হয়। সর্বোচ্চ 30 দিন বা 500টি রেকর্ড। বিকল্প বন্ধ করলে তার ইতিহাস মুছে যাবে।</string>
+    <string name="UltraTelHistoryInfo">শুধু সাধারণ বার্তা এই ডিভাইসে এনক্রিপ্ট করে রাখা হয়। সর্বোচ্চ 30 দিন বা 500 রেকর্ড; মিডিয়া প্রতি ফাইলে 50 MB এবং মোট 250 MB। বিকল্প বন্ধ করলে ইতিহাস মুছবে। নতুন ডাউনলোড নয়।</string>
+    <string name="UltraTelHistoryMedia">ডাউনলোড করা মিডিয়া সংরক্ষণ</string>
 </resources>

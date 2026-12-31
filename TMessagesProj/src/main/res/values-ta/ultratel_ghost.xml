@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">உள்ளூர் செய்தி வரலாறு</string>
     <string name="UltraTelHistoryDeleted">நீக்கப்பட்ட செய்திகள்</string>
     <string name="UltraTelHistoryEdited">செய்தித் திருத்தங்கள்</string>
-    <string name="UltraTelHistoryInfo">சாதாரண உரை மட்டுமே இந்தச் சாதனத்தில் மறையாக்கத்துடன் சேமிக்கப்படும். அதிகபட்சம் 30 நாட்கள் அல்லது 500 பதிவுகள். விருப்பத்தை முடக்கினால் அதன் வரலாறு அழிக்கப்படும்.</string>
+    <string name="UltraTelHistoryInfo">சாதாரண செய்திகள் மட்டுமே இந்தச் சாதனத்தில் மறையாக்கப்படும். 30 நாட்கள் அல்லது 500 பதிவுகள் வரை; ஊடகம் கோப்புக்கு 50 MB, மொத்தம் 250 MB. விருப்பத்தை முடக்கினால் வரலாறு அழியும். புதிய பதிவிறக்கம் இல்லை.</string>
+    <string name="UltraTelHistoryMedia">பதிவிறக்கிய ஊடகத்தைச் சேமி</string>
 </resources>

@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Sejarah mesej setempat</string>
     <string name="UltraTelHistoryDeleted">Mesej dipadam</string>
     <string name="UltraTelHistoryEdited">Suntingan mesej</string>
-    <string name="UltraTelHistoryInfo">Hanya teks biasa disimpan secara disulitkan pada peranti ini. Sehingga 30 hari atau 500 rekod. Mematikan pilihan memadam sejarahnya.</string>
+    <string name="UltraTelHistoryInfo">Hanya mesej biasa, disulitkan pada peranti ini. Sehingga 30 hari atau 500 rekod; media sehingga 50 MB setiap fail dan 250 MB keseluruhan. Mematikan pilihan memadam sejarahnya. Tiada muat turun baharu.</string>
+    <string name="UltraTelHistoryMedia">Simpan media yang telah dimuat turun</string>
 </resources>

@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Local message history</string>
     <string name="UltraTelHistoryDeleted">Deleted messages</string>
     <string name="UltraTelHistoryEdited">Message edits</string>
-    <string name="UltraTelHistoryInfo">Only ordinary text is stored, encrypted on this device. Up to 30 days or 500 entries. Turning off an option clears its history.</string>
+    <string name="UltraTelHistoryInfo">Ordinary messages only, encrypted on this device. Up to 30 days or 500 entries; media up to 50 MB per file and 250 MB total. Disabling an option clears its history. No new downloads.</string>
+    <string name="UltraTelHistoryMedia">Save downloaded media</string>
 </resources>

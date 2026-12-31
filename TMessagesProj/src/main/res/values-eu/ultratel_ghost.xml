@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Tokiko mezuen historia</string>
     <string name="UltraTelHistoryDeleted">Ezabatutako mezuak</string>
     <string name="UltraTelHistoryEdited">Mezuen edizioak</string>
-    <string name="UltraTelHistoryInfo">Testu arrunta bakarrik gordetzen da enkriptatuta gailu honetan. Gehienez 30 egun edo 500 sarrera. Aukera desaktibatzeak historia ezabatzen du.</string>
+    <string name="UltraTelHistoryInfo">Mezu arruntak soilik, gailu honetan enkriptatuta. Gehienez 30 egun edo 500 sarrera; multimedia 50 MB fitxategiko eta 250 MB guztira. Desaktibatzeak historia ezabatzen du. Deskarga berririk ez.</string>
+    <string name="UltraTelHistoryMedia">Gorde deskargatutako multimedia</string>
 </resources>

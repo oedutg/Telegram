@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Հաղորդագրությունների տեղային պատմություն</string>
     <string name="UltraTelHistoryDeleted">Ջնջված հաղորդագրություններ</string>
     <string name="UltraTelHistoryEdited">Հաղորդագրությունների խմբագրումներ</string>
-    <string name="UltraTelHistoryInfo">Միայն սովորական տեքստն է ծածկագրված պահվում այս սարքում։ Մինչև 30 օր կամ 500 գրառում։ Անջատումը մաքրում է պատմությունը։</string>
+    <string name="UltraTelHistoryInfo">Միայն սովորական հաղորդագրություններ՝ ծածկագրված այս սարքում։ Մինչև 30 օր կամ 500 գրառում, մեդիա՝ 50 MB մեկ ֆայլի և ընդհանուր 250 MB։ Անջատումը մաքրում է պատմությունը։ Նոր ներբեռնում չկա։</string>
+    <string name="UltraTelHistoryMedia">Պահել ներբեռնված մեդիան</string>
 </resources>

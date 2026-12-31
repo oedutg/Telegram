@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">ಸ್ಥಳೀಯ ಸಂದೇಶ ಇತಿಹಾಸ</string>
     <string name="UltraTelHistoryDeleted">ಅಳಿಸಲಾದ ಸಂದೇಶಗಳು</string>
     <string name="UltraTelHistoryEdited">ಸಂದೇಶ ಸಂಪಾದನೆಗಳು</string>
-    <string name="UltraTelHistoryInfo">ಸಾಮಾನ್ಯ ಪಠ್ಯವನ್ನು ಮಾತ್ರ ಈ ಸಾಧನದಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಉಳಿಸಲಾಗುತ್ತದೆ. 30 ದಿನ ಅಥವಾ 500 ದಾಖಲೆಗಳವರೆಗೆ. ಆಯ್ಕೆ ಆಫ್ ಮಾಡಿದರೆ ಅದರ ಇತಿಹಾಸ ಅಳಿಯುತ್ತದೆ.</string>
+    <string name="UltraTelHistoryInfo">ಸಾಮಾನ್ಯ ಸಂದೇಶಗಳು ಮಾತ್ರ ಈ ಸಾಧನದಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿರುತ್ತವೆ. 30 ದಿನ ಅಥವಾ 500 ದಾಖಲೆಗಳವರೆಗೆ; ಪ್ರತಿ ಫೈಲ್ 50 MB ಮತ್ತು ಒಟ್ಟು 250 MB ಮೀಡಿಯಾ. ಆಯ್ಕೆ ಆಫ್ ಮಾಡಿದರೆ ಇತಿಹಾಸ ಅಳಿಯುತ್ತದೆ. ಹೊಸ ಡೌನ್‌ಲೋಡ್ ಇಲ್ಲ.</string>
+    <string name="UltraTelHistoryMedia">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಮೀಡಿಯಾ ಉಳಿಸಿ</string>
 </resources>

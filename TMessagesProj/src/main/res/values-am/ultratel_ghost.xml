@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">የአካባቢ መልዕክት ታሪክ</string>
     <string name="UltraTelHistoryDeleted">የተሰረዙ መልዕክቶች</string>
     <string name="UltraTelHistoryEdited">የመልዕክት ለውጦች</string>
-    <string name="UltraTelHistoryInfo">መደበኛ ጽሑፍ ብቻ በዚህ መሣሪያ ላይ ተመስጥሮ ይቀመጣል። እስከ 30 ቀናት ወይም 500 ግቤቶች። አማራጩን ማጥፋት ታሪኩን ይሰርዛል።</string>
+    <string name="UltraTelHistoryInfo">መደበኛ መልዕክቶች ብቻ በዚህ መሣሪያ ላይ ተመስጥረው ይቀመጣሉ። እስከ 30 ቀናት ወይም 500 ግቤቶች፤ ሚዲያ 50 MB በፋይል እና 250 MB ጠቅላላ። አማራጩን ማጥፋት ታሪኩን ይሰርዛል። አዲስ ማውረድ የለም።</string>
+    <string name="UltraTelHistoryMedia">የወረዱ ሚዲያዎችን አስቀምጥ</string>
 </resources>

@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Vietinė žinučių istorija</string>
     <string name="UltraTelHistoryDeleted">Ištrintos žinutės</string>
     <string name="UltraTelHistoryEdited">Žinučių pakeitimai</string>
-    <string name="UltraTelHistoryInfo">Tik įprastas tekstas saugomas šifruotai šiame įrenginyje. Iki 30 dienų arba 500 įrašų. Išjungus parinktį jos istorija išvaloma.</string>
+    <string name="UltraTelHistoryInfo">Tik įprastos žinutės, šifruojamos šiame įrenginyje. Iki 30 dienų arba 500 įrašų; medija iki 50 MB vienam failui ir 250 MB iš viso. Išjungus parinktį išvaloma istorija. Nieko naujai nesiunčiama.</string>
+    <string name="UltraTelHistoryMedia">Saugoti atsisiųstą mediją</string>
 </resources>

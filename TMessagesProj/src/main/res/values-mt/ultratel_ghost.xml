@@ -15,5 +15,6 @@
     <string name="UltraTelHistoryTitle">Storja lokali tal-messaġġi</string>
     <string name="UltraTelHistoryDeleted">Messaġġi mħassra</string>
     <string name="UltraTelHistoryEdited">Editjar ta’ messaġġi</string>
-    <string name="UltraTelHistoryInfo">Jinħażen biss test ordinarju, kriptat fuq dan l-apparat. Sa 30 jum jew 500 rekord. It-tifi tal-għażla jħassar l-istorja tagħha.</string>
+    <string name="UltraTelHistoryInfo">Messaġġi ordinarji biss, kriptati fuq dan l-apparat. Sa 30 jum jew 500 rekord; midja sa 50 MB kull fajl u 250 MB b’kollox. It-tifi tal-għażla jħassar l-istorja. Ebda tniżżil ġdid.</string>
+    <string name="UltraTelHistoryMedia">Issejvja l-midja mniżżla</string>
 </resources>
