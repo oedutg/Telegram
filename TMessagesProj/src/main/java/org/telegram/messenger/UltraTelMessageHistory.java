@@ -222,8 +222,8 @@ public final class UltraTelMessageHistory {
         TLGen_Dialog dialog=controller.getDialog(dialogId);
         if (dialog == null || dialog.ttl_period != 0 || controller.isPeerNoForwards(dialogId)) return false;
         TLGen_User user=controller.getUser(dialogId);
-        // Only ordinary one-to-one chats. No bots, service chats, groups or channels.
-        return user!=null && !user.bot && !user.support && controller.getUserFull(dialogId)!=null;
+        // Ordinary private chats, including bots; exclude service chats, groups and channels.
+        return user!=null && !user.support && controller.getUserFull(dialogId)!=null;
     }
     private static boolean ordinaryContent(TLRPC.Message m) {
         if (!(m instanceof TLRPC.TL_message) || m.id<=0 || m.ttl!=0 || m.ttl_period!=0 ||

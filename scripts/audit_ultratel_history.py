@@ -20,10 +20,11 @@ for marker in ('m.ttl!=0','m.ttl_period!=0','m.noforwards','MessageObject.isEphe
                'dialogId<=0','m.uid>0','dialogId>=0','dialogId<=0 || (mask(account,user)&EDITED)==0',
                'm.media instanceof TLRPC.TL_messageMediaEmpty','DialogObject.isEncryptedDialog(dialogId)',
                'm.media.ttl_seconds!=0','MessageObject.isSecretMedia(m)','m.media.document.key==null',
-               'd.ttl_period=0','isPeerNoForwards(dialogId)','user!=null && !user.bot','dialogId==777000',
+               'd.ttl_period=0','isPeerNoForwards(dialogId)','return user!=null && !user.support && controller.getUserFull(dialogId)!=null','dialogId==777000',
                'getNoBackupFilesDir()','AES/GCM/NoPadding','AndroidKeyStore','LIMIT = 500','RETENTION = 30L',
                'prefs(account).getInt(PREFIX+user,0)','owner(account) != user'):
     assert marker in history, marker
+assert '!user.bot' not in history, 'Private bot dialogs must be eligible'
 for forbidden in ('sendRequest(', 'Log.d(', 'FileLog.', 'HttpURLConnection', 'getExternalStorageDirectory'):
     assert forbidden not in history, forbidden
 assert 'setCurrentAccount(account);' in ui and 'getListViewForSimpleGlass()' in ui
@@ -52,4 +53,4 @@ for path in paths:
     assert len(nodes)==len(names)==17 and keys <= names, path
     for node in nodes:
         assert node.text and 'LOC_ERR' not in node.text, path
-print('Local history source contract OK: opt-in, protected content exclusions, identity, encrypted local media archive, private chats, manual valid references and 71 locales.')
+print('Local history source contract OK: opt-in, protected content exclusions, identity, encrypted local media archive, private chats including bots, manual valid references and 71 locales.')
