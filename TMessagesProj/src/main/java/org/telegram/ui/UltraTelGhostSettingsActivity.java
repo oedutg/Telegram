@@ -9,6 +9,7 @@ import org.telegram.messenger.ContactsController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UltraTelGhostConfig;
 import org.telegram.messenger.UltraTelQuietSettings;
+import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalFragment;
@@ -28,9 +29,25 @@ public class UltraTelGhostSettingsActivity extends UniversalFragment {
     public View createView(Context context) {
         setHasOwnBackground(true);
         View view = super.createView(context);
+        if (simpleActionBar != null) {
+            simpleActionBar.setBackButtonImage(parentLayout != null && parentLayout.isRightLayout()
+                    ? R.drawable.ic_ab_close : R.drawable.ic_ab_back);
+        }
         listView.setSections();
         listView.setSectionsDrawBackground(true);
         return view;
+    }
+
+    // Let BaseFragment attach the native glass header and reserve the status bar,
+    // action bar and navigation bar insets, just like PrivacySettingsActivity.
+    @Override
+    protected RecyclerListView getListViewForSimpleGlass() {
+        return listView;
+    }
+
+    @Override
+    public boolean isSupportEdgeToEdge() {
+        return true;
     }
 
     @Override
