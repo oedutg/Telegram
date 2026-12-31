@@ -194,6 +194,8 @@ import org.telegram.messenger.SvgHelper;
 import org.telegram.messenger.Timer;
 import org.telegram.messenger.TranslateController;
 import org.telegram.messenger.UserConfig;
+import org.telegram.messenger.UltraTelMessageHistory;
+import org.telegram.ui.Cells.UltraTelDeletedMessageCell;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.VideoEditedInfo;
@@ -2971,6 +2973,9 @@ public class ChatActivity extends BaseFragment implements
             .add(NotificationCenter.didLoadSendAsPeers)
             .add(NotificationCenter.closeChatActivity)
             .add(NotificationCenter.messagesDeleted)
+            .add(NotificationCenter.ultraTelHistoryChanged)
+            .add(NotificationCenter.fileLoaded)
+            .add(NotificationCenter.fileLoadFailed)
             .add(NotificationCenter.historyCleared)
             .add(NotificationCenter.messageReceivedByServer)
             .add(NotificationCenter.messageReceivedByAck)
@@ -3416,6 +3421,11 @@ public class ChatActivity extends BaseFragment implements
 
     @Override
     public void onFragmentDestroy() {
+        ultraTelHistoryActive=false;
+        ultraTelHistoryGeneration++;
+        ultraTelHistoryRows.clear();
+        ultraTelHistoryPending=null; ultraTelHistoryFile=null;
+        if (dialog_id>0 && UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA)) UltraTelMessageHistory.clearPreview(currentAccount);
         AndroidUtilities.cancelRunOnUIThread(addToChatsOfferEnd); // [NEWS-ADD-CHATS]
         if (channelMembershipMenu != null) channelMembershipMenu.dismissImmediately();
         TranscribeButton.stopLocal(dialog_id); // [DICTATION] on-device transcriptions of this chat's voice messages
@@ -22183,8 +22193,91 @@ public class ChatActivity extends BaseFragment implements
         }
     }
 
+    // Local deleted messages are separate, read-only RecyclerView rows. They never enter messages,
+    // messagesDict, MessageObject, selection, replies, read receipts or server requests.
+    private final ArrayList<UltraTelMessageHistory.Entry> ultraTelHistoryRows=new ArrayList<>();
+    private boolean ultraTelHistoryActive;
+    private long ultraTelHistoryOwner;
+    private int ultraTelHistoryGeneration;
+    private String ultraTelHistoryFile;
+    private UltraTelMessageHistory.Entry ultraTelHistoryPending;
+
+    private boolean ultraTelCanShowHistory() {
+        return ultraTelHistoryActive && ultraTelHistoryOwner!=0 &&
+            ultraTelHistoryOwner==getUserConfig().getClientUserId() &&
+            chatMode==MODE_DEFAULT && dialog_id>0 && currentUser!=null && currentUser.id==dialog_id && currentEncryptedChat==null &&
+            !inPreviewMode && !isThreadChat() && !isTopic && !isReport() && !isClearingHistory() &&
+            UltraTelMessageHistory.canShowDeletedInChat(currentAccount,dialog_id);
+    }
+
+    private void ultraTelRefreshHistory() {
+        final int generation=++ultraTelHistoryGeneration;
+        if (chatAdapter==null || chatListView==null || !ultraTelCanShowHistory()) {
+            if (!ultraTelHistoryRows.isEmpty()) ultraTelSetHistory(new ArrayList<>());
+            return;
+        }
+        final long peer=dialog_id;
+        UltraTelMessageHistory.loadDeletedForChat(currentAccount,peer,rows -> {
+            if (generation!=ultraTelHistoryGeneration || peer!=dialog_id || !ultraTelCanShowHistory() ||
+                chatAdapter==null || chatListView==null) return;
+            // Never duplicate a message that is still present in this chat's authoritative list.
+            rows.removeIf(e -> e.dialogId!=peer || e.kind!=UltraTelMessageHistory.DELETED || messagesDict[0].get(e.messageId)!=null);
+            ultraTelSetHistory(rows);
+        });
+    }
+
+    private void ultraTelSetHistory(ArrayList<UltraTelMessageHistory.Entry> rows) {
+        if (chatListView!=null && chatListView.isComputingLayout()) {
+            final int generation=ultraTelHistoryGeneration;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (generation==ultraTelHistoryGeneration) ultraTelSetHistory(rows);
+            },16);
+            return;
+        }
+        if (rows.isEmpty() && ultraTelHistoryRows.isEmpty()) return;
+        ultraTelHistoryRows.clear();
+        ultraTelHistoryRows.addAll(rows);
+        if (chatAdapter!=null && chatListView!=null && !isFinishing()) chatAdapter.notifyDataSetChanged(false);
+    }
+
+    private void ultraTelOpenHistoryMedia(UltraTelMessageHistory.Entry entry,boolean allowDownload) {
+        if (!ultraTelCanShowHistory() || entry.dialogId!=dialog_id || !UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA)) return;
+        UltraTelMessageHistory.openMedia(currentAccount,entry,allowDownload,result -> {
+            if (!ultraTelCanShowHistory() || entry.dialogId!=dialog_id || getParentActivity()==null ||
+                !UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA)) {
+                if (result.temporary && result.file!=null) result.file.delete();
+                return;
+            }
+            if (result.pendingName!=null) {
+                ultraTelHistoryFile=result.pendingName; ultraTelHistoryPending=entry;
+                android.widget.Toast.makeText(getParentActivity(),getString(R.string.Downloading),android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+            try {
+                if (result.file!=null && AndroidUtilities.openForView(result.file,result.file.getName(),entry.mime,getParentActivity(),null,true)) return;
+            } catch (Exception ignored) {}
+            if (result.temporary && result.file!=null) result.file.delete();
+            android.widget.Toast.makeText(getParentActivity(),getString(R.string.ErrorOccurred),android.widget.Toast.LENGTH_SHORT).show();
+        });
+    }
+
     @Override
     public void didReceivedNotification(int id, int account, final Object... args) {
+        if (id==NotificationCenter.ultraTelHistoryChanged) {
+            if (account==currentAccount && ultraTelHistoryActive) ultraTelRefreshHistory();
+            return;
+        }
+        if (id==NotificationCenter.fileLoaded || id==NotificationCenter.fileLoadFailed) {
+            if (account==currentAccount && ultraTelHistoryFile!=null && args.length>0 && ultraTelHistoryFile.equals(args[0])) {
+                UltraTelMessageHistory.Entry entry=ultraTelHistoryPending;
+                ultraTelHistoryFile=null; ultraTelHistoryPending=null;
+                if (entry!=null && ultraTelCanShowHistory() && getParentActivity()!=null) {
+                    if (id==NotificationCenter.fileLoaded) ultraTelOpenHistoryMedia(entry,false);
+                    else android.widget.Toast.makeText(getParentActivity(),getString(R.string.ErrorOccurred),android.widget.Toast.LENGTH_SHORT).show();
+                }
+            }
+            return;
+        }
         if (id == NotificationCenter.messagesDidLoad) {
             didReceivedNotification_messagesDidLoad(id, account, args);
         } else {
@@ -22195,6 +22288,7 @@ public class ChatActivity extends BaseFragment implements
             didReceivedNotification6(id, account, args);
             didReceivedNotification7(id, account, args);
         }
+        if (account==currentAccount && ultraTelHistoryActive && (id==NotificationCenter.messagesDeleted || id==NotificationCenter.userInfoDidLoad || id==NotificationCenter.historyCleared || id==NotificationCenter.messagesDidLoad)) ultraTelRefreshHistory();
     }
 
     private void didReceivedNotification_messagesDidLoad(int id, int account, final Object... args) {
@@ -28991,6 +29085,7 @@ public class ChatActivity extends BaseFragment implements
     public void onBecomeFullyVisible() {
         isFullyVisible = true;
         super.onBecomeFullyVisible();
+        if (ultraTelHistoryActive) ultraTelRefreshHistory();
         if (showCloseChatDialogLater) {
             showDialog(closeChatDialog);
         }
@@ -31798,6 +31893,10 @@ public class ChatActivity extends BaseFragment implements
     @Override
     public void onResume() {
         super.onResume();
+        ultraTelHistoryOwner=getUserConfig().getClientUserId();
+        ultraTelHistoryActive=true;
+        if (ultraTelCanShowHistory()) UltraTelMessageHistory.clearPreview(currentAccount);
+        ultraTelRefreshHistory();
         checkShowBlur(false);
         activityResumeTime = System.currentTimeMillis();
         if (wasPaused && currentUser != null && currentUser.bot && chatMode == MODE_DEFAULT) {
@@ -32026,6 +32125,10 @@ public class ChatActivity extends BaseFragment implements
 
     @Override
     public void onPause() {
+        ultraTelHistoryActive=false;
+        ultraTelHistoryGeneration++;
+        ultraTelHistoryPending=null; ultraTelHistoryFile=null;
+        ultraTelSetHistory(new ArrayList<>());
         if (channelMembershipMenu != null) channelMembershipMenu.dismissImmediately();
         org.telegram.messenger.FeedReports.pendingLink.left(); // a link cancelled here sends nothing later
         super.onPause();
@@ -39242,6 +39345,8 @@ public class ChatActivity extends BaseFragment implements
         private Context mContext;
         private boolean isBot;
         private int rowCount;
+        private static final int ULTRATEL_LOCAL_ROW=ChatItemType.ULTRATEL_LOCAL_HISTORY.viewType();
+        private int ultraTelLocalCount;
         private int hintRow = -5;
         private int hintRow2 = -5;
         private int botInfoRow = -5;
@@ -39331,7 +39436,8 @@ public class ChatActivity extends BaseFragment implements
         }
 
         private void updateRowsInternal() {
-            rowCount = 0;
+            ultraTelLocalCount=(!isFrozen && !isFiltered && forwardEndReached[0] && ultraTelCanShowHistory()) ? ultraTelHistoryRows.size() : 0;
+            rowCount = ultraTelLocalCount;
             final ArrayList<MessageObject> messages;
             if (isFrozen) {
                 messages = frozenMessages;
@@ -39405,8 +39511,8 @@ public class ChatActivity extends BaseFragment implements
             } else {
                 loadingUpRow = -5;
                 loadingDownRow = -5;
-                messagesStartRow = 0;
-                messagesEndRow = 0;
+                messagesStartRow = ultraTelLocalCount;
+                messagesEndRow = ultraTelLocalCount;
 
                 if (currentUser != null && !UserObject.isBot(currentUser) && !UserObject.isReplyUser(currentUser) && !UserInfoCell.isEmpty(getMessagesController().getPeerSettings(currentUser.id)) && !MessagesController.isSupportUser(currentUser) && chatMode == MODE_DEFAULT) {
                     userInfoRow = rowCount++;
@@ -39445,6 +39551,9 @@ public class ChatActivity extends BaseFragment implements
                 messages = ChatActivity.this.messages;
             }
 
+            if (!isClearingHistory() && position>=0 && position<ultraTelLocalCount && position<ultraTelHistoryRows.size()) {
+                return Long.MIN_VALUE+ultraTelHistoryRows.get(position).messageId;
+            }
             if (position >= messagesStartRow && position < messagesEndRow) {
                 return messages.get(position - messagesStartRow).stableId;
             } else if (position == botInfoRow || position == botInfoEmptyRow) {
@@ -39471,6 +39580,11 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+            if (viewType==ULTRATEL_LOCAL_ROW) {
+                View local=new UltraTelDeletedMessageCell(mContext);
+                local.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT,RecyclerView.LayoutParams.WRAP_CONTENT));
+                return new RecyclerListView.Holder(local);
+            }
             final ChatItemType type = ChatItemType.of(viewType);
             View view = null;
             if (type == ChatItemType.MESSAGE) {
@@ -39866,6 +39980,11 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
+            if (holder.itemView instanceof UltraTelDeletedMessageCell) {
+                UltraTelMessageHistory.Entry e=(ultraTelCanShowHistory() && position>=0 && position<ultraTelLocalCount && position<ultraTelHistoryRows.size()) ? ultraTelHistoryRows.get(position) : null;
+                ((UltraTelDeletedMessageCell)holder.itemView).bind(e,getThemedColor(Theme.key_chat_inBubble),getThemedColor(Theme.key_chat_messageTextIn),getThemedColor(Theme.key_chat_inTimeText),getThemedColor(Theme.key_text_RedRegular),e!=null && UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA)?()->ultraTelOpenHistoryMedia(e,true):null);
+                return;
+            }
             if (position == botInfoRow || position == botInfoEmptyRow) {
                 BotHelpCell helpView = (BotHelpCell) holder.itemView;
                 if (UserObject.isReplyUser(currentUser)) {
@@ -40487,6 +40606,7 @@ public class ChatActivity extends BaseFragment implements
                     return ChatItemType.BOT_INFO.viewType();
                 }
             }
+            if (!isClearingHistory() && position>=0 && position<ultraTelLocalCount) return ULTRATEL_LOCAL_ROW;
             if (position == hintRow || position == hintRow2) {
                 return ChatItemType.ACTION.viewType();
             }

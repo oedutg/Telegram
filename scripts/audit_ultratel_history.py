@@ -54,3 +54,31 @@ for path in paths:
     for node in nodes:
         assert node.text and 'LOC_ERR' not in node.text, path
 print('Local history source contract OK: opt-in, protected content exclusions, identity, encrypted local media archive, private chats including bots, manual valid references and 71 locales.')
+
+# In-chat rendering uses separate readonly rows, never live Telegram MessageObjects.
+chat=(base/'java/org/telegram/ui/ChatActivity.java').read_text()
+cell=(base/'java/org/telegram/ui/Cells/UltraTelDeletedMessageCell.java').read_text()
+notification=(base/'java/org/telegram/messenger/NotificationCenter.java').read_text()
+rowtype=(base/'java/org/telegram/ui/Cells/Messages/ChatItemType.java').read_text()
+assert 'e.dialogId==onlyDialog && e.kind==DELETED' in history
+assert 'return enabled(account,DELETED) && eligiblePeer(account,dialogId)' in history
+assert 'ultraTelHistoryChanged = totalEvents++' in notification
+assert 'ULTRATEL_LOCAL_HISTORY;' in rowtype
+local=chat.split('    // Local deleted messages are separate, read-only RecyclerView rows.',1)[1].split('    @Override\n    public void didReceivedNotification',1)[0]
+for marker in ('chatMode==MODE_DEFAULT','dialog_id>0','currentUser.id==dialog_id','currentEncryptedChat==null',
+               '!isThreadChat()','!isTopic','!isReport()','!isClearingHistory()',
+               'ultraTelHistoryOwner==getUserConfig().getClientUserId()',
+               'UltraTelMessageHistory.loadDeletedForChat(currentAccount,peer,rows',
+               'e.dialogId!=peer','messagesDict[0].get(e.messageId)!=null','generation!=ultraTelHistoryGeneration'):
+    assert marker in local, marker
+for forbidden in ('messages.add(', 'messagesDict[0].put(', 'new MessageObject(', 'sendRequest(', 'markDialogAsRead'):
+    assert forbidden not in local, forbidden
+assert 'rowCount = ultraTelLocalCount;' in chat
+assert 'messagesStartRow = ultraTelLocalCount;' in chat
+assert 'return Long.MIN_VALUE+ultraTelHistoryRows.get(position).messageId;' in chat
+assert 'holder.itemView instanceof UltraTelDeletedMessageCell' in chat
+assert 'ultraTelOpenHistoryMedia(e,true)' in chat and 'ultraTelOpenHistoryMedia(entry,false)' in chat
+assert 'R.drawable.msg_delete' in cell and 'R.string.UltraTelHistoryTitle' in cell
+assert 'attachment.setOnClickListener(null)' in cell
+assert 'new MessageObject(' not in cell and 'sendRequest(' not in cell
+print('UltraTel in-chat deleted archive rows OK: private scope, local-only, icon, explicit media open.')

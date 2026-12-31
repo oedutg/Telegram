@@ -73,6 +73,11 @@ public final class UltraTelMessageHistory {
     }
     public static boolean enabled(int account, int kind) { return (mask(account, owner(account)) & kind) != 0; }
 
+    private static void historyChanged(int account,long user) {
+        AndroidUtilities.runOnUIThread(() -> {
+            if (owner(account)==user) NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.ultraTelHistoryChanged);
+        });
+    }
     public static void setEnabled(int account, int kind, boolean enabled) {
         long user = owner(account);
         if (user == 0 || (kind != DELETED && kind != EDITED && kind != MEDIA)) return;
@@ -82,8 +87,8 @@ public final class UltraTelMessageHistory {
         }
         if (!enabled) {
             MessagesStorage.getInstance(account).getStorageQueue().postRunnable(
-                () -> clearKind(account,user,kind));
-        }
+                () -> { clearKind(account,user,kind); historyChanged(account,user); });
+        } else historyChanged(account,user);
     }
 
     private static AtomicFile file(int account,long user) {
@@ -189,10 +194,19 @@ public final class UltraTelMessageHistory {
         long user = owner(account);
         MessagesStorage.getInstance(account).getStorageQueue().postRunnable(() -> {
             synchronized (LOCK) { if (user != 0 && owner(account)==user) erase(account,user); }
+            historyChanged(account,user);
             AndroidUtilities.runOnUIThread(done);
         });
     }
-    public static void load(int account, Consumer<ArrayList<Entry>> done) {
+    public static boolean canShowDeletedInChat(int account,long dialogId) {
+        return enabled(account,DELETED) && eligiblePeer(account,dialogId);
+    }
+    public static void loadDeletedForChat(int account,long dialogId,Consumer<ArrayList<Entry>> done) {
+        if (!canShowDeletedInChat(account,dialogId)) { done.accept(new ArrayList<>()); return; }
+        load(account,dialogId,done);
+    }
+    public static void load(int account, Consumer<ArrayList<Entry>> done) { load(account,0,done); }
+    private static void load(int account,long onlyDialog,Consumer<ArrayList<Entry>> done) {
         long user=owner(account);
         MessagesStorage.getInstance(account).getStorageQueue().postRunnable(() -> {
             ArrayList<Entry> result = new ArrayList<>();
@@ -205,7 +219,8 @@ public final class UltraTelMessageHistory {
                         pruneAssets(account,user,stored);
                         int flags=mask(account,user);
                         for (Entry e:stored)
-                            if ((flags&e.kind)!=0 && eligiblePeer(account,e.dialogId)) {
+                            if ((onlyDialog==0 || (e.dialogId==onlyDialog && e.kind==DELETED)) &&
+                                (flags&e.kind)!=0 && eligiblePeer(account,e.dialogId)) {
                                 if ((flags&MEDIA)==0) { e.assetId=""; e.mediaBytes=0; e.mediaName=""; e.mime=""; e.mediaReference=""; }
                                 if(!e.text.isEmpty() || !e.mediaName.isEmpty())result.add(e);
                             }
@@ -309,6 +324,7 @@ public final class UltraTelMessageHistory {
                     prune(items);
                 }
                 write(account,user,items);
+                if (kind==DELETED) historyChanged(account,user);
             } catch (Exception ignored) {}
         }
     }
