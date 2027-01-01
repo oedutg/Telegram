@@ -261,6 +261,7 @@ public class ApplicationLoader extends Application {
             TLGen_User user = UserConfig.getInstance(a).getCurrentUser();
             if (user != null) {
                 MessagesController.getInstance(a).putUser(user, true);
+                UltraTelMessageHistory.removeLegacyDeletedHistory(a);
                 SendMessagesHelper.getInstance(a).checkUnsentMessages();
                 FeedReports.resume(a);
             }

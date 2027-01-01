@@ -1,13 +1,9 @@
 package org.telegram.messenger;
 
 import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.net.Uri;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.AtomicFile;
-import android.util.Base64;
-import org.telegram.tgnet.SerializedData;
 
 import androidx.core.util.Consumer;
 
@@ -17,8 +13,8 @@ import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLGen_User;
-import org.telegram.tlgen.TLGen_Dialog;
 import org.telegram.tlgen.TLGen_UserFull;
+import org.telegram.tlgen.TLGen_Dialog;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -35,33 +31,22 @@ import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 
-/** Optional, on-device text history. Never modifies normal Telegram message deletion or sends anything. */
+/** Optional on-device history of edits. Normal Telegram message deletion remains untouched. */
 public final class UltraTelMessageHistory {
-    public static final int DELETED = 1, EDITED = 2, MEDIA = 4;
-    private static final int ALL = DELETED | EDITED | MEDIA, LIMIT = 500, MAX_FILE = 16 * 1024 * 1024;
+    public static final int EDITED = 2, MEDIA = 4;
+    private static final int ALL = EDITED | MEDIA, LIMIT = 500, MAX_FILE = 16 * 1024 * 1024;
     private static final long RETENTION = 30L * 24 * 60 * 60 * 1000;
     private static final String PREFIX = "ultratel_local_history_";
     private static final Object LOCK = new Object();
-    private static final int SNAPSHOT_LIMIT = 12 * 1024;
 
     public static final class Entry {
         public final long dialogId, time;
         public final int messageId, kind, version;
-        public int sentAt;
-        public boolean outgoing;
         public final String chat, text;
         public String mediaName="", mime="", assetId="";
         private String mediaReference="";
-        // Bounded original TL message, stored only inside the encrypted local archive.
-        private String presentation="";
         public long mediaBytes;
         private UltraTelHistoryMedia.Candidate candidate;
-        private int previewAccount=-1;
-        private long previewOwner;
-        /** Only entries returned by the verified history loader can produce a thumbnail. */
-        public void loadPreview(Consumer<MediaPreview> done) {
-            UltraTelMessageHistory.loadPreview(this,done);
-        }
         public boolean hasMedia() { return !assetId.isEmpty() && mediaBytes>0; }
         public boolean hasReference() { return !mediaReference.isEmpty(); }
         Entry(long dialogId, int messageId, int kind, int version, long time, String chat, String text) {
@@ -71,17 +56,14 @@ public final class UltraTelMessageHistory {
         Entry(JSONObject o) throws Exception {
             this(o.getLong("dialog"), o.getInt("message"), o.getInt("kind"),
                 o.optInt("version"), o.getLong("time"), o.getString("chat"), o.getString("text"));
-            sentAt=o.optInt("sentAt",0); outgoing=o.optBoolean("outgoing",false);
             mediaName=o.optString("mediaName",""); mime=o.optString("mime","");
             assetId=o.optString("assetId",""); mediaBytes=o.optLong("mediaBytes",0);
             mediaReference=o.optString("reference","");
-            presentation=o.optString("presentation","");
         }
         JSONObject json() throws Exception {
             return new JSONObject().put("dialog",dialogId).put("message",messageId)
                 .put("kind",kind).put("version",version).put("time",time).put("chat",chat).put("text",text)
-                .put("sentAt",sentAt).put("outgoing",outgoing)
-                .put("mediaName",mediaName).put("mime",mime).put("assetId",assetId).put("mediaBytes",mediaBytes).put("reference",mediaReference).put("presentation",presentation);
+                .put("mediaName",mediaName).put("mime",mime).put("assetId",assetId).put("mediaBytes",mediaBytes).put("reference",mediaReference);
         }
     }
     private UltraTelMessageHistory() {}
@@ -93,22 +75,17 @@ public final class UltraTelMessageHistory {
     }
     public static boolean enabled(int account, int kind) { return (mask(account, owner(account)) & kind) != 0; }
 
-    private static void historyChanged(int account,long user) {
-        AndroidUtilities.runOnUIThread(() -> {
-            if (owner(account)==user) NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.ultraTelHistoryChanged);
-        });
-    }
     public static void setEnabled(int account, int kind, boolean enabled) {
         long user = owner(account);
-        if (user == 0 || (kind != DELETED && kind != EDITED && kind != MEDIA)) return;
+        if (user == 0 || (kind != EDITED && kind != MEDIA)) return;
         synchronized (LOCK) {
             int flags = mask(account,user);
             prefs(account).edit().putInt(PREFIX+user,enabled ? flags|kind : flags&~kind).apply();
         }
         if (!enabled) {
             MessagesStorage.getInstance(account).getStorageQueue().postRunnable(
-                () -> { clearKind(account,user,kind); historyChanged(account,user); });
-        } else historyChanged(account,user);
+                () -> clearKind(account,user,kind));
+        }
     }
 
     private static AtomicFile file(int account,long user) {
@@ -157,19 +134,13 @@ public final class UltraTelMessageHistory {
     }
     private static void prune(ArrayList<Entry> entries) {
         long cutoff = System.currentTimeMillis()-RETENTION;
-        entries.removeIf(e -> e.time < cutoff || e.dialogId<=0 || DialogObject.isEncryptedDialog(e.dialogId));
+        entries.removeIf(e -> e.kind != EDITED || e.time < cutoff || e.dialogId<=0 || DialogObject.isEncryptedDialog(e.dialogId));
         while (entries.size() > LIMIT) entries.remove(entries.size()-1);
     }
     private static void write(int account,long user,ArrayList<Entry> entries) throws Exception {
         AtomicFile target = file(account,user);
         prune(entries);
         if (entries.isEmpty()) { target.delete(); UltraTelHistoryMedia.prune(account,user,new HashSet<>()); return; }
-        // Keep the existing archive size budget. Older snapshot metadata falls back to the previous renderer.
-        int presentationBudget=2*1024*1024;
-        for (Entry e:entries) {
-            if(e.presentation.length()>presentationBudget)e.presentation="";
-            else presentationBudget-=e.presentation.length();
-        }
         JSONArray data = new JSONArray();
         for (Entry e:entries) data.put(e.json());
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
@@ -192,7 +163,7 @@ public final class UltraTelMessageHistory {
                 if (mask(account,user)==0) { erase(account,user); return; }
                 ArrayList<Entry> entries = read(account,user);
                 if (kind==MEDIA) {
-                    for (Entry e:entries) { if(!e.mediaName.isEmpty() || e.hasReference() || e.hasMedia()) e.presentation=""; e.assetId=""; e.mediaBytes=0; e.mediaName=""; e.mime=""; e.mediaReference=""; }
+                    for (Entry e:entries) { e.assetId=""; e.mediaBytes=0; e.mediaName=""; e.mime=""; e.mediaReference=""; }
                     entries.removeIf(e -> e.text.isEmpty());
                     UltraTelHistoryMedia.clearPreview(account,user);
                 } else entries.removeIf(e -> (e.kind & kind) != 0);
@@ -208,6 +179,33 @@ public final class UltraTelMessageHistory {
         UltraTelHistoryMedia.erase(account,user);
         try { store().deleteEntry(keyName(account,user)); } catch (Exception ignored) {}
     }
+    /** Migration for accounts that used an older build with deleted-message history. */
+    public static void removeLegacyDeletedHistory(int account) {
+        final long user=owner(account);
+        if (user==0) return;
+        final String migrationKey=PREFIX+"remove_deleted_v1_"+user;
+        synchronized (LOCK) {
+            if (prefs(account).getBoolean(migrationKey,false)) return;
+            prefs(account).edit().putInt(PREFIX+user,mask(account,user)).apply();
+        }
+        MessagesStorage.getInstance(account).getStorageQueue().postRunnable(() -> {
+            synchronized (LOCK) {
+                if (owner(account)!=user || prefs(account).getBoolean(migrationKey,false)) return;
+                try {
+                    ArrayList<Entry> entries=read(account,user);
+                    final int previousSize=entries.size();
+                    prune(entries);
+                    if (entries.size()!=previousSize) write(account,user,entries);
+                    pruneAssets(account,user,entries);
+                    UltraTelHistoryMedia.clearPreview(account,user);
+                    prefs(account).edit().putBoolean(migrationKey,true).apply();
+                } catch (Exception ignored) {
+                    // Do not erase edit history if the encrypted archive is unavailable.
+                    // Retry on a later startup; deleted entries are never exposed.
+                }
+            }
+        });
+    }
     public static void forgetOnLogout(int account) {
         long user = owner(account);
         if (user == 0) return;
@@ -220,42 +218,10 @@ public final class UltraTelMessageHistory {
         long user = owner(account);
         MessagesStorage.getInstance(account).getStorageQueue().postRunnable(() -> {
             synchronized (LOCK) { if (user != 0 && owner(account)==user) erase(account,user); }
-            historyChanged(account,user);
             AndroidUtilities.runOnUIThread(done);
         });
     }
-    /** Remove only one encrypted local archive entry; never call Telegram deletion APIs. */
-    public static void removeLocalEntry(int account, Entry selected, Consumer<Boolean> done) {
-        final long user=owner(account);
-        if(selected==null || user==0 || selected.previewAccount!=account || selected.previewOwner!=user) {
-            done.accept(false); return;
-        }
-        MessagesStorage.getInstance(account).getStorageQueue().postRunnable(() -> {
-            boolean removed=false;
-            synchronized(LOCK) {
-                try {
-                    if(owner(account)==user) {
-                        ArrayList<Entry> entries=read(account,user);
-                        removed=entries.removeIf(e->e.dialogId==selected.dialogId && e.messageId==selected.messageId &&
-                            e.kind==selected.kind && e.time==selected.time && e.version==selected.version);
-                        if(removed)write(account,user,entries);
-                    }
-                } catch(Exception ignored) { removed=false; }
-            }
-            final boolean ok=removed;
-            if(ok)historyChanged(account,user);
-            AndroidUtilities.runOnUIThread(()->done.accept(ok && owner(account)==user));
-        });
-    }
-    public static boolean canShowDeletedInChat(int account,long dialogId) {
-        return enabled(account,DELETED) && eligiblePeer(account,dialogId);
-    }
-    public static void loadDeletedForChat(int account,long dialogId,Consumer<ArrayList<Entry>> done) {
-        if (!canShowDeletedInChat(account,dialogId)) { done.accept(new ArrayList<>()); return; }
-        load(account,dialogId,done);
-    }
-    public static void load(int account, Consumer<ArrayList<Entry>> done) { load(account,0,done); }
-    private static void load(int account,long onlyDialog,Consumer<ArrayList<Entry>> done) {
+    public static void load(int account, Consumer<ArrayList<Entry>> done) {
         long user=owner(account);
         MessagesStorage.getInstance(account).getStorageQueue().postRunnable(() -> {
             ArrayList<Entry> result = new ArrayList<>();
@@ -267,15 +233,11 @@ public final class UltraTelMessageHistory {
                         if (old!=stored.size()) write(account,user,stored);
                         pruneAssets(account,user,stored);
                         int flags=mask(account,user);
-                        HashMap<Long, TLGen_User> checkedPeers = new HashMap<>();
+                        HashMap<Long, TLGen_User> checkedPeers=new HashMap<>();
                         for (Entry e:stored)
-                            if ((onlyDialog==0 || (e.dialogId==onlyDialog && e.kind==DELETED)) &&
-                                (flags&e.kind)!=0 && eligiblePeerOnStorage(account,e.dialogId,checkedPeers)!=null) {
-                                if ((flags&MEDIA)==0) { if(!e.mediaName.isEmpty() || e.hasReference() || e.hasMedia()) e.presentation=""; e.assetId=""; e.mediaBytes=0; e.mediaName=""; e.mime=""; e.mediaReference=""; }
-                                if(!e.text.isEmpty() || !e.mediaName.isEmpty()) {
-                                    e.previewAccount=account; e.previewOwner=user;
-                                    result.add(e);
-                                }
+                            if (e.kind==EDITED && (flags&e.kind)!=0 && eligiblePeerOnStorage(account,e.dialogId,checkedPeers)!=null) {
+                                if ((flags&MEDIA)==0) { e.assetId=""; e.mediaBytes=0; e.mediaName=""; e.mime=""; e.mediaReference=""; }
+                                if(!e.text.isEmpty() || !e.mediaName.isEmpty())result.add(e);
                             }
                     }
                 } catch (Exception ignored) {}
@@ -341,54 +303,11 @@ public final class UltraTelMessageHistory {
         return (m.media instanceof TLRPC.TL_messageMediaDocument && m.media.document!=null && m.media.document.key==null) ||
                (m.media instanceof TLRPC.TL_messageMediaPhoto && m.media.photo!=null);
     }
-    // Never insert this copy into messages, messagesDict or Telegram storage. This is
-    // a bounded presentation only; old archive entries retain the existing fallback.
-    private static String snapshot(TLRPC.Message m) {
-        SerializedData data = null;
-        try {
-            if (!ordinaryContent(m) || m.getObjectSize() > SNAPSHOT_LIMIT) return "";
-            if ((m.media!=null && m.media.spoiler) || (m.restriction_reason!=null && !m.restriction_reason.isEmpty())) return "";
-            data = new SerializedData();
-            m.serializeToStream(data);
-            byte[] bytes = data.toByteArray();
-            return bytes.length > 0 && bytes.length <= SNAPSHOT_LIMIT ?
-                Base64.encodeToString(bytes, Base64.NO_WRAP) : "";
-        } catch (Exception ignored) { return ""; }
-        finally { if (data != null) data.cleanup(); }
-    }
-
-    public static MessageObject presentation(int account, Entry e) {
-        if (e == null || e.previewAccount != account || e.previewOwner != owner(account) ||
-            e.kind != DELETED || !canShowDeletedInChat(account, e.dialogId) ||
-            e.presentation.isEmpty() || e.presentation.length() > SNAPSHOT_LIMIT * 2) return null;
-        SerializedData data = null;
-        try {
-            byte[] bytes = Base64.decode(e.presentation, Base64.NO_WRAP);
-            if (bytes.length == 0 || bytes.length > SNAPSHOT_LIMIT) return null;
-            data = new SerializedData(bytes);
-            TLRPC.Message original = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
-            if (original == null || !ordinaryContent(original) || (original.media!=null && original.media.spoiler) ||
-                (original.restriction_reason!=null && !original.restriction_reason.isEmpty()) || original.id != e.messageId ||
-                original.date != e.sentAt || MessageObject.getDialogId(original) != e.dialogId) return null;
-            if (original.media != null && !(original.media instanceof TLRPC.TL_messageMediaEmpty) &&
-                !enabled(account, MEDIA)) return null;
-            // No live reply lookup, draft, local path or download metadata.
-            original.attachPath = "";
-            original.replyMessage = null;
-            original.unread = false;
-            original.media_unread = false;
-            MessageObject copy = new MessageObject(account, original, false, false);
-            copy.loadingCancelled = true;
-            return copy;
-        } catch (Exception ignored) { return null; }
-        finally { if (data != null) data.cleanup(); }
-    }
-
     // On the existing MessagesStorage queue, read only a prior ordinary text row,
     // before the normal server update removes or replaces it.
     private static ArrayList<Entry> prior(int account,long did,ArrayList<Integer> ids,int kind,TLRPC.Message replacement) {
         ArrayList<Entry> entries=new ArrayList<>();
-        if (did<0 || ids==null || ids.isEmpty()) return entries;
+        if (did<=0 || kind!=EDITED || replacement==null || ids==null || ids.isEmpty()) return entries;
         StringBuilder mids=new StringBuilder(); HashSet<Integer> included=new HashSet<>();
         for (Integer id:ids) {
             if (id==null || id<=0 || !included.add(id)) continue;
@@ -402,7 +321,7 @@ public final class UltraTelMessageHistory {
             c=MessagesStorage.getInstance(account).getDatabase().queryFinalized(
                 "SELECT m.uid,m.mid,m.data FROM messages_v2 m JOIN dialogs d ON d.did=m.uid " +
                 "WHERE m.uid>0 AND m.ttl=0 AND d.ttl_period=0 AND m.mid IN ("+mids+") AND "+
-                "m.is_channel=0"+(did==0?"":" AND m.uid="+did));
+                "m.is_channel=0 AND m.uid="+did);
             HashMap<Long, TLGen_User> checkedPeers=new HashMap<>();
             while (c.next()) {
                 long dialog=c.longValue(0); int mid=c.intValue(1);
@@ -419,39 +338,21 @@ public final class UltraTelMessageHistory {
                 String chatName=UserObject.getUserName(peer);
                 if (chatName==null || chatName.trim().isEmpty())continue;
                 Entry entry=new Entry(dialog,mid,kind,old.edit_date!=0 ? old.edit_date : old.date,System.currentTimeMillis(),chatName,old.message==null?"":old.message);
-                entry.sentAt=old.date; entry.outgoing=old.out;
-                
                 UltraTelHistoryMedia.Candidate candidate=enabled(account,MEDIA)?UltraTelHistoryMedia.candidate(account,old):null;
                 if(candidate!=null){
                     entry.mediaName=candidate.name.length()>200?candidate.name.substring(0,200):candidate.name;
                     entry.mime=candidate.mime;
                     entry.candidate=candidate;
-                }
-                // Preserve the original reference even when a complete cached file is unavailable.
-                if(enabled(account,MEDIA)) {
                     entry.mediaReference=UltraTelHistoryMedia.reference(old);
-                    if(candidate==null && !entry.mediaReference.isEmpty()) {
-                        if(old.media instanceof TLRPC.TL_messageMediaDocument) {
-                            entry.mediaName=FileLoader.getAttachFileName(old.media.document);
-                            String mime=old.media.document.mime_type;
-                            entry.mime=mime!=null && mime.matches("[a-zA-Z0-9.+_-]{1,64}/[a-zA-Z0-9.+_-]{1,96}")?mime:"application/octet-stream";
-                            if(entry.mediaName==null || entry.mediaName.isEmpty())entry.mediaName="document";
-                        } else {
-                            entry.mediaName="photo.jpg"; entry.mime="image/jpeg";
-                        }
-                        if(entry.mediaName.length()>200)entry.mediaName=entry.mediaName.substring(0,200);
-                    }
                 }
                 if(entry.text.isEmpty() && entry.mediaName.isEmpty())continue;
-                if (kind==DELETED && (old.media==null || old.media instanceof TLRPC.TL_messageMediaEmpty || (enabled(account,MEDIA) && !entry.mediaName.isEmpty())))
-                    entry.presentation=snapshot(old);
                 entries.add(entry);
             }
         } catch (Exception ignored) {} finally { if(c!=null)c.dispose(); }
         return entries;
     }
     private static void append(int account,long user,int kind,ArrayList<Entry> added) {
-        if (added.isEmpty())return;
+        if (kind!=EDITED || added.isEmpty())return;
         synchronized (LOCK) {
             if ((mask(account,user)&kind)==0)return;
             try {
@@ -461,8 +362,7 @@ public final class UltraTelMessageHistory {
                 long copied=0;
                 for (Entry e:added) {
                     // Deduplicate retransmitted events without merging distinct messages or later versions.
-                    if (kind==DELETED && items.stream().anyMatch(x -> x.kind==kind && x.dialogId==e.dialogId && x.messageId==e.messageId)) continue;
-                    else if (items.stream().anyMatch(x -> x.kind==kind && x.dialogId==e.dialogId && x.messageId==e.messageId && x.version==e.version && x.text.equals(e.text) && x.mediaName.equals(e.mediaName))) continue;
+                    if (items.stream().anyMatch(x -> x.kind==kind && x.dialogId==e.dialogId && x.messageId==e.messageId && x.version==e.version && x.text.equals(e.text) && x.mediaName.equals(e.mediaName))) continue;
                     if((mask(account,user)&MEDIA)!=0 && e.candidate!=null && e.candidate.source!=null &&
                         e.candidate.bytes>0 && copied+e.candidate.bytes<=UltraTelHistoryMedia.TOTAL_LIMIT) {
                         makeSpace(account,user,items,e.candidate.bytes);
@@ -474,7 +374,6 @@ public final class UltraTelMessageHistory {
                     prune(items);
                 }
                 write(account,user,items);
-                if (kind==DELETED) historyChanged(account,user);
             } catch (Exception ignored) {}
         }
     }
@@ -499,68 +398,15 @@ public final class UltraTelMessageHistory {
         if(user!=0)MessagesStorage.getInstance(account).getStorageQueue().postRunnable(
             () -> UltraTelHistoryMedia.clearPreview(account,user));
     }
-    public static final class MediaPreview {
-        public final Bitmap thumbnail;
-        public final int width,height,duration;
-        public final long size;
-        public final boolean cached;
-        MediaPreview(Bitmap thumbnail,int width,int height,int duration,long size,boolean cached) {
-            this.thumbnail=thumbnail;this.width=width;this.height=height;this.duration=duration;this.size=size;this.cached=cached;
-        }
-    }
-    private static void loadPreview(Entry e,Consumer<MediaPreview> done) {
-        final int account=e.previewAccount;
-        final long user=e.previewOwner;
-        if(account<0 || user==0 || owner(account)!=user || e.kind!=DELETED ||
-           !enabled(account,MEDIA) || !canShowDeletedInChat(account,e.dialogId)) { done.accept(null); return; }
-        // No download or decryption of full archived media during rendering.
-        MessagesStorage.getInstance(account).getStorageQueue().postRunnable(() -> {
-            boolean allowed=false;
-            try {
-                allowed=owner(account)==user && (mask(account,user)&(DELETED|MEDIA))==(DELETED|MEDIA) &&
-                    eligiblePeerOnStorage(account,e.dialogId,new HashMap<>())!=null;
-            } catch(Exception ignored) {}
-            if(!allowed) { AndroidUtilities.runOnUIThread(()->done.accept(null)); return; }
-            Utilities.globalQueue.postRunnable(()->{
-                MediaPreview preview=null;
-                if(owner(account)==user && (mask(account,user)&(DELETED|MEDIA))==(DELETED|MEDIA))
-                    preview=UltraTelHistoryMedia.preview(account,e.mediaReference);
-                final MediaPreview result=preview;
-                AndroidUtilities.runOnUIThread(() -> done.accept(owner(account)==user &&
-                    enabled(account,MEDIA) && canShowDeletedInChat(account,e.dialogId)?result:null));
-            });
-        });
-    }
-
-    /** A native playback offer for an ordinary video whose original reference was received earlier. */
-    public static final class StreamOffer {
-        public final Uri uri;
-        public final String cachePath;
-        public final int width,height,duration;
-        public final long size;
-        StreamOffer(Uri uri,String cachePath,int width,int height,int duration,long size) {
-            this.uri=uri;this.cachePath=cachePath;this.width=width;this.height=height;this.duration=duration;this.size=size;
-        }
-    }
     public static final class OpenResult {
         public final File file;
         public final boolean temporary;
         public final String pendingName;
-        public final StreamOffer stream;
         OpenResult(File file,boolean temporary,String pendingName) {
-            this(file,temporary,pendingName,null);
-        }
-        OpenResult(File file,boolean temporary,String pendingName,StreamOffer stream) {
-            this.file=file;this.temporary=temporary;this.pendingName=pendingName;this.stream=stream;
+            this.file=file;this.temporary=temporary;this.pendingName=pendingName;
         }
     }
     public static void openMedia(int account,Entry selected,boolean allowDownload,Consumer<OpenResult> done) {
-        openMedia(account,selected,allowDownload,null,null,done);
-    }
-    public static void openMedia(int account,Entry selected,boolean allowDownload,File completed,String completedName,Consumer<OpenResult> done) {
-        openMedia(account,selected,allowDownload,completed,completedName,false,done);
-    }
-    public static void openMedia(int account,Entry selected,boolean allowDownload,File completed,String completedName,boolean preferStream,Consumer<OpenResult> done) {
         long user=owner(account);
         MessagesStorage.getInstance(account).getStorageQueue().postRunnable(() -> {
             OpenResult opened=new OpenResult(null,false,null);
@@ -570,22 +416,13 @@ public final class UltraTelMessageHistory {
                         ArrayList<Entry> entries=read(account,user);prune(entries);
                         HashMap<Long, TLGen_User> checkedPeers=new HashMap<>();
                         for(Entry e:entries){
-                            if(e.dialogId==selected.dialogId && e.messageId==selected.messageId && e.kind==selected.kind &&
+                            if(e.kind==EDITED && e.dialogId==selected.dialogId && e.messageId==selected.messageId && e.kind==selected.kind &&
                                e.time==selected.time && e.version==selected.version && (mask(account,user)&e.kind)!=0 &&
                                eligiblePeerOnStorage(account,e.dialogId,checkedPeers)!=null){
                                 File file=e.hasMedia()?UltraTelHistoryMedia.open(account,user,e.assetId,e.mediaName,e.mime,e.mediaBytes):null;
                                 if(file!=null)opened=new OpenResult(file,true,null);
                                 else if(e.hasReference()){
-                                    UltraTelHistoryMedia.RefResult result=UltraTelHistoryMedia.openReference(account,e.mediaReference,false,completed,completedName);
-                                    if(result.file==null && allowDownload && preferStream && e.kind==DELETED) {
-                                        StreamOffer offer=UltraTelHistoryMedia.streamFor(account,user,e.mediaReference);
-                                        if(offer!=null) {
-                                            opened=new OpenResult(null,false,null,offer);
-                                            break;
-                                        }
-                                    }
-                                    if(result.file==null && allowDownload)
-                                        result=UltraTelHistoryMedia.openReference(account,e.mediaReference,allowDownload,completed,completedName);
+                                    UltraTelHistoryMedia.RefResult result=UltraTelHistoryMedia.openReference(account,e.mediaReference,allowDownload);
                                     opened=new OpenResult(result.file,false,result.pendingName);
                                     // Keep small successfully downloaded ordinary files in the encrypted archive too.
                                     if(result.file!=null && result.file.length()>0 && result.file.length()<=UltraTelHistoryMedia.FILE_LIMIT){
@@ -595,8 +432,8 @@ public final class UltraTelMessageHistory {
                                             new UltraTelHistoryMedia.Candidate(e.mediaName,e.mime,"",result.file,bytes));
                                         if(asset!=null){
                                             e.assetId=asset;e.mediaBytes=bytes;write(account,user,entries);
-                                            // The validated native cache file is already readable; do not
-                                            // decrypt a second copy just to start playback.
+                                            File preview=UltraTelHistoryMedia.open(account,user,asset,e.mediaName,e.mime,bytes);
+                                            if(preview!=null)opened=new OpenResult(preview,true,null);
                                         }
                                     }
                                 }
@@ -614,9 +451,6 @@ public final class UltraTelMessageHistory {
                 }else done.accept(output);
             });
         });
-    }
-    public static void beforeServerDelete(int account,long user,long dialogId,ArrayList<Integer> ids) {
-        if (dialogId>=0 && (mask(account,user)&DELETED)!=0)append(account,user,DELETED,prior(account,dialogId,ids,DELETED,null));
     }
     public static void beforeServerEdit(int account,long dialogId,List<TLRPC.Message> replacements) {
         long user=owner(account);

@@ -15959,13 +15959,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     protected void deleteMessagesByPush(long dialogId, ArrayList<Integer> ids, long channelId) {
-        final long historyOwner = getUserConfig().getClientUserId();
         getMessagesStorage().getStorageQueue().postRunnable(() -> {
-            // Push can arrive before the MTProto deletion update.
-            // Capture the prior local row before continuing normal native deletion.
-            if (dialogId > 0 && channelId == 0) {
-                UltraTelMessageHistory.beforeServerDelete(currentAccount, historyOwner, dialogId, ids);
-            }
             AndroidUtilities.runOnUIThread(() -> {
                 getNotificationCenter().postNotificationName(NotificationCenter.messagesDeleted, ids, channelId, false);
                 if (channelId == 0) {
@@ -19682,9 +19676,7 @@ public class MessagesController extends BaseController implements NotificationCe
             for (int a = 0, size = deletedMessages.size(); a < size; a++) {
                 long key = deletedMessages.keyAt(a);
                 ArrayList<Integer> arrayList = deletedMessages.valueAt(a);
-                final long historyOwner = getUserConfig().getClientUserId();
                 getMessagesStorage().getStorageQueue().postRunnable(() -> {
-                    UltraTelMessageHistory.beforeServerDelete(currentAccount, historyOwner, key, arrayList);
                     ArrayList<Long> dialogIds = getMessagesStorage().markMessagesAsDeleted(key, arrayList, false, true, 0, 0);
                     getMessagesStorage().updateDialogsWithDeletedMessages(key, -key, arrayList, dialogIds);
                 });

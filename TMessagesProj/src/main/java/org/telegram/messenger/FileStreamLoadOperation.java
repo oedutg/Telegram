@@ -36,7 +36,6 @@ import java.util.ArrayList;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
 
 @OptIn(markerClass = UnstableApi.class)
 public class FileStreamLoadOperation implements DataSource, FileLoadOperationStream {
@@ -56,15 +55,6 @@ public class FileStreamLoadOperation implements DataSource, FileLoadOperationStr
     private TLRPC.Document document;
     private Object parentObject;
     private int currentAccount;
-    private boolean ultraTelArchiveStream;
-    private long ultraTelArchiveOwner;
-
-    private boolean ultraTelArchiveScope() {
-        return currentAccount>=0 && currentAccount<UserConfig.MAX_ACCOUNT_COUNT && ultraTelArchiveOwner!=0 &&
-            UserConfig.getInstance(currentAccount).getClientUserId()==ultraTelArchiveOwner &&
-            UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.DELETED) &&
-            UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA);
-    }
     File currentFile;
 
     private static final ConcurrentHashMap<Long, Integer> priorityMap = new ConcurrentHashMap<>();
@@ -98,11 +88,7 @@ public class FileStreamLoadOperation implements DataSource, FileLoadOperationStr
         uri = dataSpec.uri;
         transferInitializing(dataSpec);
         currentAccount = Utilities.parseInt(uri.getQueryParameter("account"));
-        ultraTelArchiveStream = "1".equals(uri.getQueryParameter("archive"));
-        ultraTelArchiveOwner = ultraTelArchiveStream ? Utilities.parseLong(uri.getQueryParameter("owner")) : 0;
-        if(ultraTelArchiveStream && !ultraTelArchiveScope())throw new IOException("Archive playback unavailable");
-        // A deleted message must never become a parent for reference refresh.
-        parentObject = ultraTelArchiveStream ? null : FileLoader.getInstance(currentAccount).getParentObject(Utilities.parseInt(uri.getQueryParameter("rid")));
+        parentObject = FileLoader.getInstance(currentAccount).getParentObject(Utilities.parseInt(uri.getQueryParameter("rid")));
         document = new TLRPC.TL_document();
         document.access_hash = Utilities.parseLong(uri.getQueryParameter("hash"));
         document.id = Utilities.parseLong(uri.getQueryParameter("id"));
@@ -161,8 +147,6 @@ public class FileStreamLoadOperation implements DataSource, FileLoadOperationStr
 
     @Override
     public int read(byte[] buffer, int offset, int readLength) throws IOException {
-        if(ultraTelArchiveStream && (!ultraTelArchiveScope() || loadOperation==null || loadOperation.isTerminalFailure()))
-            throw new IOException("Archive playback unavailable");
         if (readLength == 0) {
 //            FileLog.e("FileStreamLoadOperation " + document.id + " read 0 return");
             return 0;
@@ -177,8 +161,6 @@ public class FileStreamLoadOperation implements DataSource, FileLoadOperationStr
                     readLength = (int) bytesRemaining;
                 }
                 while ((availableLength == 0 && opened) || file == null) {
-                    if(ultraTelArchiveStream && (!opened || !ultraTelArchiveScope() || loadOperation==null || loadOperation.isTerminalFailure()))
-                        throw new IOException("Archive playback unavailable");
                     availableLength = (int) loadOperation.getDownloadedLengthFromOffset(currentOffset, readLength)[0];
                     if (availableLength == 0) {
                         countDownLatch = new CountDownLatch(1);
@@ -190,12 +172,7 @@ public class FileStreamLoadOperation implements DataSource, FileLoadOperationStr
                         }
 //                        FileLog.e("FileStreamLoadOperation " + document.id + " read sleeping.... Zzz");
                         if (countDownLatch != null) {
-                            CountDownLatch wait = countDownLatch;
-                            // Ordinary Telegram streams keep their original behavior. Archive references
-                            // may be unavailable; don't hang indefinitely after a server rejection.
-                            if(ultraTelArchiveStream){
-                                if(wait!=null && !wait.await(30,TimeUnit.SECONDS))throw new IOException("Archive stream timed out");
-                            }else if(wait!=null)wait.await();
+                            countDownLatch.await();
                             countDownLatch = null;
                         }
                     }
@@ -269,7 +246,6 @@ public class FileStreamLoadOperation implements DataSource, FileLoadOperationStr
 
     @Override
     public void close() {
-        if(document==null){opened=false;uri=null;return;}
         FileLog.e("FileStreamLoadOperation " + document.id + " close me=" + this);
         if (loadOperation != null) {
             loadOperation.removeStreamListener(this);
@@ -283,7 +259,7 @@ public class FileStreamLoadOperation implements DataSource, FileLoadOperationStr
             file = null;
         }
         uri = null;
-        allStreams.remove(document.id,this);
+        allStreams.remove(document.id);
         if (opened) {
             opened = false;
             transferEnded();
@@ -309,33 +285,6 @@ public class FileStreamLoadOperation implements DataSource, FileLoadOperationStr
         if (document != null) {
             priorityMap.put(document.id, priority);
         }
-    }
-
-    /** Use the native stream transport with an original, still-valid ordinary video reference.
-     * There is deliberately no parent ID, message lookup, or refresh capability. */
-    @Nullable
-    static Uri prepareArchiveUri(int account,long owner,TLRPC.Document document) {
-        if(account<0 || account>=UserConfig.MAX_ACCOUNT_COUNT || owner==0 ||
-           UserConfig.getInstance(account).getClientUserId()!=owner ||
-           !UltraTelMessageHistory.enabled(account,UltraTelMessageHistory.DELETED) ||
-           !UltraTelMessageHistory.enabled(account,UltraTelMessageHistory.MEDIA) ||
-           document==null || document.key!=null || document.id==0 || document.access_hash==0 ||
-           document.dc_id<=0 || document.size<=0 || document.mime_type==null ||
-           !document.mime_type.startsWith("video/") || document.file_reference==null ||
-           document.file_reference.length==0 || document.file_reference.length>4096)return null;
-        String name=FileLoader.getAttachFileName(document);
-        if(name==null || name.isEmpty() || !new File(name).getName().equals(name))return null;
-        String title=FileLoader.getDocumentFileName(document);
-        return new Uri.Builder().scheme("tg").authority(name)
-            .appendQueryParameter("archive","1").appendQueryParameter("owner",Long.toString(owner))
-            .appendQueryParameter("account",Integer.toString(account))
-            .appendQueryParameter("id",Long.toString(document.id))
-            .appendQueryParameter("hash",Long.toString(document.access_hash))
-            .appendQueryParameter("dc",Integer.toString(document.dc_id))
-            .appendQueryParameter("size",Long.toString(document.size))
-            .appendQueryParameter("mime",document.mime_type)
-            .appendQueryParameter("name",title==null?name:title)
-            .appendQueryParameter("reference",Utilities.bytesToHex(document.file_reference)).build();
     }
 
     @Nullable

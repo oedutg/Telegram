@@ -1917,25 +1917,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     private final Path sPath = new Path();
     public BotForumHelper.BotDraftAnimationsPool draftAnimationsPool;
 
-    // A detached local archive cell is a renderer only. It must never send a
-    // request, start a media operation, or expose live message actions.
-    private boolean ultraTelArchiveMode;
-    private Bitmap ultraTelArchiveBitmap;
-    private boolean ultraTelArchiveCanOpen;
-    public void setUltraTelArchiveMode(boolean canOpen) {
-        ultraTelArchiveMode = true;
-        ultraTelArchiveCanOpen = canOpen;
-        ultraTelArchiveBitmap = null;
-        photoImage.setImageBitmap((Drawable) null);
-        setAllowAssistant(false);
-        setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-    }
-    public void setUltraTelArchivePreview(Bitmap bitmap) {
-        if (!ultraTelArchiveMode) return;
-        ultraTelArchiveBitmap = bitmap;
-        photoImage.setImageBitmap(bitmap);
-        invalidate();
-    }
     public ChatMessageCell(Context context, int currentAccount) {
         this(context, currentAccount, false, null, null);
     }
@@ -1977,14 +1958,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
         contactAvatarDrawable = new AvatarDrawable();
         photoImage = new ImageReceiver(this) {
-            @Override
-            public void setImage(ImageLocation mediaLocation, String mediaFilter, ImageLocation imageLocation, String imageFilter, ImageLocation thumbLocation, String thumbFilter, Drawable thumb, long size, String ext, Object parentObject, int cacheType) {
-                if (ultraTelArchiveMode) {
-                    super.setImageBitmap(ultraTelArchiveBitmap);
-                    return;
-                }
-                super.setImage(mediaLocation, mediaFilter, imageLocation, imageFilter, thumbLocation, thumbFilter, thumb, size, ext, parentObject, cacheType);
-            }
             @Override
             public void setRoundRadius(int[] value) {
                 super.setRoundRadius(value);
@@ -4969,7 +4942,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        if (ultraTelArchiveMode) return false;
         if (event.getActionMasked() == MotionEvent.ACTION_DOWN) lastTouchDownTime = event.getDownTime();
         if (currentMessageObject == null || delegate != null && !delegate.canPerformActions() || animationRunning) {
             if (currentMessageObject != null && currentMessageObject.richLayout != null
@@ -6852,7 +6824,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     private void fileAttach(boolean checkUI, final MessageObject messageObject) {
-        if (ultraTelArchiveMode) return;
         if (photoImage != null) {
             photoImage.setFileLoadingPriority(FileLoader.PRIORITY_NORMAL);
         }
@@ -6893,7 +6864,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     private void fileDetach(MessageObject messageObject) {
-        if (ultraTelArchiveMode) return;
         if (photoImage != null) {
             photoImage.setFileLoadingPriority(FileLoader.PRIORITY_LOW);
         }
@@ -6901,7 +6871,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     private void cancelLoading(MessageObject messageObject) {
-        if (ultraTelArchiveMode) return;
         if (messageObject != null && !messageObject.mediaExists && !messageObject.putInDownloadsStore && !DownloadController.getInstance(currentAccount).isDownloading(messageObject.messageOwner.id) && !PhotoViewer.getInstance().isVisible()) {
             TLRPC.Document document = messageObject.getDocument();
             boolean loadDocumentFromImageReceiver = MessageObject.isStickerDocument(document) || MessageObject.isAnimatedStickerDocument(document, true) || MessageObject.isGifDocument(document) || MessageObject.isRoundVideoDocument(document);
@@ -11282,7 +11251,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         updateWaveform();
         updateButtonState(false, !messageIdChanged && !messageObject.cancelEditing, true);
 
-        if (!ultraTelArchiveMode && !currentMessageObject.loadingCancelled && buttonState == 2 && documentAttachType == DOCUMENT_ATTACH_TYPE_AUDIO && DownloadController.getInstance(currentAccount).canDownloadMedia(messageObject)) {
+        if (!currentMessageObject.loadingCancelled && buttonState == 2 && documentAttachType == DOCUMENT_ATTACH_TYPE_AUDIO && DownloadController.getInstance(currentAccount).canDownloadMedia(messageObject)) {
             FileLoader.getInstance(currentAccount).loadFile(documentAttach, currentMessageObject, FileLoader.PRIORITY_NORMAL, currentMessageObject.shouldEncryptPhotoOrVideo() ? 2 : 0);
             buttonState = 4;
             radialProgress.setIcon(getIconForCurrentState(), false, false);
@@ -11357,7 +11326,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     public void checkVideoPlayback(boolean allowStart, Bitmap thumb) {
-        if (ultraTelArchiveMode) return;
         if (currentMessageObject.isVideo()) {
             if (MediaController.getInstance().isPlayingMessage(currentMessageObject)) {
                 photoImage.setAllowStartAnimation(false);
@@ -15457,15 +15425,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     public void updateButtonState(boolean ifSame, boolean animated, boolean fromSet) {
-        if (ultraTelArchiveMode) {
-            drawVideoImageButton = false;
-            buttonState = ultraTelArchiveCanOpen && currentMessageObject != null && currentMessageObject.isVideo() ? 3 : -1;
-            autoPlayingMedia = false;
-            radialProgress.setIcon(ultraTelArchiveCanOpen && currentMessageObject != null && currentMessageObject.isVideo() ?
-                MediaActionDrawable.ICON_PLAY : MediaActionDrawable.ICON_NONE, false, false);
-            videoRadialProgress.setIcon(MediaActionDrawable.ICON_NONE, false, false);
-            return;
-        }
         if (currentMessageObject == null) {
             return;
         }
@@ -16173,13 +16132,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
     @Override
     public void onFailedDownload(String fileName, boolean canceled) {
-        if (ultraTelArchiveMode) return;
         updateButtonState(true, documentAttachType == DOCUMENT_ATTACH_TYPE_AUDIO || documentAttachType == DOCUMENT_ATTACH_TYPE_MUSIC, false);
     }
 
     @Override
     public void onSuccessDownload(String fileName) {
-        if (ultraTelArchiveMode) return;
         if (documentAttachType == DOCUMENT_ATTACH_TYPE_DOCUMENT && drawPkPass && !pkPassReady && currentMessageObject != null) {
             requestPkPass(currentMessageObject);
         }
@@ -16254,7 +16211,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
     @Override
     public void didSetImage(ImageReceiver imageReceiver, boolean set, boolean thumb, boolean memCache) {
-        if (ultraTelArchiveMode) return;
         if (currentMessageObject != null && set) {
             if (setCurrentDiceValue(!memCache && !currentMessageObject.wasUnread)) {
                 return;
@@ -16775,22 +16731,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             timeWidth += width;
         } else {
             signWidth = 0;
-        }
-        if (ultraTelArchiveMode) {
-            Drawable trash = getContext().getDrawable(R.drawable.msg_delete);
-            if (trash != null) {
-                trash = trash.mutate();
-                trash.setTint(getThemedColor(Theme.key_chat_sentError));
-                trash.setBounds(0, 0, dp(12), dp(12));
-                SpannableStringBuilder stamp = new SpannableStringBuilder("  ");
-                stamp.setSpan(new android.text.style.ImageSpan(trash, android.text.style.ImageSpan.ALIGN_BASELINE),
-                    0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                stamp.append(currentTimeString);
-                currentTimeString = stamp;
-                int extra = dp(12) + (int)Math.ceil(Theme.chat_timePaint.measureText(" "));
-                timeTextWidth += extra;
-                timeWidth += extra;
-            }
         }
     }
 
@@ -17977,7 +17917,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     private void requestPkPass(MessageObject messageObject) {
-        if (ultraTelArchiveMode) return;
         PkPassLoader.load(currentAccount, messageObject, () -> {
             if (currentMessageObject != messageObject || !drawPkPass || delegate == null) {
                 return;
@@ -24683,7 +24622,6 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
     @Override
     public boolean performAccessibilityAction(int action, Bundle arguments) {
-        if (ultraTelArchiveMode) return false;
         if (delegate != null && delegate.onAccessibilityAction(action, arguments)) {
             return false;
         }

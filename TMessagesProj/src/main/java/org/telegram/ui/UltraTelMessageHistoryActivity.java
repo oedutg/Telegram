@@ -22,7 +22,7 @@ import java.util.ArrayList;
 
 /** Account-local archive, independent of ordinary conversations. */
 public final class UltraTelMessageHistoryActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
-    private static final int DELETED=10, EDITED=11, CLEAR=12, MEDIA=13, ENTRY_BASE=100;
+    private static final int EDITED=11, CLEAR=12, MEDIA=13, ENTRY_BASE=100;
     private ArrayList<UltraTelMessageHistory.Entry> entries=new ArrayList<>();
     private boolean loaded, destroyed, paused=true;
     private String pendingName;
@@ -58,6 +58,7 @@ public final class UltraTelMessageHistoryActivity extends UniversalFragment impl
     private void refresh() {
         UltraTelMessageHistory.load(currentAccount, rows -> {
             if (destroyed || owner!=UserConfig.getInstance(currentAccount).getClientUserId() || listView==null) return;
+            rows.removeIf(e -> e.kind!=UltraTelMessageHistory.EDITED);
             entries=rows; loaded=true;
             listView.adapter.update(true);
         });
@@ -70,10 +71,9 @@ public final class UltraTelMessageHistoryActivity extends UniversalFragment impl
         getNotificationCenter().removeObserver(this,NotificationCenter.fileLoadFailed);
         UltraTelMessageHistory.clearPreview(currentAccount); super.onFragmentDestroy();
     }
-    private String kind(int k) { return getString(k==UltraTelMessageHistory.DELETED ? R.string.UltraTelHistoryDeleted : R.string.UltraTelHistoryEdited); }
+    private String kind(int k) { return getString(R.string.UltraTelHistoryEdited); }
     @Override protected void fillItems(ArrayList<UItem> items,UniversalAdapter adapter) {
         items.add(UItem.asHeader(getString(R.string.PrivateChats)));
-        items.add(UItem.asCheck(DELETED,kind(UltraTelMessageHistory.DELETED)).setChecked(UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.DELETED)));
         items.add(UItem.asCheck(EDITED,kind(UltraTelMessageHistory.EDITED)).setChecked(UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.EDITED)));
         items.add(UItem.asCheck(MEDIA,getString(R.string.UltraTelHistoryMedia)).setChecked(UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA)));
         items.add(UItem.asShadow(getString(R.string.UltraTelHistoryInfo)));
@@ -93,8 +93,8 @@ public final class UltraTelMessageHistoryActivity extends UniversalFragment impl
     }
     @Override protected void onClick(UItem item,View view,int position,float x,float y) {
         if (owner!=UserConfig.getInstance(currentAccount).getClientUserId()) return;
-        if (item.id==DELETED || item.id==EDITED || item.id==MEDIA) {
-            int k=item.id==DELETED?UltraTelMessageHistory.DELETED:item.id==EDITED?UltraTelMessageHistory.EDITED:UltraTelMessageHistory.MEDIA;
+        if (item.id==EDITED || item.id==MEDIA) {
+            int k=item.id==EDITED?UltraTelMessageHistory.EDITED:UltraTelMessageHistory.MEDIA;
             UltraTelMessageHistory.setEnabled(currentAccount,k,!UltraTelMessageHistory.enabled(currentAccount,k));
             entries.removeIf(e -> e.kind==k && !UltraTelMessageHistory.enabled(currentAccount,k));
             if(k==UltraTelMessageHistory.MEDIA && !UltraTelMessageHistory.enabled(currentAccount,k)){

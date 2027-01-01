@@ -1,12 +1,6 @@
 package org.telegram.messenger;
 
 import android.util.AtomicFile;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.media.MediaMetadataRetriever;
-import android.os.Build;
-import android.net.Uri;
-import java.util.List;
 import android.util.Base64;
 import android.webkit.MimeTypeMap;
 import org.telegram.tgnet.TLRPC;
@@ -128,16 +122,6 @@ final class UltraTelHistoryMedia {
     }
     /** User-initiated native cache download. Null parent means a stale reference fails normally. */
     static RefResult openReference(int account,String encoded,boolean allowDownload) {
-        return openReference(account,encoded,allowDownload,null,null);
-    }
-    /** The native completion callback carries the actual cache file. Accept it only
-     * for the same original reference, with the exact expected name, byte count and cache root. */
-    private static File completedFile(File file,String eventName,String expectedName,long expectedSize) {
-        if(file==null || eventName==null || expectedName==null || !eventName.equals(expectedName) ||
-           !expectedName.equals(file.getName()))return null;
-        return completeFile(file,expectedSize,Long.MAX_VALUE);
-    }
-    static RefResult openReference(int account,String encoded,boolean allowDownload,File completed,String completedName) {
         if(encoded==null || encoded.isEmpty() || encoded.length()>REFERENCE_LIMIT*2)return new RefResult(null,null);
         SerializedData sd=null;
         try {
@@ -152,11 +136,10 @@ final class UltraTelHistoryMedia {
                 if(doc.key!=null || doc.file_reference==null || doc.file_reference.length==0 || doc.size<=0 || !safeMime(doc.mime_type))return new RefResult(null,null);
                 int type=MessageObject.isVoiceDocument(doc)?FileLoader.MEDIA_DIR_AUDIO:
                     MessageObject.isVideoDocument(doc)?FileLoader.MEDIA_DIR_VIDEO:FileLoader.MEDIA_DIR_DOCUMENT;
-                String filename=FileLoader.getAttachFileName(doc);
-                File cached=completedFile(completed,completedName,filename,doc.size);
-                if(cached==null)cached=locate(account,doc,doc.id,doc.dc_id,type,doc.size,Long.MAX_VALUE);
+                File cached=locate(account,doc,doc.id,doc.dc_id,type,doc.size,Long.MAX_VALUE);
                 if(cached!=null)return new RefResult(cached,null);
                 if(!allowDownload)return new RefResult(null,null);
+                String filename=FileLoader.getAttachFileName(doc);
                 if(filename==null || filename.isEmpty())return new RefResult(null,null);
                 // No missing-message lookup, access-hash substitution or forced reference refresh.
                 if(!loader.isLoadingFile(filename))loader.loadFile(doc,null,FileLoader.PRIORITY_NORMAL,1);
@@ -167,12 +150,11 @@ final class UltraTelHistoryMedia {
                 if(photo.file_reference==null || photo.file_reference.length==0)return new RefResult(null,null);
                 TLRPC.PhotoSize size=FileLoader.getClosestPhotoSizeWithSize(photo.sizes,AndroidUtilities.getPhotoSize(true),false,null,true);
                 if(size==null || size.location==null || size.location.key!=null || size.size<=0)return new RefResult(null,null);
-                String filename=FileLoader.getAttachFileName(size);
-                File cached=completedFile(completed,completedName,filename,size.size);
-                if(cached==null)cached=locate(account,size,size.location.volume_id,size.location.dc_id+(size.location.local_id<<16),
+                File cached=locate(account,size,size.location.volume_id,size.location.dc_id+(size.location.local_id<<16),
                     FileLoader.MEDIA_DIR_IMAGE,size.size,Long.MAX_VALUE);
                 if(cached!=null)return new RefResult(cached,null);
                 if(!allowDownload)return new RefResult(null,null);
+                String filename=FileLoader.getAttachFileName(size);
                 ImageLocation image=ImageLocation.getForPhoto(size,photo);
                 if(filename==null || filename.isEmpty() || image==null)return new RefResult(null,null);
                 if(!loader.isLoadingFile(filename))loader.loadFile(image,null,"jpg",FileLoader.PRIORITY_NORMAL,1);
@@ -180,135 +162,6 @@ final class UltraTelHistoryMedia {
             }
         }catch(Exception ignored){}finally{if(sd!=null)sd.cleanup();}
         return new RefResult(null,null);
-    }
-
-    /** Only used after an explicit in-chat tap. No parent message or reference refresh. */
-    static UltraTelMessageHistory.StreamOffer streamFor(int account,long user,String encoded) {
-        if(!SharedConfig.streamMedia || user==0 || UserConfig.getInstance(account).getClientUserId()!=user ||
-            encoded==null || encoded.isEmpty() || encoded.length()>REFERENCE_LIMIT*2)return null;
-        SerializedData sd=null;
-        try {
-            byte[] bytes=Base64.decode(encoded,Base64.NO_WRAP);
-            if(bytes.length==0 || bytes.length>REFERENCE_LIMIT)return null;
-            sd=new SerializedData(bytes);
-            TLRPC.MessageMedia media=TLRPC.MessageMedia.TLdeserialize(sd,sd.readInt32(false),false);
-            if(!(media instanceof TLRPC.TL_messageMediaDocument) || media.ttl_seconds!=0 || media.spoiler)return null;
-            TLRPC.Document doc=media.document;
-            if(doc==null || doc.key!=null || doc.id==0 || doc.access_hash==0 || doc.dc_id<=0 ||
-               doc.size<=0 || doc.file_reference==null || doc.file_reference.length==0 ||
-               !safeMime(doc.mime_type) || !doc.mime_type.startsWith("video/") || !MessageObject.isVideoDocument(doc))return null;
-            Boolean supportsStreaming=null;
-            int width=0,height=0,duration=0;
-            for(TLRPC.DocumentAttribute attr:doc.attributes) {
-                if(attr instanceof TLRPC.TL_documentAttributeVideo) {
-                    supportsStreaming=attr.supports_streaming;
-                    width=attr.w;height=attr.h;
-                    duration=(int)Math.max(0,Math.min(86400,Math.round(attr.duration)));
-                    break;
-                }
-            }
-            if(!UltraTelHistoryStreamPolicy.canStream(SharedConfig.streamMedia,SharedConfig.streamAllVideo,supportsStreaming,SharedConfig.streamMkv,doc.mime_type))return null;
-            String name=FileLoader.getAttachFileName(doc);
-            if(name==null || name.isEmpty() || !new File(name).getName().equals(name))return null;
-            // This ordinary path identifies the item for the local-only viewer. The streaming
-            // URI is passed separately, never used as a path or written to storage.
-            File directory=FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE);
-            if(directory==null)return null;
-            Uri uri=FileStreamLoadOperation.prepareArchiveUri(account,user,doc);
-            if(uri==null)return null;
-            return new UltraTelMessageHistory.StreamOffer(uri,new File(directory,name).getAbsolutePath(),
-                Math.max(0,width),Math.max(0,height),duration,doc.size);
-        }catch(Exception ignored){return null;}finally{if(sd!=null)sd.cleanup();}
-    }
-
-    /** Recreate a bounded preview from the original received metadata or the ordinary local image cache.
-     * This method never starts a transfer and never refreshes an expired reference.
-     */
-    static UltraTelMessageHistory.MediaPreview preview(int account,String encoded) {
-        if(encoded==null || encoded.isEmpty() || encoded.length()>REFERENCE_LIMIT*2)return null;
-        SerializedData sd=null;
-        try {
-            byte[] bytes=Base64.decode(encoded,Base64.NO_WRAP);
-            if(bytes.length==0 || bytes.length>REFERENCE_LIMIT)return null;
-            sd=new SerializedData(bytes);
-            TLRPC.MessageMedia media=TLRPC.MessageMedia.TLdeserialize(sd,sd.readInt32(false),false);
-            if(media==null || media.ttl_seconds!=0)return null;
-            List<TLRPC.PhotoSize> thumbs=null;
-            boolean video=false,photo=false;
-            int width=0,height=0,duration=0;
-            long size=0;
-            if(media instanceof TLRPC.TL_messageMediaDocument && media.document!=null) {
-                TLRPC.Document doc=media.document;
-                if(doc.key!=null || !safeMime(doc.mime_type))return null;
-                size=doc.size;
-                video=MessageObject.isVideoDocument(doc);
-                if(video) {
-                    thumbs=doc.thumbs;
-                    for(TLRPC.DocumentAttribute attr:doc.attributes)
-                        if(attr instanceof TLRPC.TL_documentAttributeVideo) {
-                            width=attr.w; height=attr.h;
-                            duration=(int)Math.max(0,Math.min(86400,Math.round(attr.duration)));
-                            break;
-                        }
-                }
-            } else if(media instanceof TLRPC.TL_messageMediaPhoto && media.photo!=null) {
-                photo=true;
-                thumbs=media.photo.sizes;
-                for(TLRPC.PhotoSize s:thumbs)
-                    if(s.w>0 && s.h>0 && (long)s.w*s.h>(long)width*height) {
-                        width=s.w;height=s.h;size=s.size;
-                    }
-            } else return null;
-            Bitmap best=null;
-            if(thumbs!=null) {
-                // Prefer a local decoded medium thumbnail over a blurred embedded stripped thumbnail.
-                java.util.ArrayList<TLRPC.PhotoSize> ordered=new java.util.ArrayList<>(thumbs);
-                ordered.sort((a,b)->Integer.compare(Math.max(b.w,b.h),Math.max(a.w,a.h)));
-                for(TLRPC.PhotoSize s:ordered) {
-                    if(s.location==null || s.location.key!=null || s.size<=0 || s.size>2L*1024*1024 ||
-                       s instanceof TLRPC.TL_photoStrippedSize)continue;
-                    File cached=locate(account,s,s.location.volume_id,s.location.dc_id+(s.location.local_id<<16),
-                        FileLoader.MEDIA_DIR_IMAGE,s.size,2L*1024*1024);
-                    if(cached!=null && (best=decodeThumbnail(cached,null))!=null)break;
-                }
-                if(best==null) for(TLRPC.PhotoSize s:ordered) {
-                    if(s instanceof TLRPC.TL_photoCachedSize && s.bytes!=null && s.bytes.length<=2*1024*1024) {
-                        best=decodeThumbnail(null,s.bytes);
-                    } else if(s instanceof TLRPC.TL_photoStrippedSize && s.bytes!=null && s.bytes.length>=3 &&
-                              s.bytes.length<=REFERENCE_LIMIT) {
-                        best=ImageLoader.getStrippedPhotoBitmap(s.bytes,null);
-                    }
-                    if(best!=null)break;
-                }
-            }
-            // A complete file may already exist in the normal cache. Do not request it.
-            File local=openReference(account,encoded,false).file;
-            if(best==null && local!=null && local.length()<=FILE_LIMIT) {
-                if(photo) best=decodeThumbnail(local,null);
-                else if(video && Build.VERSION.SDK_INT>=27) {
-                    MediaMetadataRetriever retriever=new MediaMetadataRetriever();
-                    try {
-                        retriever.setDataSource(local.getAbsolutePath());
-                        int w=Math.max(1,width),h=Math.max(1,height);
-                        double ratio=Math.min(1d,512d/Math.max(w,h));
-                        best=retriever.getScaledFrameAtTime(0,MediaMetadataRetriever.OPTION_CLOSEST_SYNC,
-                            Math.max(1,(int)(w*ratio)),Math.max(1,(int)(h*ratio)));
-                    } catch(Exception ignored) {} finally { try { retriever.release(); } catch(Exception ignored) {} }
-                }
-            }
-            return new UltraTelMessageHistory.MediaPreview(best,width,height,duration,size,local!=null);
-        } catch(Exception ignored) { return null; } finally { if(sd!=null)sd.cleanup(); }
-    }
-    private static Bitmap decodeThumbnail(File file,byte[] bytes) {
-        BitmapFactory.Options bounds=new BitmapFactory.Options();
-        bounds.inJustDecodeBounds=true;
-        if(file!=null)BitmapFactory.decodeFile(file.getAbsolutePath(),bounds);
-        else if(bytes!=null)BitmapFactory.decodeByteArray(bytes,0,bytes.length,bounds);
-        if(bounds.outWidth<=0 || bounds.outHeight<=0)return null;
-        BitmapFactory.Options opts=new BitmapFactory.Options();
-        opts.inSampleSize=UltraTelHistoryPresentation.sampleSize(bounds.outWidth,bounds.outHeight);
-        return file!=null?BitmapFactory.decodeFile(file.getAbsolutePath(),opts):
-            BitmapFactory.decodeByteArray(bytes,0,bytes.length,opts);
     }
 
     private static File directory(int account,long user) {

@@ -9,10 +9,12 @@ on:
       - feat/ultratel-message-history
       - fix/ultratel-history-private
       - fix/ultratel-native-history
+      - fix/ultratel-remove-deleted-messages
     paths:
       - '.github/workflows/android-apk-teste.yml'
       - 'TMessagesProj/src/main/java/**/UltraTel*.java'
       - 'TMessagesProj/src/main/res/**/ultratel_ghost.xml'
+      - 'scripts/audit_ultratel_history.py'
   workflow_dispatch:
     inputs:
       compile_only:
@@ -64,7 +66,7 @@ jobs:
           java-version: '17'
 
       - name: Validar contrato do histórico local
-        if: github.ref == 'refs/heads/feat/ultratel-message-history' || github.ref == 'refs/heads/fix/ultratel-history-private' || github.ref == 'refs/heads/fix/ultratel-native-history'
+        if: github.ref == 'refs/heads/feat/ultratel-message-history' || github.ref == 'refs/heads/fix/ultratel-history-private' || github.ref == 'refs/heads/fix/ultratel-native-history' || github.ref == 'refs/heads/fix/ultratel-remove-deleted-messages'
         run: python3 scripts/audit_ultratel_history.py
 
       - name: Restaurar cache de dependências Gradle
@@ -185,7 +187,7 @@ jobs:
           retention-days: 7
 
       - name: Preparar release e manifesto SHA-256
-        if: ${{ github.ref != 'refs/heads/fix/ultratel-native-history' && github.event_name == 'workflow_dispatch' && inputs.compile_only != true && inputs.publish_release == true }}
+        if: ${{ github.ref != 'refs/heads/fix/ultratel-native-history' && github.ref != 'refs/heads/fix/ultratel-remove-deleted-messages' && github.event_name == 'workflow_dispatch' && inputs.compile_only != true && inputs.publish_release == true }}
         env:
           RELEASE_NOTES: ${{ inputs.release_notes }}
         run: |
@@ -216,7 +218,7 @@ jobs:
           PY
 
       - name: Publicar GitHub Release
-        if: ${{ github.ref != 'refs/heads/fix/ultratel-native-history' && github.event_name == 'workflow_dispatch' && inputs.compile_only != true && inputs.publish_release == true }}
+        if: ${{ github.ref != 'refs/heads/fix/ultratel-native-history' && github.ref != 'refs/heads/fix/ultratel-remove-deleted-messages' && github.event_name == 'workflow_dispatch' && inputs.compile_only != true && inputs.publish_release == true }}
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_NOTES: ${{ inputs.release_notes }}

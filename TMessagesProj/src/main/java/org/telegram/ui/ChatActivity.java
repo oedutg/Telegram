@@ -194,8 +194,6 @@ import org.telegram.messenger.SvgHelper;
 import org.telegram.messenger.Timer;
 import org.telegram.messenger.TranslateController;
 import org.telegram.messenger.UserConfig;
-import org.telegram.messenger.UltraTelMessageHistory;
-import org.telegram.ui.Cells.UltraTelDeletedMessageCell;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.VideoEditedInfo;
@@ -1795,7 +1793,7 @@ public class ChatActivity extends BaseFragment implements
         for (int i = 0; i < messages.size(); i++) {
             if (GramWallet.messageMatchesTransaction(messages.get(i), transaction)) {
                 chatListView.stopScroll();
-                chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(chatAdapter.messagesStartRow + i), 0);
+                chatLayoutManager.scrollToPositionWithOffset(chatAdapter.messagesStartRow + i, 0);
                 break;
             }
         }
@@ -1810,7 +1808,7 @@ public class ChatActivity extends BaseFragment implements
         if (isInsideContainer) {
             return;
         }
-        int indexOfMessage = chatAdapter.nativeMessageIndex(position);
+        int indexOfMessage = position - chatAdapter.messagesStartRow;
         if (indexOfMessage < 0 || indexOfMessage >= messages.size()) {
             return;
         }
@@ -1827,7 +1825,7 @@ public class ChatActivity extends BaseFragment implements
             boolean limitReached;
             @Override
             public void onSelectionChanged(int position, boolean selected, float x, float y) {
-                int i = chatAdapter.nativeMessageIndex(position);
+                int i = position - chatAdapter.messagesStartRow;
                 if (unselect) {
                     selected = !selected;
                 }
@@ -1859,7 +1857,7 @@ public class ChatActivity extends BaseFragment implements
 
             @Override
             public boolean canSelect(int position) {
-                int i = chatAdapter.nativeMessageIndex(position);
+                int i = position - chatAdapter.messagesStartRow;
                 if (i >= 0 && i < messages.size()) {
                     MessageObject messageObject = messages.get(i);
                     if (messageObject.contentType == ChatItemType.MESSAGE) {
@@ -1876,14 +1874,14 @@ public class ChatActivity extends BaseFragment implements
 
             @Override
             public int checkPosition(int position, boolean selectionTop) {
-                int i = chatAdapter.nativeMessageIndex(position);
+                int i = position - chatAdapter.messagesStartRow;
                 if (i >= 0 && i < messages.size()) {
                     MessageObject messageObject = messages.get(i);
                     if (messageObject.contentType == ChatItemType.MESSAGE && messageObject.hasValidGroupId()) {
                         MessageObject.GroupedMessages groupedMessages = groupedMessagesMap.get(messageObject.getGroupId());
                         if (groupedMessages != null) {
                             MessageObject messageObject1 = groupedMessages.messages.get(selectionTop ? 0 : groupedMessages.messages.size() - 1);
-                            return chatAdapter.displayPosition(chatAdapter.messagesStartRow + messages.indexOf(messageObject1));
+                            return chatAdapter.messagesStartRow + messages.indexOf(messageObject1);
                         }
                     }
                 }
@@ -2973,9 +2971,6 @@ public class ChatActivity extends BaseFragment implements
             .add(NotificationCenter.didLoadSendAsPeers)
             .add(NotificationCenter.closeChatActivity)
             .add(NotificationCenter.messagesDeleted)
-            .add(NotificationCenter.ultraTelHistoryChanged)
-            .add(NotificationCenter.fileLoaded)
-            .add(NotificationCenter.fileLoadFailed)
             .add(NotificationCenter.historyCleared)
             .add(NotificationCenter.messageReceivedByServer)
             .add(NotificationCenter.messageReceivedByAck)
@@ -3421,11 +3416,6 @@ public class ChatActivity extends BaseFragment implements
 
     @Override
     public void onFragmentDestroy() {
-        ultraTelHistoryActive=false;
-        ultraTelHistoryGeneration++;
-        ultraTelHistoryRows.clear();
-        ultraTelHistoryPending=null; ultraTelHistoryFile=null;
-        if (dialog_id>0 && UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA)) UltraTelMessageHistory.clearPreview(currentAccount);
         AndroidUtilities.cancelRunOnUIThread(addToChatsOfferEnd); // [NEWS-ADD-CHATS]
         if (channelMembershipMenu != null) channelMembershipMenu.dismissImmediately();
         TranscribeButton.stopLocal(dialog_id); // [DICTATION] on-device transcriptions of this chat's voice messages
@@ -4872,7 +4862,7 @@ public class ChatActivity extends BaseFragment implements
                         // [NEWS] Whether the post is the channel's last isn't known until its history loads: a post that fits
                         // stands at the bottom (as the last one would), so the newest post leaves no empty space under it.
                         // A taller one shows its top under the panels that may appear above it.
-                        final int position = chatAdapter.displayPosition(chatAdapter.messagesStartRow + index);
+                        final int position = chatAdapter.messagesStartRow + index;
                         final int reserve = getNewsTopPanelsReserve();
                         final int space = getMeasuredHeight() - getPaddingBottom() - (int) chatListViewPaddingTop - reserve;
                         if (getHeightForMessage(preview, false) <= space) {
@@ -6755,8 +6745,8 @@ public class ChatActivity extends BaseFragment implements
 
             @Override
             protected boolean hasSiblingChild(int position) {
-                if (chatAdapter.nativeMessageIndex(position)>=0) {
-                    int index = chatAdapter.nativeMessageIndex(position);
+                if (position >= chatAdapter.messagesStartRow && position < chatAdapter.messagesEndRow) {
+                    int index = position - chatAdapter.messagesStartRow;
                     if (index >= 0 && index < chatAdapter.getMessages().size()) {
                         MessageObject message = chatAdapter.getMessages().get(index);
                         MessageObject.GroupedMessages group = getValidGroupedMessage(message);
@@ -6880,8 +6870,8 @@ public class ChatActivity extends BaseFragment implements
         chatLayoutManager.setSpanSizeLookup(new GridLayoutManagerFixed.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
-                if (chatAdapter.nativeMessageIndex(position)>=0) {
-                    int idx = chatAdapter.nativeMessageIndex(position);
+                if (position >= chatAdapter.messagesStartRow && position < chatAdapter.messagesEndRow) {
+                    int idx = position - chatAdapter.messagesStartRow;
                     if (idx >= 0 && idx < chatAdapter.getMessages().size()) {
                         MessageObject message = chatAdapter.getMessages().get(idx);
                         MessageObject.GroupedMessages groupedMessages = getValidGroupedMessage(message);
@@ -6907,7 +6897,7 @@ public class ChatActivity extends BaseFragment implements
                 if (view instanceof ChatMessageCell) {
                     ChatMessageCell cell = (ChatMessageCell) view;
                     if (isCompactMode() && chatAdapter != null) {
-                        updateCompactSpacing(cell, chatAdapter.nativeMessageIndex(parent.getChildAdapterPosition(view)));
+                        updateCompactSpacing(cell, parent.getChildAdapterPosition(view) - chatAdapter.messagesStartRow);
                     }
                     outRect.top = cell.getCompactMessageSpacing();
                     MessageObject.GroupedMessages group = cell.getCurrentMessagesGroup();
@@ -9562,7 +9552,7 @@ public class ChatActivity extends BaseFragment implements
         }
         chatAdapter.updateRowsSafe();
         if (index >= 0) {
-            int newPosition = chatAdapter.displayPosition(chatAdapter.messagesStartRow + index);
+            int newPosition = chatAdapter.messagesStartRow + index;
             chatLayoutManager.scrollToPositionWithOffset(newPosition, offset);
         }
         chatAdapter.notifyDataSetChanged(animated);
@@ -13273,8 +13263,8 @@ public class ChatActivity extends BaseFragment implements
             int scrollDirection = RecyclerAnimationScrollHelper.SCROLL_DIRECTION_UNSET;
             int end = chatLayoutManager.findLastVisibleItemPosition();
             for (int i = chatLayoutManager.findFirstVisibleItemPosition(); i <= end; i++) {
-                if (chatAdapter.nativeMessageIndex(i)>=0) {
-                    TLRPC.Message message = messages.get(chatAdapter.nativeMessageIndex(i)).messageOwner;
+                if (i >= chatAdapter.messagesStartRow && i < chatAdapter.messagesEndRow) {
+                    TLRPC.Message message = messages.get(i - chatAdapter.messagesStartRow).messageOwner;
                     if (message != null) {
                         boolean scrollDown = message.date < date;
                         if (isSecretChat()) {
@@ -13736,14 +13726,14 @@ public class ChatActivity extends BaseFragment implements
                 int messageIndex = -1;
                 for (int i = 0; i < messages.size(); i++) {
                     if (messages.get(i).messageOwner.id == firstItemMid) {
-                        int firstMessagePosition = chatAdapter.displayPosition(chatAdapter.messagesStartRow + i);
+                        int firstMessagePosition = chatAdapter.messagesStartRow + i;
                         firstItemVisible = chatFirstItemPosition <= firstMessagePosition && chatLastItemPosition >= firstMessagePosition;
                         if (firstItemVisible) {
                             break;
                         }
                     }
                     if (messages.get(i).messageOwner.id == lastItemMid) {
-                        int lastMessagePosition = chatAdapter.displayPosition(chatAdapter.messagesStartRow + i);
+                        int lastMessagePosition = chatAdapter.messagesStartRow + i;
                         lastItemVisible = chatFirstItemPosition <= lastMessagePosition && chatLastItemPosition >= lastMessagePosition;
                         if (lastItemVisible) {
                             break;
@@ -13757,7 +13747,7 @@ public class ChatActivity extends BaseFragment implements
                 if (!firstItemVisible && !lastItemVisible && messageIndex != -1) {
                     int messageHeight = getHeightForMessage(messages.get(messageIndex), true);
                     int offset = (chatListView.getHeight() - messageHeight) / 2;
-                    chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(chatAdapter.messagesStartRow + messageIndex), offset);
+                    chatLayoutManager.scrollToPositionWithOffset(chatAdapter.messagesStartRow + messageIndex, offset);
                 }
             }
         }
@@ -17546,7 +17536,7 @@ public class ChatActivity extends BaseFragment implements
                 if (minDateChild.getAlpha() != 1.0f) {
                     minDateChild.setAlpha(1.0f);
                 }
-                if (chatListView.getChildAdapterPosition(minDateChild) == chatAdapter.displayPosition(chatAdapter.messagesStartRow + (reversed ? 0 : messages.size() - 1))) {
+                if (chatListView.getChildAdapterPosition(minDateChild) == chatAdapter.messagesStartRow + (reversed ? 0 : messages.size() - 1)) {
                     if (minDateChild.getAlpha() != 1.0f) {
                         minDateChild.setAlpha(1.0f);
                     }
@@ -17568,7 +17558,7 @@ public class ChatActivity extends BaseFragment implements
             }
             float offset = minDateChild.getY() + minDateChild.getMeasuredHeight() - dateClipTop;
             if (offset > floatingDateView.getMeasuredHeight() && offset < floatingDateView.getMeasuredHeight() * 2) {
-                if (chatListView.getChildAdapterPosition(minDateChild) == chatAdapter.displayPosition(chatAdapter.messagesStartRow + (reversed ? 0 : messages.size() - 1))) {
+                if (chatListView.getChildAdapterPosition(minDateChild) == chatAdapter.messagesStartRow + (reversed ? 0 : messages.size() - 1)) {
                     showFloatingView = false;
                     if (minDateChild.getAlpha() != 1.0f) {
                         minDateChild.setAlpha(1.0f);
@@ -17633,7 +17623,7 @@ public class ChatActivity extends BaseFragment implements
             boolean showFloatingView = false;
             if (minTopicChild.getY() > clipTopicTop || currentFloatingTopIsNotMessage) {
                 ChatCells.setShowTopic(minTopicChild, true);
-                if (chatListView.getChildAdapterPosition(minTopicChild) == chatAdapter.displayPosition(chatAdapter.messagesStartRow + (reversed ? 0 : messages.size() - 1))) {
+                if (chatListView.getChildAdapterPosition(minTopicChild) == chatAdapter.messagesStartRow + (reversed ? 0 : messages.size() - 1)) {
                     ChatCells.setShowTopic(minTopicChild, true);
                     if (floatingTopicAnimation != null) {
                         floatingTopicAnimation.cancel();
@@ -17650,7 +17640,7 @@ public class ChatActivity extends BaseFragment implements
             }
             float offset = minTopicChild.getY() + minTopicChild.getPaddingTop() - clipTopicTop;
             if (offset > floatingTopicSeparator.getMeasuredHeight() && offset < floatingTopicSeparator.getMeasuredHeight() * 2) {
-                if (chatListView.getChildAdapterPosition(minTopicChild) == chatAdapter.displayPosition(chatAdapter.messagesStartRow + (reversed ? 0 : messages.size() - 1))) {
+                if (chatListView.getChildAdapterPosition(minTopicChild) == chatAdapter.messagesStartRow + (reversed ? 0 : messages.size() - 1)) {
                     showFloatingView = false;
                     ChatCells.setShowTopic(minTopicChild, true);
                     if (floatingTopicAnimation != null) {
@@ -18447,12 +18437,12 @@ public class ChatActivity extends BaseFragment implements
             } else {
                 int end = chatLayoutManager.findLastVisibleItemPosition();
                 for (int i = chatLayoutManager.findFirstVisibleItemPosition(); i <= end; i++) {
-                    if (chatAdapter.nativeMessageIndex(i)>=0) {
-                        MessageObject messageObject = chatAdapter.getMessages().get(chatAdapter.nativeMessageIndex(i));
+                    if (i >= chatAdapter.messagesStartRow && i < chatAdapter.messagesEndRow) {
+                        MessageObject messageObject = chatAdapter.getMessages().get(i - chatAdapter.messagesStartRow);
                         if (messageObject.getId() == 0 || messageObject.isSponsored()) {
                             continue;
                         }
-                        scrollFromIndex = chatAdapter.nativeMessageIndex(i);
+                        scrollFromIndex = i - chatAdapter.messagesStartRow;
                         boolean scrollDown = messageObject.getId() < id;
                         if (isSecretChat()) {
                             scrollDown = !scrollDown;
@@ -18488,7 +18478,7 @@ public class ChatActivity extends BaseFragment implements
                 }
 
                 chatAdapter.updateRowsSafe();
-                int position = chatAdapter.displayPosition(chatAdapter.messagesStartRow + chatAdapter.getMessages().indexOf(object));
+                int position = chatAdapter.messagesStartRow + chatAdapter.getMessages().indexOf(object);
 
                 updateVisibleRows();
                 boolean found = false;
@@ -22193,193 +22183,8 @@ public class ChatActivity extends BaseFragment implements
         }
     }
 
-    // Local deleted messages are separate, read-only RecyclerView rows. They never enter messages,
-    // messagesDict, MessageObject, selection, replies, read receipts or server requests.
-    private final ArrayList<UltraTelMessageHistory.Entry> ultraTelHistoryRows=new ArrayList<>();
-    private boolean ultraTelHistoryActive;
-    private long ultraTelHistoryOwner;
-    private int ultraTelHistoryGeneration;
-    private String ultraTelHistoryFile;
-    private UltraTelMessageHistory.Entry ultraTelHistoryPending;
-    private int ultraTelMediaAttempt;
-
-    private boolean ultraTelCanShowHistory() {
-        return ultraTelHistoryActive && ultraTelHistoryOwner!=0 &&
-            ultraTelHistoryOwner==getUserConfig().getClientUserId() &&
-            chatMode==MODE_DEFAULT && dialog_id>0 && currentUser!=null && currentUser.id==dialog_id && currentEncryptedChat==null &&
-            !inPreviewMode && !reversed && !UserObject.isBotForum(currentUser) && !isThreadChat() && !isTopic && !isReport() && !isClearingHistory() &&
-            UltraTelMessageHistory.canShowDeletedInChat(currentAccount,dialog_id);
-    }
-
-    private void ultraTelRefreshHistory() {
-        final int generation=++ultraTelHistoryGeneration;
-        if (chatAdapter==null || chatListView==null || !ultraTelCanShowHistory()) {
-            if (!ultraTelHistoryRows.isEmpty()) ultraTelSetHistory(new ArrayList<>());
-            return;
-        }
-        final long peer=dialog_id;
-        UltraTelMessageHistory.loadDeletedForChat(currentAccount,peer,rows -> {
-            if (generation!=ultraTelHistoryGeneration || peer!=dialog_id || !ultraTelCanShowHistory() ||
-                chatAdapter==null || chatListView==null) return;
-            // Never duplicate a message that is still present in this chat's authoritative list.
-            rows.removeIf(e -> e.dialogId!=peer || e.kind!=UltraTelMessageHistory.DELETED || e.sentAt<=0 || messagesDict[0].get(e.messageId)!=null);
-            ultraTelSetHistory(rows);
-        });
-    }
-
-    private void ultraTelSetHistory(ArrayList<UltraTelMessageHistory.Entry> rows) {
-        if (chatListView!=null && chatListView.isComputingLayout()) {
-            final int generation=ultraTelHistoryGeneration;
-            AndroidUtilities.runOnUIThread(() -> {
-                if (generation==ultraTelHistoryGeneration) ultraTelSetHistory(rows);
-            },16);
-            return;
-        }
-        if (rows.isEmpty() && ultraTelHistoryRows.isEmpty()) return;
-        ultraTelHistoryRows.clear();
-        ultraTelHistoryRows.addAll(rows);
-        if (chatAdapter!=null && chatListView!=null && !isFinishing()) chatAdapter.notifyDataSetChanged(false);
-    }
-
-    private void ultraTelShowLocalMenu(UltraTelMessageHistory.Entry entry) {
-        if(entry==null || !ultraTelCanShowHistory() || entry.dialogId!=dialog_id || getParentActivity()==null)return;
-        ArrayList<CharSequence> labels=new ArrayList<>();
-        ArrayList<Runnable> actions=new ArrayList<>();
-        if(!entry.text.isEmpty()) {
-            labels.add(getString(R.string.Copy));
-            actions.add(()->{
-                if(ultraTelCanShowHistory() && entry.dialogId==dialog_id)AndroidUtilities.addToClipboard(entry.text);
-            });
-        }
-        if(UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA) && (entry.hasMedia() || entry.hasReference())) {
-            labels.add(getString(R.string.Open));
-            actions.add(()->ultraTelOpenHistoryMedia(entry,true));
-        }
-        labels.add(getString(R.string.Delete)+" · "+getString(R.string.UltraTelHistoryTitle));
-        actions.add(()->{
-            if(!ultraTelCanShowHistory() || entry.dialogId!=dialog_id || getParentActivity()==null)return;
-            AlertDialog.Builder confirm=new AlertDialog.Builder(getParentActivity(),themeDelegate);
-            confirm.setTitle(getString(R.string.Delete)+" · "+getString(R.string.UltraTelHistoryTitle));
-            confirm.setNegativeButton(getString(R.string.Cancel),null);
-            confirm.setPositiveButton(getString(R.string.Delete),(dialog,which)->{
-                if(ultraTelCanShowHistory() && entry.dialogId==dialog_id)
-                    UltraTelMessageHistory.removeLocalEntry(currentAccount,entry,ok->{
-                        if(!ok && getParentActivity()!=null)
-                            android.widget.Toast.makeText(getParentActivity(),getString(R.string.ErrorOccurred),android.widget.Toast.LENGTH_SHORT).show();
-                    });
-            });
-            showDialog(confirm.create());
-        });
-        AlertDialog.Builder menu=new AlertDialog.Builder(getParentActivity(),themeDelegate);
-        menu.setTitle(getString(R.string.UltraTelHistoryDeleted));
-        menu.setItems(labels.toArray(new CharSequence[0]),(dialog,which)->{
-            if(which>=0 && which<actions.size() && ultraTelCanShowHistory() && entry.dialogId==dialog_id)
-                actions.get(which).run();
-        });
-        showDialog(menu.create());
-    }
-
-    private boolean ultraTelOpenNativePhoto(UltraTelMessageHistory.Entry entry,File file,boolean temporary) {
-        if(file==null || !file.isFile() || getParentActivity()==null || PhotoViewer.getInstance().isVisible())return false;
-        final boolean video=entry.mime.startsWith("video/");
-        if(!video && !entry.mime.startsWith("image/"))return false;
-        ArrayList<Object> local=new ArrayList<>();
-        // A local path is enough. The viewer must not look up the deleted message,
-        // act on its chat, or use a synthetic server message ID.
-        local.add(new MediaController.PhotoEntry(0,0,entry.sentAt*1000L,file.getAbsolutePath(),0,video,0,0,file.length()));
-        PhotoViewer viewer=PhotoViewer.getInstance();
-        viewer.setParentActivity(getParentActivity(),themeDelegate);
-        return viewer.openPhotoForSelect(local,0,PhotoViewer.SELECT_TYPE_NO_SELECT,false,
-            new PhotoViewer.EmptyPhotoViewerProvider(){
-                @Override public void willHidePhotoViewer() {
-                    if(temporary)file.delete();
-                }
-            },null);
-    }
-
-    private void ultraTelOpenHistoryMedia(UltraTelMessageHistory.Entry entry,boolean allowDownload) {
-        ultraTelOpenHistoryMedia(entry,allowDownload,null,null);
-    }
-
-    private boolean ultraTelMediaScope(UltraTelMessageHistory.Entry entry,int attempt) {
-        return attempt==ultraTelMediaAttempt && ultraTelCanShowHistory() && entry.dialogId==dialog_id &&
-            getParentActivity()!=null && UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA);
-    }
-
-    private void ultraTelDisplayLocalMedia(UltraTelMessageHistory.Entry entry,UltraTelMessageHistory.OpenResult result) {
-        try {
-            if(result.stream!=null && getParentActivity()!=null && !PhotoViewer.getInstance().isVisible()) {
-                UltraTelMessageHistory.StreamOffer offer=result.stream;
-                MediaController.PhotoEntry item=new MediaController.PhotoEntry(0,0,entry.sentAt*1000L,offer.cachePath,
-                    offer.duration,true,offer.width,offer.height,offer.size);
-                PhotoViewer viewer=PhotoViewer.getInstance();
-                viewer.setParentActivity(getParentActivity(),themeDelegate);
-                if(viewer.openPhotoForUltraTelArchive(item,offer.uri))return;
-            }
-            if (result.file!=null && (entry.mime.startsWith("video/") || entry.mime.startsWith("image/"))) {
-                if (ultraTelOpenNativePhoto(entry,result.file,result.temporary)) return;
-            } else if (result.file!=null && AndroidUtilities.openForView(result.file,result.file.getName(),entry.mime,getParentActivity(),null,true)) return;
-        } catch (Exception ignored) {}
-        if (result.temporary && result.file!=null) result.file.delete();
-        if(getParentActivity()!=null)android.widget.Toast.makeText(getParentActivity(),getString(R.string.ErrorOccurred),android.widget.Toast.LENGTH_SHORT).show();
-    }
-
-    private void ultraTelOpenHistoryMedia(UltraTelMessageHistory.Entry entry,boolean allowDownload,File completed,String completedName) {
-        if (!ultraTelCanShowHistory() || entry.dialogId!=dialog_id || !UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA) ||
-            PhotoViewer.getInstance().isVisible()) return;
-        final int attempt=++ultraTelMediaAttempt;
-        ultraTelHistoryFile=null; ultraTelHistoryPending=null;
-        UltraTelMessageHistory.openMedia(currentAccount,entry,allowDownload,completed,completedName,true,result -> {
-            if (!ultraTelMediaScope(entry,attempt)) {
-                if (result.temporary && result.file!=null) result.file.delete();
-                return;
-            }
-            if (result.pendingName!=null) {
-                final String pending=result.pendingName;
-                ultraTelHistoryFile=pending; ultraTelHistoryPending=entry;
-                android.widget.Toast.makeText(getParentActivity(),getString(R.string.Downloading),android.widget.Toast.LENGTH_SHORT).show();
-                // Very small files may finish before the pending UI state is registered.
-                // A single local-cache check closes that race without starting another transfer.
-                AndroidUtilities.runOnUIThread(()->{
-                    if(!ultraTelMediaScope(entry,attempt) || !pending.equals(ultraTelHistoryFile))return;
-                    UltraTelMessageHistory.openMedia(currentAccount,entry,false,cached->{
-                        if(!ultraTelMediaScope(entry,attempt) || !pending.equals(ultraTelHistoryFile)) {
-                            if(cached.temporary && cached.file!=null)cached.file.delete();
-                            return;
-                        }
-                        if(cached.file!=null || !getFileLoader().isLoadingFile(pending)){
-                            ultraTelHistoryFile=null; ultraTelHistoryPending=null;
-                            ultraTelDisplayLocalMedia(entry,cached);
-                        }
-                    });
-                },750);
-                return;
-            }
-            ultraTelDisplayLocalMedia(entry,result);
-        });
-    }
-
     @Override
     public void didReceivedNotification(int id, int account, final Object... args) {
-        if (id==NotificationCenter.ultraTelHistoryChanged) {
-            if (account==currentAccount && ultraTelHistoryActive) ultraTelRefreshHistory();
-            return;
-        }
-        if (id==NotificationCenter.fileLoaded || id==NotificationCenter.fileLoadFailed) {
-            if (account==currentAccount && ultraTelHistoryFile!=null && args.length>0 && ultraTelHistoryFile.equals(args[0])) {
-                UltraTelMessageHistory.Entry entry=ultraTelHistoryPending;
-                ultraTelHistoryFile=null; ultraTelHistoryPending=null;
-                if (entry!=null && ultraTelCanShowHistory() && getParentActivity()!=null) {
-                    if (id==NotificationCenter.fileLoaded) {
-                        File file=args.length>1 && args[1] instanceof File?(File)args[1]:null;
-                        String name=args[0] instanceof String?(String)args[0]:null;
-                        ultraTelOpenHistoryMedia(entry,false,file,name);
-                    }
-                    else android.widget.Toast.makeText(getParentActivity(),getString(R.string.ErrorOccurred),android.widget.Toast.LENGTH_SHORT).show();
-                }
-            }
-            return;
-        }
         if (id == NotificationCenter.messagesDidLoad) {
             didReceivedNotification_messagesDidLoad(id, account, args);
         } else {
@@ -22390,7 +22195,6 @@ public class ChatActivity extends BaseFragment implements
             didReceivedNotification6(id, account, args);
             didReceivedNotification7(id, account, args);
         }
-        if (account==currentAccount && ultraTelHistoryActive && (id==NotificationCenter.messagesDeleted || id==NotificationCenter.userInfoDidLoad || id==NotificationCenter.historyCleared || id==NotificationCenter.messagesDidLoad)) ultraTelRefreshHistory();
     }
 
     private void didReceivedNotification_messagesDidLoad(int id, int account, final Object... args) {
@@ -23348,7 +23152,7 @@ public class ChatActivity extends BaseFragment implements
                     if (scrollToMessageObject != null) {
                         int scrollToIndex = messages.indexOf(scrollToMessageObject);
                         if (scrollToIndex > 0) {
-                            chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(chatAdapter.messagesStartRow + scrollToIndex), top);
+                            chatLayoutManager.scrollToPositionWithOffset(chatAdapter.messagesStartRow + scrollToIndex, top);
                         }
                     }
                 }
@@ -23418,9 +23222,9 @@ public class ChatActivity extends BaseFragment implements
                             if (!messages.isEmpty()) {
                                 chatAdapter.updateRowsSafe();
                                 if (chatAdapter.loadingUpRow >= 0 && !messages.isEmpty() && (messages.get(messages.size() - 1) == scrollToMessage || messages.get(messages.size() - 2) == scrollToMessage)) {
-                                    chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(chatAdapter.loadingUpRow), yOffset, bottom);
+                                    chatLayoutManager.scrollToPositionWithOffset(chatAdapter.loadingUpRow, yOffset, bottom);
                                 } else {
-                                    chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(chatAdapter.messagesStartRow + messages.indexOf(scrollToMessage)), yOffset, bottom);
+                                    chatLayoutManager.scrollToPositionWithOffset(chatAdapter.messagesStartRow + messages.indexOf(scrollToMessage), yOffset, bottom);
                                 }
                             }
                         }
@@ -23481,13 +23285,13 @@ public class ChatActivity extends BaseFragment implements
                         if (!postponedScroll && scrollToMessageObject != null) {
                             int scrollToIndex = messages.indexOf(scrollToMessageObject);
                             if (scrollToIndex > 0) {
-                                chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(chatAdapter.messagesStartRow + scrollToIndex), top);
+                                chatLayoutManager.scrollToPositionWithOffset(chatAdapter.messagesStartRow + scrollToIndex, top);
                             }
                         }
                     } else if (chatAdapter.loadingUpRow >= 0 && endReached[loadIndex] && (loadIndex == 0 && mergeDialogId == 0 || loadIndex == 1)) {
                         chatAdapter.notifyItemRemoved(chatAdapter.loadingUpRow);
                         if (chatAdapter.userInfoRow >= 0 && unreadMessageObject != null && messages.indexOf(unreadMessageObject) >= messages.size() - 2) {
-                            chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(chatAdapter.userInfoRow), 0, false);
+                            chatLayoutManager.scrollToPositionWithOffset(chatAdapter.userInfoRow, 0, false);
                         }
                     } else {
                         chatAdapter.notifyDataSetChanged(true);
@@ -23562,9 +23366,9 @@ public class ChatActivity extends BaseFragment implements
                     }
                 }
                 if (dateObjectIndex >= 0) {
-                    chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(chatAdapter.messagesStartRow + dateObjectIndex), (int) (AndroidUtilities.dp(4)), false);
+                    chatLayoutManager.scrollToPositionWithOffset(chatAdapter.messagesStartRow + dateObjectIndex, (int) (AndroidUtilities.dp(4)), false);
                 } else if (closeDateObjectIndex >= 0) {
-                    chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(chatAdapter.messagesStartRow + closeDateObjectIndex), chatListView.getMeasuredHeight() / 2 - AndroidUtilities.dp(24), false);
+                    chatLayoutManager.scrollToPositionWithOffset(chatAdapter.messagesStartRow + closeDateObjectIndex, chatListView.getMeasuredHeight() / 2 - AndroidUtilities.dp(24), false);
                 }
             }
         }
@@ -23655,7 +23459,7 @@ public class ChatActivity extends BaseFragment implements
                         chatScrollHelperCallback.lastBottom = false;
                         chatScrollHelperCallback.lastItemOffset = yOffset;
                         chatScrollHelperCallback.lastPadding = (int) chatListViewPaddingTop;
-                        chatScrollHelper.scrollToPosition(chatScrollHelperCallback.position = chatAdapter.displayPosition(chatAdapter.messagesStartRow + k), chatScrollHelperCallback.offset = yOffset, chatScrollHelperCallback.bottom = false, true);
+                        chatScrollHelper.scrollToPosition(chatScrollHelperCallback.position = chatAdapter.messagesStartRow + k, chatScrollHelperCallback.offset = yOffset, chatScrollHelperCallback.bottom = false, true);
                     }
                 }
             }
@@ -23741,7 +23545,7 @@ public class ChatActivity extends BaseFragment implements
                 for (int i = 0; i < messages.size(); ++i) {
                     MessageObject messageObject = messages.get(i);
                     if (messageObject != null && messageObject.getId() == messageId) {
-                        final int position = chatAdapter.displayPosition(chatAdapter.messagesStartRow + i);
+                        final int position = chatAdapter.messagesStartRow + i;
                         if (position >= 0 && position < chatAdapter.getItemCount()) {
                             chatLayoutManager.scrollToPositionWithOffset(position, clearOnLoadAndScrollOffset);
                         }
@@ -25295,7 +25099,7 @@ public class ChatActivity extends BaseFragment implements
                                     int top = child.getTop() - (int) chatListViewPaddingTop;
                                     int halfHeight = (int) ((chatListView.getMeasuredHeight() - chatListViewPaddingTop) / 2);
                                     if (messageObject.measureVoiceTranscriptionHeight() > halfHeight * .4f) {
-                                        chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(position), (top > halfHeight * .6f && messageObject.isVoiceTranscriptionOpen() ? (int) (halfHeight * .6f) : top), false);
+                                        chatLayoutManager.scrollToPositionWithOffset(position, (top > halfHeight * .6f && messageObject.isVoiceTranscriptionOpen() ? (int) (halfHeight * .6f) : top), false);
                                     }
                                     break;
                                 }
@@ -26526,7 +26330,7 @@ public class ChatActivity extends BaseFragment implements
             if (getTopicId() != arg.botTopicId) return;
 
             saveScrollPosition2();
-            final int startRow = chatAdapter.displayPosition(chatAdapter.messagesStartRow);
+            final int startRow = chatAdapter.messagesStartRow;
             final ArrayList<MessageObject> arr = new ArrayList<>(1);
             arr.add(arg.messageObject);
             replaceMessageObjects(arr, 0, true, true);
@@ -27351,7 +27155,7 @@ public class ChatActivity extends BaseFragment implements
             final boolean isOutButWithHeight = !message.isBotPendingDraft && !message.isOutOwner()
                 && !BotForumHelper.getInstance(currentAccount).hasBotForumDrafts(getDialogId(), (int) getTopicId());
             if (message.getId() < 0 && message.isOutOwner() || isOutButWithHeight) {
-                botDraftHeightController.setPreviousMessageHeight(isOutButWithHeight ? calculateHeightUntilOutOwner(chatAdapter.displayPosition(chatAdapter.messagesStartRow)) : 0);
+                botDraftHeightController.setPreviousMessageHeight(isOutButWithHeight ? calculateHeightUntilOutOwner(chatAdapter.messagesStartRow) : 0);
                 if (isOutButWithHeight) {
                     botDraftHeightController.setMessageIdToOverride(message.getId(), message.getGroupId());
                 } else {
@@ -28123,7 +27927,7 @@ public class ChatActivity extends BaseFragment implements
                     final MessageObject scrollToMessage = ChatCells.getMessageObject(child);
                     int scrollToIndex = messages.indexOf(scrollToMessage);
                     if (child != null && scrollToIndex >= 0) {
-                        chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(chatAdapter.messagesStartRow + scrollToIndex), getScrollingOffsetForView(child));
+                        chatLayoutManager.scrollToPositionWithOffset(chatAdapter.messagesStartRow + scrollToIndex, getScrollingOffsetForView(child));
                     }
                 }
                 if (newMentionsCount != 0 && sideControlsButtonsLayout != null) {
@@ -28159,8 +27963,8 @@ public class ChatActivity extends BaseFragment implements
                     moveScrollToLastMessage(false);
                 } else {
                     int index = messages.indexOf(messageObject);
-                    if (chatLayoutManager != null && index > 0 && (chatLayoutManager.findViewByPosition(chatAdapter.displayPosition(chatAdapter.messagesStartRow + index)) != null || chatLayoutManager.findViewByPosition(chatAdapter.displayPosition(chatAdapter.messagesStartRow + index - 1)) != null)) {
-                        chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(chatAdapter.messagesStartRow + messages.indexOf(messageObject)), getScrollOffsetForMessage(messageObject), false);
+                    if (chatLayoutManager != null && index > 0 && (chatLayoutManager.findViewByPosition(chatAdapter.messagesStartRow + index) != null || chatLayoutManager.findViewByPosition(chatAdapter.messagesStartRow + index - 1) != null)) {
+                        chatLayoutManager.scrollToPositionWithOffset(chatAdapter.messagesStartRow + messages.indexOf(messageObject), getScrollOffsetForMessage(messageObject), false);
                     } else {
                         AndroidUtilities.runOnUIThread(() -> scrollToMessageId(mid, 0, false, 0, true, 0));
                     }
@@ -28293,7 +28097,7 @@ public class ChatActivity extends BaseFragment implements
         if (index < 0) {
             return;
         }
-        final int position = chatAdapter.displayPosition(chatAdapter.messagesStartRow + index);
+        final int position = chatAdapter.messagesStartRow + index;
         int offset = newsAnchorTop - chatListView.getPaddingTop();
         final ChatMessageCell cell = findNewsAnchorCell();
         if (cell != null && isCompactMode()) {
@@ -29187,7 +28991,6 @@ public class ChatActivity extends BaseFragment implements
     public void onBecomeFullyVisible() {
         isFullyVisible = true;
         super.onBecomeFullyVisible();
-        if (ultraTelHistoryActive) ultraTelRefreshHistory();
         if (showCloseChatDialogLater) {
             showDialog(closeChatDialog);
         }
@@ -31995,10 +31798,6 @@ public class ChatActivity extends BaseFragment implements
     @Override
     public void onResume() {
         super.onResume();
-        ultraTelHistoryOwner=getUserConfig().getClientUserId();
-        ultraTelHistoryActive=true;
-        if (ultraTelCanShowHistory()) UltraTelMessageHistory.clearPreview(currentAccount);
-        ultraTelRefreshHistory();
         checkShowBlur(false);
         activityResumeTime = System.currentTimeMillis();
         if (wasPaused && currentUser != null && currentUser.bot && chatMode == MODE_DEFAULT) {
@@ -32098,7 +31897,7 @@ public class ChatActivity extends BaseFragment implements
                     } else {
                         yOffset = scrollToMessagePosition;
                     }
-                    chatLayoutManager.scrollToPositionWithOffset(chatAdapter.displayPosition(chatAdapter.messagesStartRow + messages.indexOf(scrollToMessage)), yOffset, bottom);
+                    chatLayoutManager.scrollToPositionWithOffset(chatAdapter.messagesStartRow + messages.indexOf(scrollToMessage), yOffset, bottom);
                 }
             } else {
                 moveScrollToLastMessage(false);
@@ -32227,10 +32026,6 @@ public class ChatActivity extends BaseFragment implements
 
     @Override
     public void onPause() {
-        ultraTelHistoryActive=false;
-        ultraTelHistoryGeneration++;
-        ultraTelHistoryPending=null; ultraTelHistoryFile=null;
-        ultraTelSetHistory(new ArrayList<>());
         if (channelMembershipMenu != null) channelMembershipMenu.dismissImmediately();
         org.telegram.messenger.FeedReports.pendingLink.left(); // a link cancelled here sends nothing later
         super.onPause();
@@ -32311,8 +32106,8 @@ public class ChatActivity extends BaseFragment implements
                             }
                             boolean ignore = false;
                             int count = 0;
-                            for (int a = position - 1; a >= chatAdapter.displayPosition(chatAdapter.messagesStartRow); a--) {
-                                int num = chatAdapter.nativeMessageIndex(a);
+                            for (int a = position - 1; a >= chatAdapter.messagesStartRow; a--) {
+                                int num = a - chatAdapter.messagesStartRow;
                                 if (num < 0 || num >= messages.size()) {
                                     continue;
                                 }
@@ -37417,7 +37212,7 @@ public class ChatActivity extends BaseFragment implements
                 if (child instanceof ChatMessageCell && ((ChatMessageCell) child).getMessageObject() == unreadMessageObject) {
                     int unreadMessageIndex =  messages.indexOf(unreadMessageObject);
                     if (unreadMessageIndex >= 0) {
-                        lastVisibleItem = chatAdapter.displayPosition(chatAdapter.messagesStartRow + messages.indexOf(unreadMessageObject));
+                        lastVisibleItem = chatAdapter.messagesStartRow + messages.indexOf(unreadMessageObject);
                         top =  getScrollingOffsetForView(child);
                     }
                     break;
@@ -37518,7 +37313,7 @@ public class ChatActivity extends BaseFragment implements
                 if (child instanceof ChatMessageCell && ((ChatMessageCell) child).getMessageObject() == unreadMessageObject) {
                     int unreadMessageIndex =  messages.indexOf(unreadMessageObject);
                     if (unreadMessageIndex >= 0) {
-                        lastVisibleItem = chatAdapter.displayPosition(chatAdapter.messagesStartRow + messages.indexOf(unreadMessageObject));
+                        lastVisibleItem = chatAdapter.messagesStartRow + messages.indexOf(unreadMessageObject);
                         top =  getScrollingOffsetForView(child);
                     }
                     break;
@@ -39447,95 +39242,6 @@ public class ChatActivity extends BaseFragment implements
         private Context mContext;
         private boolean isBot;
         private int rowCount;
-        private static final int ULTRATEL_LOCAL_ROW=ChatItemType.ULTRATEL_LOCAL_HISTORY.viewType();
-        // The normal adapter coordinates remain unchanged. Only RecyclerView positions
-        // are translated by this presentation-only index. Archived rows are not messages.
-        private int[] ultraTelNativeToDisplay, ultraTelDisplayToNative;
-        private final SparseArray<UltraTelMessageHistory.Entry> ultraTelArchivedAt = new SparseArray<>();
-        private boolean ultraTelMapChanged;
-
-        private int displayPosition(int position) {
-            if (ultraTelNativeToDisplay==null || position<0 || position>=ultraTelNativeToDisplay.length) return position;
-            return ultraTelNativeToDisplay[position];
-        }
-
-        private int nativePosition(int position) {
-            if (ultraTelDisplayToNative==null || position<0 || position>=ultraTelDisplayToNative.length) return position;
-            return ultraTelDisplayToNative[position];
-        }
-
-        private int nativeMessageIndex(int displayPosition) {
-            int nativePosition=nativePosition(displayPosition);
-            return nativePosition>=messagesStartRow && nativePosition<messagesEndRow ? nativePosition-messagesStartRow : -1;
-        }
-
-        private UltraTelMessageHistory.Entry localEntryAt(int position) {
-            return isClearingHistory()?null:ultraTelArchivedAt.get(position);
-        }
-
-        private void rebuildUltraTelPositions(ArrayList<MessageObject> nativeMessages) {
-            boolean hadRows=ultraTelArchivedAt.size()>0;
-            int[] oldMap=ultraTelDisplayToNative;
-            int[] oldIds=new int[ultraTelArchivedAt.size()];
-            for(int i=0;i<oldIds.length;i++)oldIds[i]=ultraTelArchivedAt.valueAt(i).messageId;
-            ultraTelArchivedAt.clear();
-            ultraTelNativeToDisplay=null;
-            ultraTelDisplayToNative=null;
-            if (isFrozen || isFiltered || !ultraTelCanShowHistory() || ultraTelHistoryRows.isEmpty()) {
-                ultraTelMapChanged |= hadRows;
-                return;
-            }
-            int size=nativeMessages.size();
-            int[] ids=new int[size], dates=new int[size];
-            long[] groups=new long[size];
-            for (int i=0;i<size;i++) {
-                MessageObject m=nativeMessages.get(i);
-                if (m!=null && !m.isDateObject && !m.isSponsored() && m.getId()>0 && m.getDialogId()==dialog_id) {
-                    ids[i]=m.getId(); dates[i]=m.messageOwner.date; groups[i]=m.getGroupId();
-                }
-            }
-            SparseArray<ArrayList<UltraTelMessageHistory.Entry>> anchors=new SparseArray<>();
-            int count=0;
-            ArrayList<UltraTelMessageHistory.Entry> ordered=new ArrayList<>(ultraTelHistoryRows);
-            ordered.sort((a,b)->Integer.compare(b.messageId,a.messageId));
-            for (UltraTelMessageHistory.Entry entry:ordered) {
-                if (entry.sentAt<=0 || entry.dialogId!=dialog_id || messagesDict[0].get(entry.messageId)!=null) continue;
-                int at=org.telegram.messenger.UltraTelHistoryPlacement.anchor(ids,dates,groups,entry.messageId,entry.sentAt,forwardEndReached[0],endReached[0]);
-                if(at<0)continue;
-                int anchor=messagesStartRow+at;
-                ArrayList<UltraTelMessageHistory.Entry> entries=anchors.get(anchor);
-                if(entries==null){ entries=new ArrayList<>(); anchors.put(anchor,entries); }
-                entries.add(entry);
-                count++;
-            }
-            if (count==0) { ultraTelMapChanged |= hadRows; return; }
-            // Archived rows have no native position (-1): multiselect/read/actions skip them.
-            ultraTelNativeToDisplay=new int[rowCount];
-            ultraTelDisplayToNative=new int[rowCount+count];
-            int display=0;
-            for (int nativeRow=0;nativeRow<=rowCount;nativeRow++) {
-                ArrayList<UltraTelMessageHistory.Entry> entries=anchors.get(nativeRow);
-                if(entries!=null) for (UltraTelMessageHistory.Entry entry:entries) {
-                    ultraTelDisplayToNative[display]=-1;
-                    ultraTelArchivedAt.put(display++,entry);
-                }
-                if(nativeRow<rowCount) {
-                    ultraTelNativeToDisplay[nativeRow]=display;
-                    ultraTelDisplayToNative[display++]=nativeRow;
-                }
-            }
-            int[] displayIds=new int[ultraTelArchivedAt.size()];
-            for(int i=0;i<displayIds.length;i++)displayIds[i]=ultraTelArchivedAt.valueAt(i).messageId;
-            ultraTelMapChanged |= !Arrays.equals(oldMap,ultraTelDisplayToNative) || !Arrays.equals(oldIds,displayIds);
-        }
-
-        private boolean ultraTelFullUpdate() {
-            if (!ultraTelMapChanged && ultraTelArchivedAt.size()==0 &&
-                (ultraTelHistoryRows.isEmpty() || !ultraTelCanShowHistory())) return false;
-            // Native incremental positions cannot describe interleaved view rows.
-            notifyDataSetChanged(false);
-            return true;
-        }
         private int hintRow = -5;
         private int hintRow2 = -5;
         private int botInfoRow = -5;
@@ -39614,7 +39320,7 @@ public class ChatActivity extends BaseFragment implements
                 prevHintRow != hintRow || prevHintRow2 != hintRow2 || prevUserInfoRow != userInfoRow ||
                 prevUserPhotoTimeRow != userPhotoTimeRow ||
                 prevUserNameTimeRow != userNameTimeRow ||
-                prevBotForumStartThreadRow != botForumStartThreadRow || ultraTelMapChanged
+                prevBotForumStartThreadRow != botForumStartThreadRow
             ) {
                 notifyDataSetChanged(false);
             }
@@ -39699,8 +39405,8 @@ public class ChatActivity extends BaseFragment implements
             } else {
                 loadingUpRow = -5;
                 loadingDownRow = -5;
-                messagesStartRow = rowCount;
-                messagesEndRow = rowCount;
+                messagesStartRow = 0;
+                messagesEndRow = 0;
 
                 if (currentUser != null && !UserObject.isBot(currentUser) && !UserObject.isReplyUser(currentUser) && !UserInfoCell.isEmpty(getMessagesController().getPeerSettings(currentUser.id)) && !MessagesController.isSupportUser(currentUser) && chatMode == MODE_DEFAULT) {
                     userInfoRow = rowCount++;
@@ -39708,7 +39414,6 @@ public class ChatActivity extends BaseFragment implements
                     botInfoRow = rowCount++;
                 }
             }
-            rebuildUltraTelPositions(messages);
         }
 
         @Override
@@ -39721,7 +39426,7 @@ public class ChatActivity extends BaseFragment implements
                 }
                 return 0;
             }
-            return ultraTelDisplayToNative==null?rowCount:ultraTelDisplayToNative.length;
+            return rowCount;
         }
 
         @Override
@@ -39740,9 +39445,6 @@ public class ChatActivity extends BaseFragment implements
                 messages = ChatActivity.this.messages;
             }
 
-            UltraTelMessageHistory.Entry local=localEntryAt(position);
-            if (local!=null) return Long.MIN_VALUE+local.messageId;
-            position=nativePosition(position);
             if (position >= messagesStartRow && position < messagesEndRow) {
                 return messages.get(position - messagesStartRow).stableId;
             } else if (position == botInfoRow || position == botInfoEmptyRow) {
@@ -39769,11 +39471,6 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-            if (viewType==ULTRATEL_LOCAL_ROW) {
-                View local=new UltraTelDeletedMessageCell(mContext,currentAccount,themeDelegate);
-                local.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT,RecyclerView.LayoutParams.WRAP_CONTENT));
-                return new RecyclerListView.Holder(local);
-            }
             final ChatItemType type = ChatItemType.of(viewType);
             View view = null;
             if (type == ChatItemType.MESSAGE) {
@@ -40169,16 +39866,6 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
-            if (holder.itemView instanceof UltraTelDeletedMessageCell) {
-                UltraTelMessageHistory.Entry e=ultraTelCanShowHistory()?localEntryAt(position):null;
-                boolean out=e!=null && e.outgoing;
-                ((UltraTelDeletedMessageCell)holder.itemView).bind(e,getThemedColor(out?Theme.key_chat_outBubble:Theme.key_chat_inBubble),getThemedColor(out?Theme.key_chat_messageTextOut:Theme.key_chat_messageTextIn),getThemedColor(Theme.key_chat_sentError),e!=null && UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA)?()->ultraTelOpenHistoryMedia(e,true):null,e!=null?()->ultraTelShowLocalMenu(e):null);
-                return;
-            }
-            bindNativeViewHolder(holder,nativePosition(position));
-        }
-
-        private void bindNativeViewHolder(RecyclerView.ViewHolder holder,int position) {
             if (position == botInfoRow || position == botInfoEmptyRow) {
                 BotHelpCell helpView = (BotHelpCell) holder.itemView;
                 if (UserObject.isReplyUser(currentUser)) {
@@ -40332,13 +40019,9 @@ public class ChatActivity extends BaseFragment implements
                         nextPosition = position - 1;
                         prevPosition = position + 1;
                     }
-                    int nextType = getNativeItemViewType(nextPosition);
-                    int prevType = getNativeItemViewType(prevPosition);
-                    if (ultraTelArchivedAt.size()>0) {
-                        if (nextPosition>=0 && displayPosition(position)-displayPosition(nextPosition)!=position-nextPosition) nextType=ULTRATEL_LOCAL_ROW;
-                        if (prevPosition>=0 && displayPosition(prevPosition)-displayPosition(position)!=prevPosition-position) prevType=ULTRATEL_LOCAL_ROW;
-                    }
-                    int prevPrevType = getNativeItemViewType(prevPrevPosition);
+                    int nextType = getItemViewType(nextPosition);
+                    int prevType = getItemViewType(prevPosition);
+                    int prevPrevType = getItemViewType(prevPrevPosition);
 
                     if (!(message.messageOwner.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && nextType == holder.getItemViewType()) {
                         MessageObject nextMessage = messages.get(nextPosition - messagesStartRow);
@@ -40799,11 +40482,6 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public int getItemViewType(int position) {
-            if(localEntryAt(position)!=null) return ULTRATEL_LOCAL_ROW;
-            return getNativeItemViewType(nativePosition(position));
-        }
-
-        private int getNativeItemViewType(int position) {
             if (isClearingHistory()) {
                 if (position == botInfoEmptyRow) {
                     return ChatItemType.BOT_INFO.viewType();
@@ -40932,7 +40610,7 @@ public class ChatActivity extends BaseFragment implements
                 ((ChatUnreadCell) holder.itemView).getTextView().setTranslationX(getSideMenuWidth() / 2f);
             }
 
-            int position = nativePosition(holder.getAdapterPosition());
+            int position = holder.getAdapterPosition();
             if (position >= messagesStartRow && position < messagesEndRow) {
                 final ArrayList<MessageObject> messages;
                 if (isFrozen) {
@@ -40986,7 +40664,7 @@ public class ChatActivity extends BaseFragment implements
                     if (child instanceof ChatMessageCell && ((ChatMessageCell) child).getMessageObject() == unreadMessageObject) {
                         int unreadMessageIndex = messages.indexOf(unreadMessageObject);
                         if (unreadMessageIndex >= 0) {
-                            lastVisibleItem = displayPosition(messagesStartRow + messages.indexOf(unreadMessageObject));
+                            lastVisibleItem = messagesStartRow + messages.indexOf(unreadMessageObject);
                             top = getScrollingOffsetForView(child);
                         }
                         break;
@@ -41050,7 +40728,6 @@ public class ChatActivity extends BaseFragment implements
         }
 
         public void notifyDataSetChanged(boolean animated) {
-            if (ultraTelMapChanged || ultraTelArchivedAt.size()>0 || (!ultraTelHistoryRows.isEmpty() && ultraTelCanShowHistory())) animated=false;
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d("notify data set changed fragmentOpened=" + fragmentOpened);
             }
@@ -41062,7 +40739,6 @@ public class ChatActivity extends BaseFragment implements
                 chatListView.setItemAnimator(null);
             }
             updateRowsInternal();
-            ultraTelMapChanged=false;
             try {
                 super.notifyDataSetChanged();
             } catch (Exception e) {
@@ -41092,7 +40768,6 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void notifyItemChanged(int position) {
-            if (ultraTelFullUpdate()) return;
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d("notify item changed " + position);
             }
@@ -41111,7 +40786,6 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void notifyItemRangeChanged(int positionStart, int itemCount) {
-            if (ultraTelFullUpdate()) return;
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d("notify item range changed " + positionStart + ":" + itemCount);
             }
@@ -41130,7 +40804,6 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void notifyItemInserted(int position) {
-            if (ultraTelFullUpdate()) return;
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d("notify item inserted " + position);
             }
@@ -41149,7 +40822,6 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void notifyItemMoved(int fromPosition, int toPosition) {
-            if (ultraTelFullUpdate()) return;
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d("notify item moved" + fromPosition + ":"  + toPosition);
             }
@@ -41168,7 +40840,6 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void notifyItemRangeInserted(int positionStart, int itemCount) {
-            if (ultraTelFullUpdate()) return;
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d("notify item range inserted " + positionStart + ":" + itemCount);
             }
@@ -41197,7 +40868,6 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void notifyItemRemoved(int position) {
-            if (ultraTelFullUpdate()) return;
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d("notify item removed " + position);
             }
@@ -41215,7 +40885,6 @@ public class ChatActivity extends BaseFragment implements
         }
 
         public void notifyItemRemoved(int position, boolean thanos) {
-            if (ultraTelFullUpdate()) return;
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d("notify item removed " + position + (thanos ? " with thanos effect" : ""));
             }
@@ -41237,7 +40906,6 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void notifyItemRangeRemoved(int positionStart, int itemCount) {
-            if (ultraTelFullUpdate()) return;
             if (BuildVars.LOGS_ENABLED) {
                 FileLog.d("notify item range removed" + positionStart + ":" + itemCount);
             }
@@ -45260,7 +44928,7 @@ public class ChatActivity extends BaseFragment implements
         public void onEndAnimation() {
             if (scrollTo != null) {
                 chatAdapter.updateRowsSafe();
-                int lastItemPosition = chatAdapter.displayPosition(chatAdapter.messagesStartRow + messages.indexOf(scrollTo));
+                int lastItemPosition = chatAdapter.messagesStartRow + messages.indexOf(scrollTo);
                 if (lastItemPosition >= 0) {
                     chatLayoutManager.scrollToPositionWithOffset(lastItemPosition, (int) (lastItemOffset + lastPadding - chatListViewPaddingTop), lastBottom);
                 }
@@ -46829,7 +46497,7 @@ public class ChatActivity extends BaseFragment implements
         if (chatListView != null && chatAdapter != null) {
             for (int i = 0; i < chatListView.getChildCount(); ++i) {
                 View child = chatListView.getChildAt(i);
-                int position = chatAdapter.nativeMessageIndex(chatListView.getChildAdapterPosition(child));
+                int position = chatListView.getChildAdapterPosition(child) - chatAdapter.messagesStartRow;
                 if (child instanceof ChatActionCell && position >= 0 && position < messages.size()) {
                     MessageObject msg = messages.get(position);
                     if (msg != null && msg.isWallpaperForBoth()) {

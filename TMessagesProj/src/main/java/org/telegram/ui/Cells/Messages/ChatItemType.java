@@ -58,9 +58,7 @@ public enum ChatItemType {
     /** A new photo of the chat or the user: {@link ChatPhotoActionCell}. */
     ACTION_PHOTO,
     /** A suggested post's agreement: {@link ChatPostApprovalActionCell}. */
-    ACTION_POST_APPROVAL,
-    /** UltraTel read-only local archive row; never a MessageObject. */
-    ULTRATEL_LOCAL_HISTORY;
+    ACTION_POST_APPROVAL;
 
     private static final ChatItemType[] values = values();
 
