@@ -1262,6 +1262,7 @@ public class ChatActivity extends BaseFragment implements
     private static final int OPTION_ULTRATEL_BULK = 100501;
     private static final int OPTION_ULTRATEL_EDIT_AND_SEND = 100502;
     private static final int OPTION_ULTRATEL_DIRECT_FORWARD = 100503;
+    private static final int OPTION_ULTRATEL_SAVE_COPY = 100504;
     private boolean ultraTelMediaComposerActive;
     private int ultraTelComposerGeneration;
     public final static int OPTION_COPY = 3;
@@ -35772,12 +35773,65 @@ public class ChatActivity extends BaseFragment implements
         }, 200);
     }
 
+    // Explicitly save a live, own message through the existing Telegram Saved Messages flow.
+    // Never offer this action for a detached history entry, a deleted message, or protected media.
+    private boolean ultraTelCanSaveOwnLiveMessage(MessageObject message) {
+        final long self = getUserConfig().getClientUserId();
+        if (!BuildVars.isBetaApp() || self == 0 || dialog_id == self || chatMode != MODE_DEFAULT
+                || currentEncryptedChat != null || isPeerNoForwards() || getMessagesController().isFrozen()
+                || message == null || !(message.messageOwner instanceof TLRPC.TL_message)
+                || message.getDialogId() != dialog_id || message.getId() <= 0 || message.deleted
+                || !message.isOutOwner() || message.getSenderId() != self
+                || !message.isSent() || message.isEditing() || message.isEphemeral()
+                || message.messageOwner.noforwards || message.messageOwner.ttl != 0
+                || message.messageOwner.ttl_period != 0 || message.messageOwner.action != null
+                || message.type == MessageObject.TYPE_PAID_MEDIA || !message.canForwardMessage()
+                || MessageObject.isSecretMedia(message.messageOwner)
+                || (message.messageOwner.media != null && message.messageOwner.media.ttl_seconds != 0)
+                || (message.messageOwner.restriction_reason != null && !message.messageOwner.restriction_reason.isEmpty())) {
+            return false;
+        }
+        final MessageObject live = messagesDict[0].get(message.getId());
+        return live != null && !live.deleted && live.getDialogId() == dialog_id;
+    }
+
+    private boolean ultraTelCanSaveOwnLiveGroup(MessageObject message, MessageObject.GroupedMessages group) {
+        if (!ultraTelCanSaveOwnLiveMessage(message)) return false;
+        if (group != null && group.messages != null && !group.messages.isEmpty()) {
+            for (MessageObject item : group.messages) {
+                if (!ultraTelCanSaveOwnLiveMessage(item)) return false;
+            }
+        }
+        return true;
+    }
+
     private void processSelectedOption(int option) {
         if (selectedObject == null || getParentActivity() == null) {
             return;
         }
         boolean preserveDim = false;
         switch (option) {
+            case OPTION_ULTRATEL_SAVE_COPY: {
+                // Repeat eligibility checks at the point of the user-initiated native forward.
+                if (!ultraTelCanSaveOwnLiveGroup(selectedObject, selectedObjectGroup)) break;
+                final long self = getUserConfig().getClientUserId();
+                if (getMessagesController().getUser(self) == null) break;
+                ArrayList<MessageObject> originals = new ArrayList<>();
+                if (selectedObjectGroup != null && selectedObjectGroup.messages != null
+                        && !selectedObjectGroup.messages.isEmpty()) {
+                    originals.addAll(selectedObjectGroup.messages);
+                } else {
+                    originals.add(selectedObject);
+                }
+                int result = getSendMessagesHelper().sendMessage(originals, self, false, false, true, 0, 0L);
+                if (result == 0) {
+                    createUndoView();
+                    if (undoView != null && !BulletinFactory.of(ChatActivity.this).showForwardedBulletinWithTag(self, originals.size())) {
+                        undoView.showWithAction(self, UndoView.ACTION_FWD_MESSAGES, originals.size());
+                    }
+                }
+                break;
+            }
             case OPTION_ULTRATEL_EDIT_AND_SEND: {
                 final MessageObject original = selectedObject;
                 if (!BuildVars.isBetaApp() || original == null
@@ -48268,6 +48322,7 @@ public class ChatActivity extends BaseFragment implements
                 return 1;
             case OPTION_FORWARD:
             case OPTION_ULTRATEL_DIRECT_FORWARD:
+            case OPTION_ULTRATEL_SAVE_COPY:
             case OPTION_ULTRATEL_EDIT_AND_SEND:
             case OPTION_ULTRATEL_BULK:
                 return 2;
@@ -48984,6 +49039,16 @@ public class ChatActivity extends BaseFragment implements
             items.add(getString(R.string.WelcomeMessageRevert));
             options.add(OPTION_WELCOME_REVERT);
             icons.add(R.drawable.outline_revert_24);
+        }
+        if ((options.contains(OPTION_FORWARD) || options.contains(OPTION_ULTRATEL_DIRECT_FORWARD))
+                && ultraTelCanSaveOwnLiveGroup(selectedObject, selectedObjectGroup)) {
+            int index = options.lastIndexOf(OPTION_ULTRATEL_BULK);
+            if (index < 0) index = options.lastIndexOf(OPTION_ULTRATEL_DIRECT_FORWARD);
+            if (index < 0) index = options.lastIndexOf(OPTION_FORWARD);
+            index++;
+            items.add(index, getString(R.string.Save) + " · " + getString(R.string.SavedMessages));
+            options.add(index, OPTION_ULTRATEL_SAVE_COPY);
+            icons.add(index, R.drawable.outline_saved_24);
         }
     }
 

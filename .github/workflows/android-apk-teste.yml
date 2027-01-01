@@ -9,10 +9,13 @@ on:
       - feat/ultratel-message-history
       - fix/ultratel-history-private
       - fix/ultratel-native-history
+      - feat/ultratel-native-saved-copies
     paths:
       - '.github/workflows/android-apk-teste.yml'
       - 'TMessagesProj/src/main/java/**/UltraTel*.java'
       - 'TMessagesProj/src/main/res/**/ultratel_ghost.xml'
+      - 'TMessagesProj/src/main/java/org/telegram/ui/ChatActivity.java'
+      - 'scripts/audit_ultratel_saved_copy.py'
   workflow_dispatch:
     inputs:
       compile_only:
@@ -67,6 +70,10 @@ jobs:
         if: github.ref == 'refs/heads/feat/ultratel-message-history' || github.ref == 'refs/heads/fix/ultratel-history-private' || github.ref == 'refs/heads/fix/ultratel-native-history'
         run: python3 scripts/audit_ultratel_history.py
 
+      - name: Validar cópia explícita em Mensagens Salvas
+        if: github.ref == 'refs/heads/feat/ultratel-native-saved-copies'
+        run: python3 scripts/audit_ultratel_saved_copy.py
+
       - name: Restaurar cache de dependências Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -117,7 +124,7 @@ jobs:
           echo "RUSTUP_TOOLCHAIN=1.99.1" >> "$GITHUB_ENV"
 
       - name: Compilar Java UltraTel Beta (sem publicar APK)
-        if: github.event_name == 'workflow_dispatch' && inputs.compile_only == true
+        if: github.ref == 'refs/heads/feat/ultratel-native-saved-copies' || (github.event_name == 'workflow_dispatch' && inputs.compile_only == true)
         run: |
           chmod +x ./gradlew
           # Retry only transient repository failures; do not mask compiler errors.
@@ -140,7 +147,7 @@ jobs:
           done
 
       - name: Compilar APK UltraTel (afatRelease)
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.compile_only != true)
+        if: github.ref != 'refs/heads/feat/ultratel-native-saved-copies' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.compile_only != true))
         run: |
           chmod +x ./gradlew
           # Retry only transient repository failures; do not mask compiler errors.
@@ -163,7 +170,7 @@ jobs:
           done
 
       - name: Verificar integridade e assinatura do APK antes de publicar
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.compile_only != true)
+        if: github.ref != 'refs/heads/feat/ultratel-native-saved-copies' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.compile_only != true))
         run: |
           set -euo pipefail
           APK="TMessagesProj_App/build/outputs/apk/afat/release/app.apk"
@@ -176,7 +183,7 @@ jobs:
           python3 scripts/verify_ultratel_ghost_localization.py "$APK"
 
       - name: Disponibilizar APK
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.compile_only != true)
+        if: github.ref != 'refs/heads/feat/ultratel-native-saved-copies' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.compile_only != true))
         uses: actions/upload-artifact@v4
         with:
           name: ultratel-android-release
@@ -185,7 +192,7 @@ jobs:
           retention-days: 7
 
       - name: Preparar release e manifesto SHA-256
-        if: ${{ github.ref != 'refs/heads/fix/ultratel-native-history' && github.event_name == 'workflow_dispatch' && inputs.compile_only != true && inputs.publish_release == true }}
+        if: ${{ github.ref != 'refs/heads/fix/ultratel-native-history' && github.ref != 'refs/heads/feat/ultratel-native-saved-copies' && github.event_name == 'workflow_dispatch' && inputs.compile_only != true && inputs.publish_release == true }}
         env:
           RELEASE_NOTES: ${{ inputs.release_notes }}
         run: |
@@ -216,7 +223,7 @@ jobs:
           PY
 
       - name: Publicar GitHub Release
-        if: ${{ github.ref != 'refs/heads/fix/ultratel-native-history' && github.event_name == 'workflow_dispatch' && inputs.compile_only != true && inputs.publish_release == true }}
+        if: ${{ github.ref != 'refs/heads/fix/ultratel-native-history' && github.ref != 'refs/heads/feat/ultratel-native-saved-copies' && github.event_name == 'workflow_dispatch' && inputs.compile_only != true && inputs.publish_release == true }}
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_NOTES: ${{ inputs.release_notes }}
