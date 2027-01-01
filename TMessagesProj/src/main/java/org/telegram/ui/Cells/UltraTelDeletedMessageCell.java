@@ -12,6 +12,10 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.ImageSpan;
 import android.view.Gravity;
 import android.view.View;
+import android.view.MotionEvent;
+import android.view.GestureDetector;
+import org.telegram.messenger.MessageObject;
+import org.telegram.ui.ActionBar.Theme;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ImageView;
@@ -33,9 +37,27 @@ public final class UltraTelDeletedMessageCell extends FrameLayout {
     private final ImageView thumbnail, artworkAction, fileAction;
     private final LinearLayout documentRow;
     private int generation, previewWidth, previewHeight;
+    private final int account;
+    private final Theme.ResourcesProvider resourcesProvider;
+    private ChatMessageCell nativeCell;
+    private Runnable nativeOpen, localMenu;
+    private final GestureDetector archiveGesture;
+    private int gestureGeneration;
     private int dimensionsWidth, dimensionsHeight;
-    public UltraTelDeletedMessageCell(Context context) {
+    public UltraTelDeletedMessageCell(Context context, int account, Theme.ResourcesProvider resourcesProvider) {
         super(context);
+        this.account=account;
+        this.resourcesProvider=resourcesProvider;
+        archiveGesture=new GestureDetector(context,new GestureDetector.SimpleOnGestureListener(){
+            @Override public boolean onDown(MotionEvent e){gestureGeneration=generation;return true;}
+            @Override public boolean onSingleTapUp(MotionEvent e){
+                if(gestureGeneration!=generation)return true;
+                if(insideNativeMedia(e.getX(),e.getY()))nativeOpen.run();
+                else if(localMenu!=null)localMenu.run();
+                return true;
+            }
+            @Override public void onLongPress(MotionEvent e){if(gestureGeneration==generation && localMenu!=null)localMenu.run();}
+        });
         bubble = new LinearLayout(context);
         bubble.setOrientation(LinearLayout.VERTICAL);
         bubble.setPadding(AndroidUtilities.dp(10), AndroidUtilities.dp(6), AndroidUtilities.dp(10), AndroidUtilities.dp(5));
@@ -95,8 +117,72 @@ public final class UltraTelDeletedMessageCell extends FrameLayout {
         setLongClickable(false);
     }
 
+    private void clearNative() {
+        nativeOpen=null;
+        if(nativeCell!=null) {
+            nativeCell.setUltraTelArchivePreview(null);
+            removeView(nativeCell);
+            nativeCell=null;
+        }
+    }
+
+    private boolean bindNative(UltraTelMessageHistory.Entry entry,Runnable open,int bound) {
+        final MessageObject original=UltraTelMessageHistory.presentation(account,entry);
+        if(original==null || (original.type!=MessageObject.TYPE_TEXT &&
+            original.type!=MessageObject.TYPE_PHOTO && original.type!=MessageObject.TYPE_VIDEO &&
+            original.type!=MessageObject.TYPE_FILE))return false;
+        try {
+            ChatMessageCell renderer=new ChatMessageCell(getContext(),account,false,null,resourcesProvider);
+            renderer.setUltraTelArchiveMode(open!=null && (entry.hasMedia() || entry.hasReference()));
+            renderer.setDelegate(new ChatMessageCell.ChatMessageCellDelegate() {
+                @Override public boolean canPerformActions() { return false; }
+                @Override public boolean canPerformReply() { return false; }
+            });
+            nativeCell=renderer;
+            nativeOpen=open!=null && (entry.hasMedia() || entry.hasReference())?open:null;
+            setPadding(0,0,0,0);
+            bubble.setVisibility(View.GONE);
+            addView(renderer,new FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.WRAP_CONTENT));
+            renderer.setMessageObject(original,null,false,false,false);
+            if(entry.hasReference())entry.loadPreview(preview->{
+                if(generation==bound && nativeCell==renderer && preview!=null)
+                    renderer.setUltraTelArchivePreview(preview.thumbnail);
+            });
+            return true;
+        } catch(Exception ignored) {
+            clearNative();
+            return false;
+        }
+    }
+
+    // The RecyclerView sees a local wrapper, never a live ChatMessageCell.
+    // Inline button labels and forwarding headers are drawn but cannot invoke
+    // the original Telegram message's callbacks. Only the media area is active.
+    private boolean insideNativeMedia(float x,float y) {
+        if(nativeCell==null || nativeOpen==null || y>=nativeCell.getBackgroundHeight())return false;
+        MessageObject object=nativeCell.getMessageObject();
+        return object!=null && (object.type==MessageObject.TYPE_FILE ?
+            x>=nativeCell.getBoundsLeft() && x<=nativeCell.getBoundsRight() :
+            nativeCell.getPhotoImage().isInsideImage(x,y));
+    }
+
+    @Override public boolean onInterceptTouchEvent(MotionEvent event) {
+        return nativeCell!=null || super.onInterceptTouchEvent(event);
+    }
+    @Override public boolean onTouchEvent(MotionEvent event) {
+        if(nativeCell==null)return super.onTouchEvent(event);
+        archiveGesture.onTouchEvent(event);
+        return true;
+    }
+    @Override public boolean performClick() {
+        super.performClick();
+        if(localMenu!=null){localMenu.run();return true;}
+        return false;
+    }
+
     @Override
     protected void onMeasure(int widthSpec, int heightSpec) {
+        if(nativeCell!=null) { super.onMeasure(widthSpec,heightSpec); return; }
         int max = Math.max(AndroidUtilities.dp(64), (int)(View.MeasureSpec.getSize(widthSpec)*.78f)-AndroidUtilities.dp(20));
         body.setMaxWidth(max);
         attachment.setMaxWidth(Math.max(AndroidUtilities.dp(60),max-AndroidUtilities.dp(54)));
@@ -139,8 +225,16 @@ public final class UltraTelDeletedMessageCell extends FrameLayout {
         icon.setContentDescription(label);
     }
 
-    public void bind(UltraTelMessageHistory.Entry entry,int bg,int foreground,int deleted,Runnable open) {
+    public void bind(UltraTelMessageHistory.Entry entry,int bg,int foreground,int deleted,Runnable open,Runnable menu) {
         final int bound=++generation;
+        clearNative();
+        localMenu=entry!=null?menu:null;
+        setClickable(localMenu!=null);
+        setFocusable(localMenu!=null);
+        bubble.setOnClickListener(localMenu!=null?v->localMenu.run():null);
+        bubble.setOnLongClickListener(localMenu!=null?v->{localMenu.run();return true;}:null);
+        artwork.setOnLongClickListener(localMenu!=null?v->{localMenu.run();return true;}:null);
+        documentRow.setOnLongClickListener(localMenu!=null?v->{localMenu.run();return true;}:null);
         dimensionsWidth=dimensionsHeight=0;
         thumbnail.setImageDrawable(null);
         duration.setText("");
@@ -160,6 +254,11 @@ public final class UltraTelDeletedMessageCell extends FrameLayout {
         setContentDescription(null);
         if (entry==null || entry.sentAt<=0) {
             bubble.setVisibility(View.INVISIBLE);
+            return;
+        }
+        if(bindNative(entry,open,bound)) {
+            setContentDescription(entry.text+" "+LocaleController.getString(R.string.UltraTelHistoryDeleted)+" "+
+                LocaleController.getInstance().getFormatterDay().format(entry.sentAt*1000L));
             return;
         }
         bubble.setVisibility(View.VISIBLE);

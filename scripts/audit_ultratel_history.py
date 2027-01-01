@@ -50,7 +50,7 @@ assert media.count('loader.loadFile(')==2
 assert 'loader.loadFile(doc,null,FileLoader.PRIORITY_NORMAL,1)' in media
 assert 'loader.loadFile(image,null,"jpg",FileLoader.PRIORITY_NORMAL,1)' in media
 assert media.count('if(!allowDownload)return new RefResult(null,null);')==2
-assert 'if(e.hasReference())' in history and 'UltraTelHistoryMedia.openReference(account,e.mediaReference,allowDownload)' in history
+assert 'if(e.hasReference())' in history and 'UltraTelHistoryMedia.openReference(account,e.mediaReference,allowDownload,completed,completedName)' in history
 assert 'NotificationCenter.fileLoaded' in ui and 'open(e,false)' in ui and 'open(e,true)' in ui
 assert 'R.string.PrivateChats' in ui
 keys={'UltraTelHistoryTitle','UltraTelHistoryDeleted','UltraTelHistoryEdited','UltraTelHistoryInfo','UltraTelHistoryMedia'}
@@ -64,7 +64,7 @@ for path in paths:
         assert node.text and 'LOC_ERR' not in node.text, path
 print('Local history source contract OK: opt-in, protected content exclusions, identity, encrypted local media archive, private chats including bots, manual valid references and 71 locales.')
 
-# In-chat rendering uses separate readonly rows, never live Telegram MessageObjects.
+# In-chat rendering uses a separate readonly wrapper; never inserts archive copies into live messages.
 chat=(base/'java/org/telegram/ui/ChatActivity.java').read_text()
 cell=(base/'java/org/telegram/ui/Cells/UltraTelDeletedMessageCell.java').read_text()
 notification=(base/'java/org/telegram/messenger/NotificationCenter.java').read_text()
@@ -91,7 +91,7 @@ assert 'if (ultraTelFullUpdate()) return;' in chat
 assert 'nativeMessageIndex(position)' in chat
 assert 'ultraTelLocalCount' not in chat
 assert 'holder.itemView instanceof UltraTelDeletedMessageCell' in chat
-assert 'ultraTelOpenHistoryMedia(e,true)' in chat and 'ultraTelOpenHistoryMedia(entry,false)' in chat
+assert 'ultraTelOpenHistoryMedia(e,true)' in chat and 'ultraTelOpenHistoryMedia(entry,false,file,name)' in chat
 assert 'R.drawable.msg_delete' in cell and 'R.string.UltraTelHistoryDeleted' in cell
 assert 'entry.sentAt*1000L' in cell and 'entry.outgoing?Gravity.RIGHT:Gravity.LEFT' in cell
 assert 'UltraTelHistoryTitle' not in cell
@@ -158,3 +158,49 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run(['javac','-d',tmp,str(src),str(test)],check=True)
     subprocess.run(['java','-cp',tmp,'org.telegram.messenger.UltraTelHistoryPresentationTest'],check=True)
 print('Archived media layout contract OK: local thumbnails, bounded decoding, read-only cards, explicit open and recycled cell protection.')
+
+# Native archived presentation: keep the complete bounded TL payload encrypted,
+# do not insert it into the live list, and never perform stale callbacks.
+native=(base/'java/org/telegram/ui/Cells/ChatMessageCell.java').read_text()
+assert 'entry.presentation=snapshot(old)' in history
+assert 'm.serializeToStream(data)' in history and 'TLRPC.Message.TLdeserialize(data' in history
+assert 'original.id != e.messageId' in history and 'original.date != e.sentAt' in history
+assert 'MessageObject.getDialogId(original) != e.dialogId' in history
+assert 'e.previewAccount != account' in history and 'e.previewOwner != owner(account)' in history
+assert 'presentationBudget=2*1024*1024' in history
+assert 'copy.loadingCancelled = true' in history
+assert 'original.attachPath = ""' in history and 'original.replyMessage = null' in history
+assert 'new ChatMessageCell(getContext(),account,false,null,resourcesProvider)' in cell
+assert 'renderer.setMessageObject(original,null,false,false,false)' in cell
+assert 'canPerformActions() { return false; }' in cell
+assert 'onInterceptTouchEvent(MotionEvent event)' in cell and 'insideNativeMedia' in cell
+assert 'getBackgroundHeight()' in cell and 'nativeCell.getPhotoImage().isInsideImage(x,y)' in cell
+assert 'super.setImageBitmap(ultraTelArchiveBitmap)' in native
+for guard in ('fileAttach(boolean checkUI, final MessageObject messageObject)',
+              'fileDetach(MessageObject messageObject)', 'cancelLoading(MessageObject messageObject)',
+              'checkVideoPlayback(boolean allowStart, Bitmap thumb)', 'requestPkPass(MessageObject messageObject)',
+              'didSetImage(ImageReceiver imageReceiver, boolean set, boolean thumb, boolean memCache)'):
+    assert guard+' {\n        if (ultraTelArchiveMode) return;' in native, guard
+assert 'if (ultraTelArchiveMode) return false;' in native
+assert 'trash.setTint(getThemedColor(Theme.key_chat_sentError))' in native
+assert 'PhotoViewer.SELECT_TYPE_NO_SELECT' in local and 'new MediaController.PhotoEntry(' in local
+assert 'viewer.openPhotoForSelect(local,0' in local and 'willHidePhotoViewer()' in local
+assert 'completedFile(completed,completedName,filename' in media
+assert 'expectedName.equals(file.getName())' in media and 'completeFile(file,expectedSize,Long.MAX_VALUE)' in media
+print('Native archive source contract OK: bounded metadata, detached renderer, inert buttons, locally verified viewer, completion path.')
+
+# Local context menu only: no callback, delete-for-everyone or server action.
+assert 'archiveGesture.onTouchEvent(event)' in cell and 'onLongPress(MotionEvent e)' in cell
+assert 'AndroidUtilities.addToClipboard(entry.text)' in local
+assert 'UltraTelMessageHistory.removeLocalEntry(currentAccount,entry' in local
+assert 'getString(R.string.Delete)+" · "+getString(R.string.UltraTelHistoryTitle)' in local
+removed=history.split('public static void removeLocalEntry(',1)[1].split('public static boolean canShowDeletedInChat',1)[0]
+for marker in ('selected.previewAccount!=account','selected.previewOwner!=user','owner(account)==user',
+               'e.dialogId==selected.dialogId','e.messageId==selected.messageId','e.time==selected.time','e.version==selected.version',
+               'write(account,user,entries)','historyChanged(account,user)'):
+    assert marker in removed, marker
+assert 'deleteMessages(' not in removed and 'sendRequest(' not in removed
+print('Local context menu: clipboard, open, confirmed archive-only deletion and account isolation.')
+
+assert 'attempt==ultraTelMediaAttempt' in local and 'pending.equals(ultraTelHistoryFile)' in local
+assert 'UltraTelMessageHistory.openMedia(currentAccount,entry,false,cached->' in local

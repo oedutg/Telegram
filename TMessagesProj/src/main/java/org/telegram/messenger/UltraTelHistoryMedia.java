@@ -127,6 +127,16 @@ final class UltraTelHistoryMedia {
     }
     /** User-initiated native cache download. Null parent means a stale reference fails normally. */
     static RefResult openReference(int account,String encoded,boolean allowDownload) {
+        return openReference(account,encoded,allowDownload,null,null);
+    }
+    /** The native completion callback carries the actual cache file. Accept it only
+     * for the same original reference, with the exact expected name, byte count and cache root. */
+    private static File completedFile(File file,String eventName,String expectedName,long expectedSize) {
+        if(file==null || eventName==null || expectedName==null || !eventName.equals(expectedName) ||
+           !expectedName.equals(file.getName()))return null;
+        return completeFile(file,expectedSize,Long.MAX_VALUE);
+    }
+    static RefResult openReference(int account,String encoded,boolean allowDownload,File completed,String completedName) {
         if(encoded==null || encoded.isEmpty() || encoded.length()>REFERENCE_LIMIT*2)return new RefResult(null,null);
         SerializedData sd=null;
         try {
@@ -141,10 +151,11 @@ final class UltraTelHistoryMedia {
                 if(doc.key!=null || doc.file_reference==null || doc.file_reference.length==0 || doc.size<=0 || !safeMime(doc.mime_type))return new RefResult(null,null);
                 int type=MessageObject.isVoiceDocument(doc)?FileLoader.MEDIA_DIR_AUDIO:
                     MessageObject.isVideoDocument(doc)?FileLoader.MEDIA_DIR_VIDEO:FileLoader.MEDIA_DIR_DOCUMENT;
-                File cached=locate(account,doc,doc.id,doc.dc_id,type,doc.size,Long.MAX_VALUE);
+                String filename=FileLoader.getAttachFileName(doc);
+                File cached=completedFile(completed,completedName,filename,doc.size);
+                if(cached==null)cached=locate(account,doc,doc.id,doc.dc_id,type,doc.size,Long.MAX_VALUE);
                 if(cached!=null)return new RefResult(cached,null);
                 if(!allowDownload)return new RefResult(null,null);
-                String filename=FileLoader.getAttachFileName(doc);
                 if(filename==null || filename.isEmpty())return new RefResult(null,null);
                 // No missing-message lookup, access-hash substitution or forced reference refresh.
                 if(!loader.isLoadingFile(filename))loader.loadFile(doc,null,FileLoader.PRIORITY_NORMAL,1);
@@ -155,11 +166,12 @@ final class UltraTelHistoryMedia {
                 if(photo.file_reference==null || photo.file_reference.length==0)return new RefResult(null,null);
                 TLRPC.PhotoSize size=FileLoader.getClosestPhotoSizeWithSize(photo.sizes,AndroidUtilities.getPhotoSize(true),false,null,true);
                 if(size==null || size.location==null || size.location.key!=null || size.size<=0)return new RefResult(null,null);
-                File cached=locate(account,size,size.location.volume_id,size.location.dc_id+(size.location.local_id<<16),
+                String filename=FileLoader.getAttachFileName(size);
+                File cached=completedFile(completed,completedName,filename,size.size);
+                if(cached==null)cached=locate(account,size,size.location.volume_id,size.location.dc_id+(size.location.local_id<<16),
                     FileLoader.MEDIA_DIR_IMAGE,size.size,Long.MAX_VALUE);
                 if(cached!=null)return new RefResult(cached,null);
                 if(!allowDownload)return new RefResult(null,null);
-                String filename=FileLoader.getAttachFileName(size);
                 ImageLocation image=ImageLocation.getForPhoto(size,photo);
                 if(filename==null || filename.isEmpty() || image==null)return new RefResult(null,null);
                 if(!loader.isLoadingFile(filename))loader.loadFile(image,null,"jpg",FileLoader.PRIORITY_NORMAL,1);

@@ -22201,6 +22201,7 @@ public class ChatActivity extends BaseFragment implements
     private int ultraTelHistoryGeneration;
     private String ultraTelHistoryFile;
     private UltraTelMessageHistory.Entry ultraTelHistoryPending;
+    private int ultraTelMediaAttempt;
 
     private boolean ultraTelCanShowHistory() {
         return ultraTelHistoryActive && ultraTelHistoryOwner!=0 &&
@@ -22240,24 +22241,113 @@ public class ChatActivity extends BaseFragment implements
         if (chatAdapter!=null && chatListView!=null && !isFinishing()) chatAdapter.notifyDataSetChanged(false);
     }
 
+    private void ultraTelShowLocalMenu(UltraTelMessageHistory.Entry entry) {
+        if(entry==null || !ultraTelCanShowHistory() || entry.dialogId!=dialog_id || getParentActivity()==null)return;
+        ArrayList<CharSequence> labels=new ArrayList<>();
+        ArrayList<Runnable> actions=new ArrayList<>();
+        if(!entry.text.isEmpty()) {
+            labels.add(getString(R.string.Copy));
+            actions.add(()->{
+                if(ultraTelCanShowHistory() && entry.dialogId==dialog_id)AndroidUtilities.addToClipboard(entry.text);
+            });
+        }
+        if(UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA) && (entry.hasMedia() || entry.hasReference())) {
+            labels.add(getString(R.string.Open));
+            actions.add(()->ultraTelOpenHistoryMedia(entry,true));
+        }
+        labels.add(getString(R.string.Delete)+" · "+getString(R.string.UltraTelHistoryTitle));
+        actions.add(()->{
+            if(!ultraTelCanShowHistory() || entry.dialogId!=dialog_id || getParentActivity()==null)return;
+            AlertDialog.Builder confirm=new AlertDialog.Builder(getParentActivity(),themeDelegate);
+            confirm.setTitle(getString(R.string.Delete)+" · "+getString(R.string.UltraTelHistoryTitle));
+            confirm.setNegativeButton(getString(R.string.Cancel),null);
+            confirm.setPositiveButton(getString(R.string.Delete),(dialog,which)->{
+                if(ultraTelCanShowHistory() && entry.dialogId==dialog_id)
+                    UltraTelMessageHistory.removeLocalEntry(currentAccount,entry,ok->{
+                        if(!ok && getParentActivity()!=null)
+                            android.widget.Toast.makeText(getParentActivity(),getString(R.string.ErrorOccurred),android.widget.Toast.LENGTH_SHORT).show();
+                    });
+            });
+            showDialog(confirm.create());
+        });
+        AlertDialog.Builder menu=new AlertDialog.Builder(getParentActivity(),themeDelegate);
+        menu.setTitle(getString(R.string.UltraTelHistoryDeleted));
+        menu.setItems(labels.toArray(new CharSequence[0]),(dialog,which)->{
+            if(which>=0 && which<actions.size() && ultraTelCanShowHistory() && entry.dialogId==dialog_id)
+                actions.get(which).run();
+        });
+        showDialog(menu.create());
+    }
+
+    private boolean ultraTelOpenNativePhoto(UltraTelMessageHistory.Entry entry,File file,boolean temporary) {
+        if(file==null || !file.isFile() || getParentActivity()==null || PhotoViewer.getInstance().isVisible())return false;
+        final boolean video=entry.mime.startsWith("video/");
+        if(!video && !entry.mime.startsWith("image/"))return false;
+        ArrayList<Object> local=new ArrayList<>();
+        // A local path is enough. The viewer must not look up the deleted message,
+        // act on its chat, or use a synthetic server message ID.
+        local.add(new MediaController.PhotoEntry(0,0,entry.sentAt*1000L,file.getAbsolutePath(),0,video,0,0,file.length()));
+        PhotoViewer viewer=PhotoViewer.getInstance();
+        viewer.setParentActivity(getParentActivity(),themeDelegate);
+        return viewer.openPhotoForSelect(local,0,PhotoViewer.SELECT_TYPE_NO_SELECT,false,
+            new PhotoViewer.EmptyPhotoViewerProvider(){
+                @Override public void willHidePhotoViewer() {
+                    if(temporary)file.delete();
+                }
+            },null);
+    }
+
     private void ultraTelOpenHistoryMedia(UltraTelMessageHistory.Entry entry,boolean allowDownload) {
-        if (!ultraTelCanShowHistory() || entry.dialogId!=dialog_id || !UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA)) return;
-        UltraTelMessageHistory.openMedia(currentAccount,entry,allowDownload,result -> {
-            if (!ultraTelCanShowHistory() || entry.dialogId!=dialog_id || getParentActivity()==null ||
-                !UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA)) {
+        ultraTelOpenHistoryMedia(entry,allowDownload,null,null);
+    }
+
+    private boolean ultraTelMediaScope(UltraTelMessageHistory.Entry entry,int attempt) {
+        return attempt==ultraTelMediaAttempt && ultraTelCanShowHistory() && entry.dialogId==dialog_id &&
+            getParentActivity()!=null && UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA);
+    }
+
+    private void ultraTelDisplayLocalMedia(UltraTelMessageHistory.Entry entry,UltraTelMessageHistory.OpenResult result) {
+        try {
+            if (result.file!=null && (entry.mime.startsWith("video/") || entry.mime.startsWith("image/"))) {
+                if (ultraTelOpenNativePhoto(entry,result.file,result.temporary)) return;
+            } else if (result.file!=null && AndroidUtilities.openForView(result.file,result.file.getName(),entry.mime,getParentActivity(),null,true)) return;
+        } catch (Exception ignored) {}
+        if (result.temporary && result.file!=null) result.file.delete();
+        if(getParentActivity()!=null)android.widget.Toast.makeText(getParentActivity(),getString(R.string.ErrorOccurred),android.widget.Toast.LENGTH_SHORT).show();
+    }
+
+    private void ultraTelOpenHistoryMedia(UltraTelMessageHistory.Entry entry,boolean allowDownload,File completed,String completedName) {
+        if (!ultraTelCanShowHistory() || entry.dialogId!=dialog_id || !UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA) ||
+            PhotoViewer.getInstance().isVisible()) return;
+        final int attempt=++ultraTelMediaAttempt;
+        ultraTelHistoryFile=null; ultraTelHistoryPending=null;
+        UltraTelMessageHistory.openMedia(currentAccount,entry,allowDownload,completed,completedName,result -> {
+            if (!ultraTelMediaScope(entry,attempt)) {
                 if (result.temporary && result.file!=null) result.file.delete();
                 return;
             }
             if (result.pendingName!=null) {
-                ultraTelHistoryFile=result.pendingName; ultraTelHistoryPending=entry;
+                final String pending=result.pendingName;
+                ultraTelHistoryFile=pending; ultraTelHistoryPending=entry;
                 android.widget.Toast.makeText(getParentActivity(),getString(R.string.Downloading),android.widget.Toast.LENGTH_SHORT).show();
+                // Very small files may finish before the pending UI state is registered.
+                // A single local-cache check closes that race without starting another transfer.
+                AndroidUtilities.runOnUIThread(()->{
+                    if(!ultraTelMediaScope(entry,attempt) || !pending.equals(ultraTelHistoryFile))return;
+                    UltraTelMessageHistory.openMedia(currentAccount,entry,false,cached->{
+                        if(!ultraTelMediaScope(entry,attempt) || !pending.equals(ultraTelHistoryFile)) {
+                            if(cached.temporary && cached.file!=null)cached.file.delete();
+                            return;
+                        }
+                        if(cached.file!=null || !getFileLoader().isLoadingFile(pending)){
+                            ultraTelHistoryFile=null; ultraTelHistoryPending=null;
+                            ultraTelDisplayLocalMedia(entry,cached);
+                        }
+                    });
+                },750);
                 return;
             }
-            try {
-                if (result.file!=null && AndroidUtilities.openForView(result.file,result.file.getName(),entry.mime,getParentActivity(),null,true)) return;
-            } catch (Exception ignored) {}
-            if (result.temporary && result.file!=null) result.file.delete();
-            android.widget.Toast.makeText(getParentActivity(),getString(R.string.ErrorOccurred),android.widget.Toast.LENGTH_SHORT).show();
+            ultraTelDisplayLocalMedia(entry,result);
         });
     }
 
@@ -22272,7 +22362,11 @@ public class ChatActivity extends BaseFragment implements
                 UltraTelMessageHistory.Entry entry=ultraTelHistoryPending;
                 ultraTelHistoryFile=null; ultraTelHistoryPending=null;
                 if (entry!=null && ultraTelCanShowHistory() && getParentActivity()!=null) {
-                    if (id==NotificationCenter.fileLoaded) ultraTelOpenHistoryMedia(entry,false);
+                    if (id==NotificationCenter.fileLoaded) {
+                        File file=args.length>1 && args[1] instanceof File?(File)args[1]:null;
+                        String name=args[0] instanceof String?(String)args[0]:null;
+                        ultraTelOpenHistoryMedia(entry,false,file,name);
+                    }
                     else android.widget.Toast.makeText(getParentActivity(),getString(R.string.ErrorOccurred),android.widget.Toast.LENGTH_SHORT).show();
                 }
             }
@@ -39668,7 +39762,7 @@ public class ChatActivity extends BaseFragment implements
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
             if (viewType==ULTRATEL_LOCAL_ROW) {
-                View local=new UltraTelDeletedMessageCell(mContext);
+                View local=new UltraTelDeletedMessageCell(mContext,currentAccount,themeDelegate);
                 local.setLayoutParams(new RecyclerView.LayoutParams(RecyclerView.LayoutParams.MATCH_PARENT,RecyclerView.LayoutParams.WRAP_CONTENT));
                 return new RecyclerListView.Holder(local);
             }
@@ -40070,7 +40164,7 @@ public class ChatActivity extends BaseFragment implements
             if (holder.itemView instanceof UltraTelDeletedMessageCell) {
                 UltraTelMessageHistory.Entry e=ultraTelCanShowHistory()?localEntryAt(position):null;
                 boolean out=e!=null && e.outgoing;
-                ((UltraTelDeletedMessageCell)holder.itemView).bind(e,getThemedColor(out?Theme.key_chat_outBubble:Theme.key_chat_inBubble),getThemedColor(out?Theme.key_chat_messageTextOut:Theme.key_chat_messageTextIn),getThemedColor(Theme.key_chat_sentError),e!=null && UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA)?()->ultraTelOpenHistoryMedia(e,true):null);
+                ((UltraTelDeletedMessageCell)holder.itemView).bind(e,getThemedColor(out?Theme.key_chat_outBubble:Theme.key_chat_inBubble),getThemedColor(out?Theme.key_chat_messageTextOut:Theme.key_chat_messageTextIn),getThemedColor(Theme.key_chat_sentError),e!=null && UltraTelMessageHistory.enabled(currentAccount,UltraTelMessageHistory.MEDIA)?()->ultraTelOpenHistoryMedia(e,true):null,e!=null?()->ultraTelShowLocalMenu(e):null);
                 return;
             }
             bindNativeViewHolder(holder,nativePosition(position));
