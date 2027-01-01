@@ -5,6 +5,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.media.MediaMetadataRetriever;
 import android.os.Build;
+import android.net.Uri;
 import java.util.List;
 import android.util.Base64;
 import android.webkit.MimeTypeMap;
@@ -179,6 +180,45 @@ final class UltraTelHistoryMedia {
             }
         }catch(Exception ignored){}finally{if(sd!=null)sd.cleanup();}
         return new RefResult(null,null);
+    }
+
+    /** Only used after an explicit in-chat tap. No parent message or reference refresh. */
+    static UltraTelMessageHistory.StreamOffer streamFor(int account,long user,String encoded) {
+        if(!SharedConfig.streamMedia || user==0 || UserConfig.getInstance(account).getClientUserId()!=user ||
+            encoded==null || encoded.isEmpty() || encoded.length()>REFERENCE_LIMIT*2)return null;
+        SerializedData sd=null;
+        try {
+            byte[] bytes=Base64.decode(encoded,Base64.NO_WRAP);
+            if(bytes.length==0 || bytes.length>REFERENCE_LIMIT)return null;
+            sd=new SerializedData(bytes);
+            TLRPC.MessageMedia media=TLRPC.MessageMedia.TLdeserialize(sd,sd.readInt32(false),false);
+            if(!(media instanceof TLRPC.TL_messageMediaDocument) || media.ttl_seconds!=0 || media.spoiler)return null;
+            TLRPC.Document doc=media.document;
+            if(doc==null || doc.key!=null || doc.id==0 || doc.access_hash==0 || doc.dc_id<=0 ||
+               doc.size<=0 || doc.file_reference==null || doc.file_reference.length==0 ||
+               !safeMime(doc.mime_type) || !doc.mime_type.startsWith("video/") || !MessageObject.isVideoDocument(doc))return null;
+            Boolean supportsStreaming=null;
+            int width=0,height=0,duration=0;
+            for(TLRPC.DocumentAttribute attr:doc.attributes) {
+                if(attr instanceof TLRPC.TL_documentAttributeVideo) {
+                    supportsStreaming=attr.supports_streaming;
+                    width=attr.w;height=attr.h;
+                    duration=(int)Math.max(0,Math.min(86400,Math.round(attr.duration)));
+                    break;
+                }
+            }
+            if(!UltraTelHistoryStreamPolicy.canStream(SharedConfig.streamMedia,SharedConfig.streamAllVideo,supportsStreaming,SharedConfig.streamMkv,doc.mime_type))return null;
+            String name=FileLoader.getAttachFileName(doc);
+            if(name==null || name.isEmpty() || !new File(name).getName().equals(name))return null;
+            // This ordinary path identifies the item for the local-only viewer. The streaming
+            // URI is passed separately, never used as a path or written to storage.
+            File directory=FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE);
+            if(directory==null)return null;
+            Uri uri=FileStreamLoadOperation.prepareArchiveUri(account,user,doc);
+            if(uri==null)return null;
+            return new UltraTelMessageHistory.StreamOffer(uri,new File(directory,name).getAbsolutePath(),
+                Math.max(0,width),Math.max(0,height),duration,doc.size);
+        }catch(Exception ignored){return null;}finally{if(sd!=null)sd.cleanup();}
     }
 
     /** Recreate a bounded preview from the original received metadata or the ordinary local image cache.

@@ -10644,6 +10644,18 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                     if (videoPlayer != player) {
                         return;
                     }
+                    if(placeProvider instanceof UltraTelArchiveVideoProvider) {
+                        UltraTelArchiveVideoProvider provider=(UltraTelArchiveVideoProvider)placeProvider;
+                        if(!provider.errorShown && parentActivity!=null) {
+                            provider.errorShown=true;
+                            AlertDialog.Builder unavailable=new AlertDialog.Builder(parentActivity,resourcesProvider);
+                            unavailable.setTitle(getString(R.string.AppName));
+                            unavailable.setMessage(getString(R.string.CantPlayVideo));
+                            unavailable.setPositiveButton(getString(R.string.OK),(dialog,which)->closePhoto(false,false));
+                            showAlertDialog(unavailable);
+                        }
+                        return;
+                    }
                     FileLog.e(e);
                     if (!menuItem.isSubItemVisible(gallery_menu_openin)) {
                         return;
@@ -15951,7 +15963,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                     editState.mediaEntities = entry.mediaEntities;
                     editState.cropState = entry.cropState;
                     File file = new File(entry.path);
-                    videoPath = Uri.fromFile(file);
+                    videoPath = placeProvider instanceof UltraTelArchiveVideoProvider ? null : Uri.fromFile(file);
                     if (isDocumentsPicker) {
                         StringBuilder builder = new StringBuilder();
                         if (entry.width != 0 && entry.height != 0) {
@@ -16776,6 +16788,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
 
     private void setIndexToImage(ImageReceiver imageReceiver, int index, CropTransform cropTransform) {
         imageReceiver.setOrientation(0, false);
+        if(placeProvider instanceof UltraTelArchiveVideoProvider) {
+            // The local path is not a completed movie yet; never try to decode a partial file.
+            imageReceiver.setImageBitmap((Bitmap)null);
+            return;
+        }
         if (!secureDocuments.isEmpty()) {
             if (index >= 0 && index < secureDocuments.size()) {
                 Object object = secureDocuments.get(index);
@@ -17252,6 +17269,22 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             }
         }
         return sb.toString();
+    }
+
+    private static final class UltraTelArchiveVideoProvider extends EmptyPhotoViewerProvider {
+        final Uri streamUri;
+        boolean errorShown;
+        UltraTelArchiveVideoProvider(Uri streamUri) { this.streamUri=streamUri; }
+    }
+
+    /** Native fullscreen video player with an isolated archive provider, no live MessageObject. */
+    public boolean openPhotoForUltraTelArchive(MediaController.PhotoEntry item,Uri streamUri) {
+        if(item==null || !item.isVideo || streamUri==null || !"tg".equals(streamUri.getScheme()) ||
+           !"1".equals(streamUri.getQueryParameter("archive")) || isVisible)return false;
+        ArrayList<Object> items=new ArrayList<>();
+        items.add(item);
+        return openPhotoForSelect(items,0,SELECT_TYPE_NO_SELECT,false,
+            new UltraTelArchiveVideoProvider(streamUri),null);
     }
 
     public boolean openPhotoForSelect(final List<Object> photos, final int index, int type, boolean documentsPicker, final PhotoViewerProvider provider, ChatActivity chatActivity) {
@@ -18920,6 +18953,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         groupedPhotosListView.clear();
         if (placeProvider != null) {
             placeProvider.onClose();
+        }
+        if(placeProvider instanceof UltraTelArchiveVideoProvider) {
+            currentPlayingVideoFile=null;
+            currentPlayingVideoQualityFiles=null;
         }
         placeProvider = null;
         selectedPhotosAdapter.notifyDataSetChanged();
@@ -20828,7 +20865,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                 isStreaming = true;
             }
         } else if (sendPhotoType == SELECT_TYPE_NO_SELECT) {
-            if (!imagesArrLocals.isEmpty() && currentIndex >= 0 && currentIndex < imagesArrLocals.size()) {
+            if(placeProvider instanceof UltraTelArchiveVideoProvider) {
+                uri=((UltraTelArchiveVideoProvider)placeProvider).streamUri;
+                isStreaming=true;
+            } else if (!imagesArrLocals.isEmpty() && currentIndex >= 0 && currentIndex < imagesArrLocals.size()) {
                 Object object = imagesArrLocals.get(currentIndex);
                 if (object instanceof MediaController.PhotoEntry) {
                     file = new File(((MediaController.PhotoEntry) object).path);
@@ -23644,6 +23684,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     private boolean pipFrameShown;
 
     private void ensurePipSession() {
+        if(placeProvider instanceof UltraTelArchiveVideoProvider)return;
         if (pipSession == null || !pipSession.isAlive()) {
             pipSession = PipCoordinator.getInstance().register(pipContent);
         }

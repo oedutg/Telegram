@@ -204,3 +204,39 @@ print('Local context menu: clipboard, open, confirmed archive-only deletion and 
 
 assert 'attempt==ultraTelMediaAttempt' in local and 'pending.equals(ultraTelHistoryFile)' in local
 assert 'UltraTelMessageHistory.openMedia(currentAccount,entry,false,cached->' in local
+
+# Full native video streaming path, no waiting for a complete file or stale-message refresh.
+stream=(base/'java/org/telegram/messenger/FileStreamLoadOperation.java').read_text()
+loadop=(base/'java/org/telegram/messenger/FileLoadOperation.java').read_text()
+viewer=(base/'java/org/telegram/ui/PhotoViewer.java').read_text()
+assert 'result.file==null && allowDownload && preferStream && e.kind==DELETED' in history
+assert 'UltraTelHistoryMedia.streamFor(account,user,e.mediaReference)' in history
+assert 'new OpenResult(null,false,null,offer)' in history
+assert 'UltraTelHistoryStreamPolicy.canStream(SharedConfig.streamMedia' in media
+offer=media.split('static UltraTelMessageHistory.StreamOffer streamFor(',1)[1].split('/** Recreate a bounded preview',1)[0]
+for marker in ('getClientUserId()!=user','media.ttl_seconds!=0','media.spoiler','doc.key!=null',
+    'doc.file_reference.length==0','MessageObject.isVideoDocument(doc)','prepareArchiveUri(account,user,doc)'):
+    assert marker in offer,marker
+assert 'loadFile(' not in offer and 'requestReference(' not in offer
+assert 'viewer.openPhotoForUltraTelArchive(item,offer.uri)' in local
+assert 'return openPhotoForSelect(items,0,SELECT_TYPE_NO_SELECT,false' in viewer
+assert 'new UltraTelArchiveVideoProvider(streamUri),null' in viewer
+assert 'videoPath = placeProvider instanceof UltraTelArchiveVideoProvider ? null' in viewer
+assert 'uri=((UltraTelArchiveVideoProvider)placeProvider).streamUri' in viewer
+assert 'isStreaming=true;' in viewer
+assert 'preparePlayer(videoUrises, uri, true, false' in viewer
+assert 'parentObject = ultraTelArchiveStream ? null' in stream
+assert 'UserConfig.getInstance(currentAccount).getClientUserId()==ultraTelArchiveOwner' in stream
+assert 'loadOperation.isTerminalFailure()' in stream and 'wait.await(30,TimeUnit.SECONDS)' in stream
+assert 'state==stateFailed || state==stateCanceled || state==stateCancelling' in loadop
+prepare=stream.split('static Uri prepareArchiveUri(',1)[1].split('public static Uri prepareUri(',1)[0]
+assert 'getFileReference(' not in prepare and 'requestReference(' not in prepare
+assert 'document.file_reference.length>4096' in prepare
+assert 'appendQueryParameter("archive","1")' in prepare
+assert 'currentPlayingVideoFile=null;' in viewer
+with tempfile.TemporaryDirectory() as tmp:
+    src=base/'java/org/telegram/messenger/UltraTelHistoryStreamPolicy.java'
+    test=root/'scripts/UltraTelHistoryStreamPolicyTest.java'
+    subprocess.run(['javac','-d',tmp,str(src),str(test)],check=True)
+    subprocess.run(['java','-cp',tmp,'org.telegram.messenger.UltraTelHistoryStreamPolicyTest'],check=True)
+print('Archive streaming contract: native preferences, explicit tap, original reference, isolated player, bounded failure.')

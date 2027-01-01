@@ -2,6 +2,7 @@ package org.telegram.messenger;
 
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
+import android.net.Uri;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.AtomicFile;
@@ -531,18 +532,35 @@ public final class UltraTelMessageHistory {
         });
     }
 
+    /** A native playback offer for an ordinary video whose original reference was received earlier. */
+    public static final class StreamOffer {
+        public final Uri uri;
+        public final String cachePath;
+        public final int width,height,duration;
+        public final long size;
+        StreamOffer(Uri uri,String cachePath,int width,int height,int duration,long size) {
+            this.uri=uri;this.cachePath=cachePath;this.width=width;this.height=height;this.duration=duration;this.size=size;
+        }
+    }
     public static final class OpenResult {
         public final File file;
         public final boolean temporary;
         public final String pendingName;
+        public final StreamOffer stream;
         OpenResult(File file,boolean temporary,String pendingName) {
-            this.file=file;this.temporary=temporary;this.pendingName=pendingName;
+            this(file,temporary,pendingName,null);
+        }
+        OpenResult(File file,boolean temporary,String pendingName,StreamOffer stream) {
+            this.file=file;this.temporary=temporary;this.pendingName=pendingName;this.stream=stream;
         }
     }
     public static void openMedia(int account,Entry selected,boolean allowDownload,Consumer<OpenResult> done) {
         openMedia(account,selected,allowDownload,null,null,done);
     }
     public static void openMedia(int account,Entry selected,boolean allowDownload,File completed,String completedName,Consumer<OpenResult> done) {
+        openMedia(account,selected,allowDownload,completed,completedName,false,done);
+    }
+    public static void openMedia(int account,Entry selected,boolean allowDownload,File completed,String completedName,boolean preferStream,Consumer<OpenResult> done) {
         long user=owner(account);
         MessagesStorage.getInstance(account).getStorageQueue().postRunnable(() -> {
             OpenResult opened=new OpenResult(null,false,null);
@@ -558,7 +576,16 @@ public final class UltraTelMessageHistory {
                                 File file=e.hasMedia()?UltraTelHistoryMedia.open(account,user,e.assetId,e.mediaName,e.mime,e.mediaBytes):null;
                                 if(file!=null)opened=new OpenResult(file,true,null);
                                 else if(e.hasReference()){
-                                    UltraTelHistoryMedia.RefResult result=UltraTelHistoryMedia.openReference(account,e.mediaReference,allowDownload,completed,completedName);
+                                    UltraTelHistoryMedia.RefResult result=UltraTelHistoryMedia.openReference(account,e.mediaReference,false,completed,completedName);
+                                    if(result.file==null && allowDownload && preferStream && e.kind==DELETED) {
+                                        StreamOffer offer=UltraTelHistoryMedia.streamFor(account,user,e.mediaReference);
+                                        if(offer!=null) {
+                                            opened=new OpenResult(null,false,null,offer);
+                                            break;
+                                        }
+                                    }
+                                    if(result.file==null && allowDownload)
+                                        result=UltraTelHistoryMedia.openReference(account,e.mediaReference,allowDownload,completed,completedName);
                                     opened=new OpenResult(result.file,false,result.pendingName);
                                     // Keep small successfully downloaded ordinary files in the encrypted archive too.
                                     if(result.file!=null && result.file.length()>0 && result.file.length()<=UltraTelHistoryMedia.FILE_LIMIT){

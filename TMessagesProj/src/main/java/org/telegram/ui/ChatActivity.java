@@ -22308,6 +22308,14 @@ public class ChatActivity extends BaseFragment implements
 
     private void ultraTelDisplayLocalMedia(UltraTelMessageHistory.Entry entry,UltraTelMessageHistory.OpenResult result) {
         try {
+            if(result.stream!=null && getParentActivity()!=null && !PhotoViewer.getInstance().isVisible()) {
+                UltraTelMessageHistory.StreamOffer offer=result.stream;
+                MediaController.PhotoEntry item=new MediaController.PhotoEntry(0,0,entry.sentAt*1000L,offer.cachePath,
+                    offer.duration,true,offer.width,offer.height,offer.size);
+                PhotoViewer viewer=PhotoViewer.getInstance();
+                viewer.setParentActivity(getParentActivity(),themeDelegate);
+                if(viewer.openPhotoForUltraTelArchive(item,offer.uri))return;
+            }
             if (result.file!=null && (entry.mime.startsWith("video/") || entry.mime.startsWith("image/"))) {
                 if (ultraTelOpenNativePhoto(entry,result.file,result.temporary)) return;
             } else if (result.file!=null && AndroidUtilities.openForView(result.file,result.file.getName(),entry.mime,getParentActivity(),null,true)) return;
@@ -22321,7 +22329,7 @@ public class ChatActivity extends BaseFragment implements
             PhotoViewer.getInstance().isVisible()) return;
         final int attempt=++ultraTelMediaAttempt;
         ultraTelHistoryFile=null; ultraTelHistoryPending=null;
-        UltraTelMessageHistory.openMedia(currentAccount,entry,allowDownload,completed,completedName,result -> {
+        UltraTelMessageHistory.openMedia(currentAccount,entry,allowDownload,completed,completedName,true,result -> {
             if (!ultraTelMediaScope(entry,attempt)) {
                 if (result.temporary && result.file!=null) result.file.delete();
                 return;
