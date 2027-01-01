@@ -1,6 +1,7 @@
 package org.telegram.messenger;
 
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.AtomicFile;
@@ -49,6 +50,12 @@ public final class UltraTelMessageHistory {
         private String mediaReference="";
         public long mediaBytes;
         private UltraTelHistoryMedia.Candidate candidate;
+        private int previewAccount=-1;
+        private long previewOwner;
+        /** Only entries returned by the verified history loader can produce a thumbnail. */
+        public void loadPreview(Consumer<MediaPreview> done) {
+            UltraTelMessageHistory.loadPreview(this,done);
+        }
         public boolean hasMedia() { return !assetId.isEmpty() && mediaBytes>0; }
         public boolean hasReference() { return !mediaReference.isEmpty(); }
         Entry(long dialogId, int messageId, int kind, int version, long time, String chat, String text) {
@@ -229,7 +236,10 @@ public final class UltraTelMessageHistory {
                             if ((onlyDialog==0 || (e.dialogId==onlyDialog && e.kind==DELETED)) &&
                                 (flags&e.kind)!=0 && eligiblePeerOnStorage(account,e.dialogId,checkedPeers)!=null) {
                                 if ((flags&MEDIA)==0) { e.assetId=""; e.mediaBytes=0; e.mediaName=""; e.mime=""; e.mediaReference=""; }
-                                if(!e.text.isEmpty() || !e.mediaName.isEmpty())result.add(e);
+                                if(!e.text.isEmpty() || !e.mediaName.isEmpty()) {
+                                    e.previewAccount=account; e.previewOwner=user;
+                                    result.add(e);
+                                }
                             }
                     }
                 } catch (Exception ignored) {}
@@ -407,6 +417,39 @@ public final class UltraTelMessageHistory {
         if(user!=0)MessagesStorage.getInstance(account).getStorageQueue().postRunnable(
             () -> UltraTelHistoryMedia.clearPreview(account,user));
     }
+    public static final class MediaPreview {
+        public final Bitmap thumbnail;
+        public final int width,height,duration;
+        public final long size;
+        public final boolean cached;
+        MediaPreview(Bitmap thumbnail,int width,int height,int duration,long size,boolean cached) {
+            this.thumbnail=thumbnail;this.width=width;this.height=height;this.duration=duration;this.size=size;this.cached=cached;
+        }
+    }
+    private static void loadPreview(Entry e,Consumer<MediaPreview> done) {
+        final int account=e.previewAccount;
+        final long user=e.previewOwner;
+        if(account<0 || user==0 || owner(account)!=user || e.kind!=DELETED ||
+           !enabled(account,MEDIA) || !canShowDeletedInChat(account,e.dialogId)) { done.accept(null); return; }
+        // No download or decryption of full archived media during rendering.
+        MessagesStorage.getInstance(account).getStorageQueue().postRunnable(() -> {
+            boolean allowed=false;
+            try {
+                allowed=owner(account)==user && (mask(account,user)&(DELETED|MEDIA))==(DELETED|MEDIA) &&
+                    eligiblePeerOnStorage(account,e.dialogId,new HashMap<>())!=null;
+            } catch(Exception ignored) {}
+            if(!allowed) { AndroidUtilities.runOnUIThread(()->done.accept(null)); return; }
+            Utilities.globalQueue.postRunnable(()->{
+                MediaPreview preview=null;
+                if(owner(account)==user && (mask(account,user)&(DELETED|MEDIA))==(DELETED|MEDIA))
+                    preview=UltraTelHistoryMedia.preview(account,e.mediaReference);
+                final MediaPreview result=preview;
+                AndroidUtilities.runOnUIThread(() -> done.accept(owner(account)==user &&
+                    enabled(account,MEDIA) && canShowDeletedInChat(account,e.dialogId)?result:null));
+            });
+        });
+    }
+
     public static final class OpenResult {
         public final File file;
         public final boolean temporary;

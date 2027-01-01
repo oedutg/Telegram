@@ -30,7 +30,7 @@ for marker in ('m.ttl!=0','m.ttl_period!=0','m.noforwards','MessageObject.isEphe
     assert marker in history, marker
 assert '!user.bot' not in history, 'Private bot dialogs must be eligible'
 assert 'getUserSync(' not in history, 'Storage queue must never wait on itself'
-assert history.count('eligiblePeerOnStorage(account,')==3
+assert history.count('eligiblePeerOnStorage(account,')==4
 assert 'entry.mediaReference=UltraTelHistoryMedia.reference(old)' in history
 assert 'if(candidate==null && !entry.mediaReference.isEmpty())' in history
 assert 'kind==DELETED && items.stream().anyMatch' in history
@@ -135,3 +135,26 @@ if shutil.which('javac') and shutil.which('java'):
         subprocess.run(['java','-cp',tmp,'org.telegram.messenger.UltraTelHistoryPeerPolicyTest'],check=True)
 else:
     raise RuntimeError('JDK required for peer-policy regression test')
+
+# Archived media displays an actual preview or attachment card, without changing capture or transfers.
+presentation=(base/'java/org/telegram/messenger/UltraTelHistoryPresentation.java').read_text()
+assert 'entry.loadPreview(preview->' in cell and 'thumbnail.setImageBitmap(preview.thumbnail)' in cell
+assert 'generation!=bound' in cell and 'thumbnail.setImageDrawable(null)' in cell
+assert 'documentRow.setOnClickListener(v->open.run())' in cell
+assert 'artwork.setOnClickListener(v->open.run())' in cell
+assert 'R.drawable.msg_delete' in cell and 'entry.sentAt*1000L' in cell
+pre=media.split('static UltraTelMessageHistory.MediaPreview preview(',1)[1].split('private static File directory(',1)[0]
+assert 'openReference(account,encoded,false)' in pre
+assert 'loadFile(' not in pre and 'requestReference(' not in pre
+assert 'ImageLoader.getStrippedPhotoBitmap' in pre and 'decodeThumbnail(cached,null)' in pre
+assert 'getScaledFrameAtTime' in pre and 'local.length()<=FILE_LIMIT' in pre
+loader=history.split('private static void loadPreview(',1)[1].split('public static final class OpenResult',1)[0]
+for marker in ('e.previewAccount','e.previewOwner','owner(account)!=user','(mask(account,user)&(DELETED|MEDIA))==(DELETED|MEDIA)','eligiblePeerOnStorage','canShowDeletedInChat'):
+    assert marker in loader, marker
+assert 'UltraTelHistoryMedia.open(' not in loader
+with tempfile.TemporaryDirectory() as tmp:
+    src=base/'java/org/telegram/messenger/UltraTelHistoryPresentation.java'
+    test=root/'scripts/UltraTelHistoryPresentationTest.java'
+    subprocess.run(['javac','-d',tmp,str(src),str(test)],check=True)
+    subprocess.run(['java','-cp',tmp,'org.telegram.messenger.UltraTelHistoryPresentationTest'],check=True)
+print('Archived media layout contract OK: local thumbnails, bounded decoding, read-only cards, explicit open and recycled cell protection.')
