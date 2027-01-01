@@ -117,7 +117,7 @@ jobs:
           echo "RUSTUP_TOOLCHAIN=1.99.1" >> "$GITHUB_ENV"
 
       - name: Compilar Java UltraTel Beta (sem publicar APK)
-        if: github.ref == 'refs/heads/fix/ultratel-native-history' || (github.event_name == 'workflow_dispatch' && inputs.compile_only == true)
+        if: github.event_name == 'workflow_dispatch' && inputs.compile_only == true
         run: |
           chmod +x ./gradlew
           # Retry only transient repository failures; do not mask compiler errors.
@@ -140,7 +140,7 @@ jobs:
           done
 
       - name: Compilar APK UltraTel (afatRelease)
-        if: github.ref != 'refs/heads/fix/ultratel-native-history' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.compile_only != true))
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.compile_only != true)
         run: |
           chmod +x ./gradlew
           # Retry only transient repository failures; do not mask compiler errors.
@@ -163,7 +163,7 @@ jobs:
           done
 
       - name: Verificar integridade e assinatura do APK antes de publicar
-        if: github.ref != 'refs/heads/fix/ultratel-native-history' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.compile_only != true))
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.compile_only != true)
         run: |
           set -euo pipefail
           APK="TMessagesProj_App/build/outputs/apk/afat/release/app.apk"
@@ -176,7 +176,7 @@ jobs:
           python3 scripts/verify_ultratel_ghost_localization.py "$APK"
 
       - name: Disponibilizar APK
-        if: github.ref != 'refs/heads/fix/ultratel-native-history' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.compile_only != true))
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.compile_only != true)
         uses: actions/upload-artifact@v4
         with:
           name: ultratel-android-release
