@@ -14,17 +14,26 @@ provider=(base/'res/xml/provider_paths.xml').read_text()
 assert 'UltraTelMessageHistory.beforeServerEdit(currentAccount, editingMessages.keyAt(b), messagesRes.messages);\n                getMessagesStorage().putMessages' in controller
 assert 'UltraTelMessageHistory.beforeServerDelete(currentAccount, historyOwner, key, arrayList);\n                    ArrayList<Long> dialogIds = getMessagesStorage().markMessagesAsDeleted' in controller
 assert 'UltraTelMessageHistory.forgetOnLogout(currentAccount);\n        getUserConfig().clearConfig();' in controller
-assert controller.count('UltraTelMessageHistory.beforeServerDelete(')==1
+assert controller.count('UltraTelMessageHistory.beforeServerDelete(')==2
+push=controller.split('protected void deleteMessagesByPush(',1)[1].split('public void checkChatInviter',1)[0]
+assert push.index('getStorageQueue().postRunnable') < push.index('UltraTelMessageHistory.beforeServerDelete') < push.index('getMessagesStorage().deletePushMessages') < push.index('markMessagesAsDeleted')
+assert 'if (dialogId > 0 && channelId == 0)' in push
+assert 'getUserConfig().getClientUserId()' in push
 assert controller.count('UltraTelMessageHistory.beforeServerEdit(')==1
 for marker in ('m.ttl!=0','m.ttl_period!=0','m.noforwards','MessageObject.isEphemeral(m)',
-               'dialogId<=0','m.uid>0','dialogId>=0','dialogId<=0 || (mask(account,user)&EDITED)==0',
+               'm.uid>0','dialogId>=0','dialogId<=0 || (mask(account,user)&EDITED)==0',
                'm.media instanceof TLRPC.TL_messageMediaEmpty','DialogObject.isEncryptedDialog(dialogId)',
                'm.media.ttl_seconds!=0','MessageObject.isSecretMedia(m)','m.media.document.key==null',
-               'd.ttl_period=0','isPeerNoForwards(dialogId)','return user!=null && !user.support && controller.getUserFull(dialogId)!=null','dialogId==777000',
+               'd.ttl_period=0','full.noforwards_peer_enabled','full.noforwards_my_enabled','full.ttl_period!=0','storage.loadUserInfos(ids)','storage.getUser(dialogId)',
                'getNoBackupFilesDir()','AES/GCM/NoPadding','AndroidKeyStore','LIMIT = 500','RETENTION = 30L',
                'prefs(account).getInt(PREFIX+user,0)','owner(account) != user'):
     assert marker in history, marker
 assert '!user.bot' not in history, 'Private bot dialogs must be eligible'
+assert 'getUserSync(' not in history, 'Storage queue must never wait on itself'
+assert history.count('eligiblePeerOnStorage(account,')==3
+assert 'entry.mediaReference=UltraTelHistoryMedia.reference(old)' in history
+assert 'if(candidate==null && !entry.mediaReference.isEmpty())' in history
+assert 'kind==DELETED && items.stream().anyMatch' in history
 for forbidden in ('sendRequest(', 'Log.d(', 'FileLog.', 'HttpURLConnection', 'getExternalStorageDirectory'):
     assert forbidden not in history, forbidden
 assert 'setCurrentAccount(account);' in ui and 'getListViewForSimpleGlass()' in ui
@@ -99,3 +108,30 @@ if shutil.which('javac') and shutil.which('java'):
         subprocess.run(['java','-cp',tmp,'UltraTelHistoryPlacementTest'],check=True)
 else:
     print('Java placement test pending: JDK not available in this environment.')
+
+# Execute the exact shared admission policy and real SQL row-selection query.
+import sqlite3, re
+query=re.search(r'"(SELECT m.uid,m.mid,m.data FROM messages_v2 m JOIN dialogs d ON d.did=m.uid )"\s*\+\s*"([^"]+)"',history)
+assert query, 'Capture query missing'
+db=sqlite3.connect(':memory:')
+db.executescript('CREATE TABLE dialogs(did INTEGER PRIMARY KEY, ttl_period INTEGER); CREATE TABLE messages_v2(uid INTEGER,mid INTEGER,data TEXT,ttl INTEGER,is_channel INTEGER);')
+db.executemany('INSERT INTO dialogs VALUES (?,?)',[(11,0),(12,0),(13,10),(-14,0),(15,0)])
+db.executemany('INSERT INTO messages_v2 VALUES (?,?,?,?,?)',[(11,101,'private',0,0),(12,102,'bot',0,0),(13,103,'ttl chat',0,0),(-14,104,'group',0,0),(15,105,'ttl message',10,0),(15,106,'channel flag',0,1)])
+# Both native paths use prior(): MTProto has did=0; push scopes the peer.
+# Use the actual query prefix up to the Java dynamic message ID list.
+prefix=query.group(1)+query.group(2)
+assert prefix.endswith('m.mid IN (')
+common=prefix+'101,102,103,104,105,106) AND '
+assert list(db.execute(common+'m.is_channel=0'))==[(11,101,'private'),(12,102,'bot')]
+assert list(db.execute(common+'m.is_channel=0 AND m.uid=11'))==[(11,101,'private')]
+db.execute('DELETE FROM messages_v2 WHERE uid=11 AND mid=101')
+assert list(db.execute(common+'m.is_channel=0 AND m.uid=11'))==[]
+print('SQLite capture selection: ordinary private and bot rows, TTL/group/channel exclusions, push before deletion OK.')
+if shutil.which('javac') and shutil.which('java'):
+    with tempfile.TemporaryDirectory() as tmp:
+        src=base/'java/org/telegram/messenger/UltraTelHistoryPeerPolicy.java'
+        test=root/'scripts/UltraTelHistoryPeerPolicyTest.java'
+        subprocess.run(['javac','-d',tmp,str(src),str(test)],check=True)
+        subprocess.run(['java','-cp',tmp,'org.telegram.messenger.UltraTelHistoryPeerPolicyTest'],check=True)
+else:
+    raise RuntimeError('JDK required for peer-policy regression test')

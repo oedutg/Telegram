@@ -14,6 +14,7 @@ import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLGen_User;
 import org.telegram.tlgen.TLGen_Dialog;
+import org.telegram.tlgen.TLGen_UserFull;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -23,6 +24,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
@@ -222,9 +224,10 @@ public final class UltraTelMessageHistory {
                         if (old!=stored.size()) write(account,user,stored);
                         pruneAssets(account,user,stored);
                         int flags=mask(account,user);
+                        HashMap<Long, TLGen_User> checkedPeers = new HashMap<>();
                         for (Entry e:stored)
                             if ((onlyDialog==0 || (e.dialogId==onlyDialog && e.kind==DELETED)) &&
-                                (flags&e.kind)!=0 && eligiblePeer(account,e.dialogId)) {
+                                (flags&e.kind)!=0 && eligiblePeerOnStorage(account,e.dialogId,checkedPeers)!=null) {
                                 if ((flags&MEDIA)==0) { e.assetId=""; e.mediaBytes=0; e.mediaName=""; e.mime=""; e.mediaReference=""; }
                                 if(!e.text.isEmpty() || !e.mediaName.isEmpty())result.add(e);
                             }
@@ -234,15 +237,53 @@ public final class UltraTelMessageHistory {
             AndroidUtilities.runOnUIThread(() -> done.accept(owner(account)==user ? result : new ArrayList<>()));
         });
     }
+    private static boolean privatePeer(int account,long dialogId) {
+        return UltraTelHistoryPeerPolicy.isOrdinaryPeer(dialogId,owner(account),DialogObject.isEncryptedDialog(dialogId));
+    }
+    private static boolean protectedFull(TLGen_UserFull full) {
+        return full!=null && (full.ttl_period!=0 || full.noforwards_peer_enabled || full.noforwards_my_enabled);
+    }
     private static boolean eligiblePeer(int account,long dialogId) {
-        if (dialogId<=0 || DialogObject.isEncryptedDialog(dialogId) || dialogId==777000 ||
-            dialogId==owner(account)) return false;
+        if (!privatePeer(account,dialogId)) return false;
         MessagesController controller=MessagesController.getInstance(account);
         TLGen_Dialog dialog=controller.getDialog(dialogId);
-        if (dialog == null || dialog.ttl_period != 0 || controller.isPeerNoForwards(dialogId)) return false;
         TLGen_User user=controller.getUser(dialogId);
-        // Ordinary private chats, including bots; exclude service chats, groups and channels.
-        return user!=null && !user.support && controller.getUserFull(dialogId)!=null;
+        TLGen_UserFull full=controller.getUserFull(dialogId);
+        // This is only a UI lookup gate. No entry can be returned until the storage
+        // queue confirms persisted dialog and full info. Known protections deny immediately.
+        return UltraTelHistoryPeerPolicy.mayRequestLookup(dialog!=null && dialog.ttl_period!=0,
+            user!=null && user.support, protectedFull(full));
+    }
+    // On the storage queue, resolve persisted peer info when the memory cache is cold.
+    // Missing full info or any known protection denies capture/viewing.
+    private static TLGen_User eligiblePeerOnStorage(int account,long dialogId,HashMap<Long,TLGen_User> checked) {
+        if (checked.containsKey(dialogId)) return checked.get(dialogId);
+        TLGen_User result=null;
+        if (privatePeer(account,dialogId)) {
+            MessagesController controller=MessagesController.getInstance(account);
+            MessagesStorage storage=MessagesStorage.getInstance(account);
+            TLGen_Dialog dialog=controller.getDialog(dialogId);
+            TLGen_User cachedUser=controller.getUser(dialogId);
+            TLGen_UserFull cachedFull=controller.getUserFull(dialogId);
+            boolean dialogFound=false, dialogProtected=dialog!=null && dialog.ttl_period!=0;
+            SQLiteCursor cursor=null;
+            try {
+                cursor=storage.getDatabase().queryFinalized("SELECT ttl_period FROM dialogs WHERE did="+dialogId);
+                if(cursor.next()) { dialogFound=true; dialogProtected |= cursor.intValue(0)!=0; }
+            } catch(Exception ignored) {} finally { if(cursor!=null)cursor.dispose(); }
+            if(dialogFound && !dialogProtected) {
+                TLGen_User storedUser=storage.getUser(dialogId);
+                HashSet<Long> ids=new HashSet<>(); ids.add(dialogId);
+                ArrayList<TLGen_UserFull> fulls=storage.loadUserInfos(ids);
+                TLGen_UserFull storedFull=fulls.isEmpty()?null:fulls.get(0);
+                TLGen_User user=cachedUser!=null?cachedUser:storedUser;
+                boolean support=(cachedUser!=null && cachedUser.support) || (storedUser!=null && storedUser.support);
+                if(UltraTelHistoryPeerPolicy.allows(dialogFound,dialogProtected,user!=null,support,
+                    cachedFull!=null,protectedFull(cachedFull),storedFull!=null,protectedFull(storedFull))) result=user;
+            }
+        }
+        checked.put(dialogId,result);
+        return result;
     }
     private static boolean ordinaryContent(TLRPC.Message m) {
         if (!(m instanceof TLRPC.TL_message) || m.id<=0 || m.ttl!=0 || m.ttl_period!=0 ||
@@ -253,10 +294,6 @@ public final class UltraTelMessageHistory {
         if (m.media.ttl_seconds!=0 || MessageObject.isSecretMedia(m)) return false;
         return (m.media instanceof TLRPC.TL_messageMediaDocument && m.media.document!=null && m.media.document.key==null) ||
                (m.media instanceof TLRPC.TL_messageMediaPhoto && m.media.photo!=null);
-    }
-    private static String name(int account,long did) {
-        MessagesController c=MessagesController.getInstance(account);
-        TLGen_User u=c.getUser(did); return u==null?"":UserObject.getUserName(u);
     }
     // On the existing MessagesStorage queue, read only a prior ordinary text row,
     // before the normal server update removes or replaces it.
@@ -276,10 +313,12 @@ public final class UltraTelMessageHistory {
             c=MessagesStorage.getInstance(account).getDatabase().queryFinalized(
                 "SELECT m.uid,m.mid,m.data FROM messages_v2 m JOIN dialogs d ON d.did=m.uid " +
                 "WHERE m.uid>0 AND m.ttl=0 AND d.ttl_period=0 AND m.mid IN ("+mids+") AND "+
-                (did==0?"m.is_channel=0":"m.uid="+did));
+                "m.is_channel=0"+(did==0?"":" AND m.uid="+did));
+            HashMap<Long, TLGen_User> checkedPeers=new HashMap<>();
             while (c.next()) {
                 long dialog=c.longValue(0); int mid=c.intValue(1);
-                if (!eligiblePeer(account,dialog))continue;
+                TLGen_User peer=eligiblePeerOnStorage(account,dialog,checkedPeers);
+                if (peer==null)continue;
                 NativeByteBuffer buffer=c.byteBufferValue(2);
                 if (buffer==null)continue;
                 TLRPC.Message old;
@@ -288,7 +327,7 @@ public final class UltraTelMessageHistory {
                 if (!ordinaryContent(old) || (replacement!=null &&
                     (!ordinaryContent(replacement) || (java.util.Objects.equals(old.message,replacement.message) &&
                      UltraTelHistoryMedia.identity(old).equals(UltraTelHistoryMedia.identity(replacement))))))continue;
-                String chatName=name(account,dialog);
+                String chatName=UserObject.getUserName(peer);
                 if (chatName==null || chatName.trim().isEmpty())continue;
                 Entry entry=new Entry(dialog,mid,kind,old.edit_date!=0 ? old.edit_date : old.date,System.currentTimeMillis(),chatName,old.message==null?"":old.message);
                 entry.sentAt=old.date; entry.outgoing=old.out;
@@ -297,7 +336,21 @@ public final class UltraTelMessageHistory {
                     entry.mediaName=candidate.name.length()>200?candidate.name.substring(0,200):candidate.name;
                     entry.mime=candidate.mime;
                     entry.candidate=candidate;
+                }
+                // Preserve the original reference even when a complete cached file is unavailable.
+                if(enabled(account,MEDIA)) {
                     entry.mediaReference=UltraTelHistoryMedia.reference(old);
+                    if(candidate==null && !entry.mediaReference.isEmpty()) {
+                        if(old.media instanceof TLRPC.TL_messageMediaDocument) {
+                            entry.mediaName=FileLoader.getAttachFileName(old.media.document);
+                            String mime=old.media.document.mime_type;
+                            entry.mime=mime!=null && mime.matches("[a-zA-Z0-9.+_-]{1,64}/[a-zA-Z0-9.+_-]{1,96}")?mime:"application/octet-stream";
+                            if(entry.mediaName==null || entry.mediaName.isEmpty())entry.mediaName="document";
+                        } else {
+                            entry.mediaName="photo.jpg"; entry.mime="image/jpeg";
+                        }
+                        if(entry.mediaName.length()>200)entry.mediaName=entry.mediaName.substring(0,200);
+                    }
                 }
                 if(entry.text.isEmpty() && entry.mediaName.isEmpty())continue;
                 entries.add(entry);
@@ -316,7 +369,7 @@ public final class UltraTelMessageHistory {
                 long copied=0;
                 for (Entry e:added) {
                     // Deduplicate retransmitted events without merging distinct messages or later versions.
-                    if (kind==DELETED) items.removeIf(x -> x.kind==kind && x.dialogId==e.dialogId && x.messageId==e.messageId);
+                    if (kind==DELETED && items.stream().anyMatch(x -> x.kind==kind && x.dialogId==e.dialogId && x.messageId==e.messageId)) continue;
                     else if (items.stream().anyMatch(x -> x.kind==kind && x.dialogId==e.dialogId && x.messageId==e.messageId && x.version==e.version && x.text.equals(e.text) && x.mediaName.equals(e.mediaName))) continue;
                     if((mask(account,user)&MEDIA)!=0 && e.candidate!=null && e.candidate.source!=null &&
                         e.candidate.bytes>0 && copied+e.candidate.bytes<=UltraTelHistoryMedia.TOTAL_LIMIT) {
@@ -370,10 +423,11 @@ public final class UltraTelMessageHistory {
                 try {
                     if(user!=0 && owner(account)==user && (mask(account,user)&MEDIA)!=0){
                         ArrayList<Entry> entries=read(account,user);prune(entries);
+                        HashMap<Long, TLGen_User> checkedPeers=new HashMap<>();
                         for(Entry e:entries){
                             if(e.dialogId==selected.dialogId && e.messageId==selected.messageId && e.kind==selected.kind &&
                                e.time==selected.time && e.version==selected.version && (mask(account,user)&e.kind)!=0 &&
-                               eligiblePeer(account,e.dialogId)){
+                               eligiblePeerOnStorage(account,e.dialogId,checkedPeers)!=null){
                                 File file=e.hasMedia()?UltraTelHistoryMedia.open(account,user,e.assetId,e.mediaName,e.mime,e.mediaBytes):null;
                                 if(file!=null)opened=new OpenResult(file,true,null);
                                 else if(e.hasReference()){
